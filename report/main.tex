@@ -1,0 +1,65 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{hyperref}
+
+\title{Evaluating Large Language Models for Strategic Analysis and Deckbuilding in Hearthstone}
+
+\author{
+\IEEEauthorblockN{Member 1 (R1: Data), Member 2 (R2: Validator), Member 3 (R3: Pipeline), Member 4 (R4: Prompts), Member 5 (R5: Evaluation)}
+\IEEEauthorblockA{Politecnico di Torino — LLM for Software Engineering (2026--2027), Project A4}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% ~100-150 words summarizing RQ1-RQ3, 2 models x 2 prompts on ~40 Hearthstone Standard decks, validator feedback loop, and key findings.
+TBD.
+\end{abstract}
+
+% Page limit: max 6 pages excluding references and appendices.
+
+\section{Introduction}
+% Owner: R5 (~0.5 page) — Problem, motivation, RQ1-RQ3, contributions.
+TBD.
+
+\section{Related Work}
+% Owner: R5 (~0.5 page) — LLM & game strategy, LLM-based modeling (De Bari et al., 2024), CCG/Hearthstone deckbuilding.
+Prior work has explored LLMs for structured software modeling~\cite{debari2024evaluating} as well as complex card game reasoning and deck construction~\cite{autotavern2026,cardgames2025,urzagpt2025,cardiverse2025}.
+
+\section{Dataset}
+% Owner: R1 (+R4) (~0.75 page) — Sources (HearthstoneJSON, HSGuru), meta period (Patch 37.2), selection criteria, class/archetype distribution, corrupted decks.
+TBD.
+
+\section{System}
+% Owner: R2 + R3 (~1.0 page) — Pipeline architecture, validator rules, feedback loop (max 3 attempts), model settings (temperature = 0).
+TBD.
+
+\section{Prompting Strategies}
+% Owner: R4 (~0.5 page) — Difference between Prompt A (names_only) and Prompt B (card_text + candidate pool); full prompts in appendix.
+TBD.
+
+\section{Evaluation Setup}
+% Owner: R5 (~0.5 page) — Automatic metrics, blind human evaluation protocol, Krippendorff's alpha, statistical tests.
+TBD.
+
+\section{Results}
+% Owner: R5 (+everyone) (~1.5 pages) — RQ1, RQ2, RQ3 in separate subsections; summary tables and plots.
+TBD.
+
+\section{Discussion and Threats to Validity}
+% Owner: R4 (~0.5 page) — Case studies (good suggestion, typical error, hallucination), limitations (card winrate vs. deck synergy, small sample size, meta drift).
+TBD.
+
+\section{Conclusion}
+% Owner: R5 (~0.25 page) — Key takeaways and future work.
+TBD.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

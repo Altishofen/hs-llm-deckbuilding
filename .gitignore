@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz

@@ -1,0 +1,225 @@
+[
+  {
+    "deck_id": "D001",
+    "deck_code": "EXAMPLE_DECK_CODE_REPLACE_ME",
+    "name": "Example Aggro Paladin",
+    "hero_class": "PALADIN",
+    "format": "STANDARD",
+    "archetype": "aggro",
+    "cards": [
+      {
+        "dbf_id": 1000,
+        "name": "Example Card A",
+        "count": 2
+      },
+      {
+        "dbf_id": 1001,
+        "name": "Example Card B",
+        "count": 2
+      },
+      {
+        "dbf_id": 1002,
+        "name": "Example Card C",
+        "count": 2
+      },
+      {
+        "dbf_id": 1003,
+        "name": "Example Card D",
+        "count": 2
+      },
+      {
+        "dbf_id": 1004,
+        "name": "Example Card E",
+        "count": 2
+      },
+      {
+        "dbf_id": 1005,
+        "name": "Example Card F",
+        "count": 2
+      },
+      {
+        "dbf_id": 1006,
+        "name": "Example Card G",
+        "count": 2
+      },
+      {
+        "dbf_id": 1007,
+        "name": "Example Card H",
+        "count": 2
+      },
+      {
+        "dbf_id": 1008,
+        "name": "Example Card I",
+        "count": 2
+      },
+      {
+        "dbf_id": 1009,
+        "name": "Example Card J",
+        "count": 2
+      },
+      {
+        "dbf_id": 1010,
+        "name": "Example Card K",
+        "count": 2
+      },
+      {
+        "dbf_id": 1011,
+        "name": "Example Card L",
+        "count": 2
+      },
+      {
+        "dbf_id": 1012,
+        "name": "Example Card M",
+        "count": 2
+      },
+      {
+        "dbf_id": 1013,
+        "name": "Example Card N",
+        "count": 2
+      },
+      {
+        "dbf_id": 1014,
+        "name": "Example Card O",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.553,
+      "games": 12840,
+      "source": "hsguru",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "EXAMPLE",
+    "corruption": null
+  },
+  {
+    "deck_id": "C001",
+    "deck_code": "EXAMPLE_DECK_CODE_REPLACE_ME",
+    "name": "Example Aggro Paladin (corrupted)",
+    "hero_class": "PALADIN",
+    "format": "STANDARD",
+    "archetype": "aggro",
+    "cards": [
+      {
+        "dbf_id": 1000,
+        "name": "Example Card A",
+        "count": 1
+      },
+      {
+        "dbf_id": 1001,
+        "name": "Example Card B",
+        "count": 1
+      },
+      {
+        "dbf_id": 1002,
+        "name": "Example Card C",
+        "count": 2
+      },
+      {
+        "dbf_id": 1003,
+        "name": "Example Card D",
+        "count": 2
+      },
+      {
+        "dbf_id": 1004,
+        "name": "Example Card E",
+        "count": 2
+      },
+      {
+        "dbf_id": 1005,
+        "name": "Example Card F",
+        "count": 2
+      },
+      {
+        "dbf_id": 1006,
+        "name": "Example Card G",
+        "count": 2
+      },
+      {
+        "dbf_id": 1007,
+        "name": "Example Card H",
+        "count": 2
+      },
+      {
+        "dbf_id": 1008,
+        "name": "Example Card I",
+        "count": 2
+      },
+      {
+        "dbf_id": 1009,
+        "name": "Example Card J",
+        "count": 2
+      },
+      {
+        "dbf_id": 1010,
+        "name": "Example Card K",
+        "count": 2
+      },
+      {
+        "dbf_id": 1011,
+        "name": "Example Card L",
+        "count": 2
+      },
+      {
+        "dbf_id": 1012,
+        "name": "Example Card M",
+        "count": 2
+      },
+      {
+        "dbf_id": 1013,
+        "name": "Example Card N",
+        "count": 2
+      },
+      {
+        "dbf_id": 1014,
+        "name": "Example Card O",
+        "count": 2
+      },
+      {
+        "dbf_id": 2001,
+        "name": "Example Slow Card X",
+        "count": 1
+      },
+      {
+        "dbf_id": 2002,
+        "name": "Example Off-plan Card Y",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.553,
+      "games": 12840,
+      "source": "hsguru",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "EXAMPLE",
+    "corruption": {
+      "original_deck_id": "D001",
+      "removed": [
+        {
+          "dbf_id": 1000,
+          "name": "Example Card A",
+          "count": 1
+        },
+        {
+          "dbf_id": 1001,
+          "name": "Example Card B",
+          "count": 1
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 2001,
+          "name": "Example Slow Card X",
+          "count": 1
+        },
+        {
+          "dbf_id": 2002,
+          "name": "Example Off-plan Card Y",
+          "count": 1
+        }
+      ],
+      "rationale": "Replaced two cheap aggressive cards with an expensive slow card and a card with no synergy in this deck."
+    }
+  }
+]

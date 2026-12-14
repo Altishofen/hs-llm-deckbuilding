@@ -1,0 +1,41 @@
+{
+  "run_id": "modelA__card_text__2026-12-20",
+  "deck_id": "C001",
+  "model": "model-a-2026-xx",
+  "prompt_strategy": "card_text",
+  "analysis": {
+    "strategy_summary": "Fast aggro deck that wants to fill the board early and finish by turn 6-7.",
+    "synergies": [
+      "Cheap minions + board buffs"
+    ],
+    "weaknesses": [
+      "Example Slow Card X costs too much for an aggro curve",
+      "Example Off-plan Card Y does not support the board plan"
+    ]
+  },
+  "changes": [
+    {
+      "remove": "Example Slow Card X",
+      "add": "Example Card A",
+      "reason": "Keeps the mana curve low."
+    },
+    {
+      "remove": "Example Off-plan Card Y",
+      "add": "Example Card B",
+      "reason": "Adds early board presence."
+    }
+  ],
+  "validation": {
+    "is_legal": true,
+    "errors": [],
+    "hallucinated_cards": []
+  },
+  "attempts": 1,
+  "final_deck_code": "EXAMPLE_DECK_CODE_REPLACE_ME",
+  "usage": {
+    "input_tokens": 3120,
+    "output_tokens": 410,
+    "cost_usd": 0.012
+  },
+  "raw_response": "{...model output...}"
+}

@@ -1,0 +1,37 @@
+You are an expert Hearthstone (Standard format) deckbuilder and competitive analyst.
+
+Below is a 30-card Standard Hearthstone deck. Analyze the deck from your knowledge of the cards and suggest up to 3 single-card substitutions to improve its competitive performance.
+
+## Deck
+- Name: {deck_name}
+- Class: {hero_class}
+- Format: {format}
+- Cards:
+{deck_cards_names_only}
+
+## Task
+1. Summarize the deck's main strategy and win condition.
+2. List the key synergies among its cards.
+3. Identify the main strategic weaknesses or suboptimal card choices.
+4. Suggest between 0 and 3 card substitutions (`changes`).
+   - Each change replaces exactly 1 copy of a card currently in the deck (`remove`) with 1 copy of a Standard-legal card for `{hero_class}` or `NEUTRAL` (`add`).
+   - To replace 2 copies of the same card, output 2 separate entries in `changes`.
+   - Use exact English Hearthstone card names.
+   - Keep the deck legal (30 cards total, max 2 copies per non-Legendary card, max 1 copy per Legendary card).
+
+## Output Format
+Respond ONLY with a single valid JSON object matching this exact schema (no markdown fences, no extra text):
+{{
+  "analysis": {{
+    "strategy_summary": "string",
+    "synergies": ["string"],
+    "weaknesses": ["string"]
+  }},
+  "changes": [
+    {{
+      "remove": "Exact Card Name Currently In Deck",
+      "add": "Exact Standard Card Name To Add",
+      "reason": "Concise strategic justification"
+    }}
+  ]
+}}

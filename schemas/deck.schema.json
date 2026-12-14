@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deck list",
+  "type": "array",
+  "items": { "$ref": "#/$defs/deck" },
+  "$defs": {
+    "cardEntry": {
+      "type": "object",
+      "required": ["dbf_id", "name", "count"],
+      "properties": {
+        "dbf_id": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "count": { "type": "integer", "enum": [1, 2] }
+      },
+      "additionalProperties": false
+    },
+    "deck": {
+      "type": "object",
+      "required": ["deck_id", "deck_code", "name", "hero_class", "format", "archetype", "cards", "stats", "patch", "corruption"],
+      "properties": {
+        "deck_id": { "type": "string", "pattern": "^[DC][0-9]{3}$" },
+        "deck_code": { "type": "string", "minLength": 10 },
+        "name": { "type": "string" },
+        "hero_class": {
+          "type": "string",
+          "enum": ["DEATHKNIGHT", "DEMONHUNTER", "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR"]
+        },
+        "format": { "type": "string", "enum": ["STANDARD"] },
+        "archetype": { "type": "string", "enum": ["aggro", "midrange", "control", "combo"] },
+        "cards": { "type": "array", "items": { "$ref": "#/$defs/cardEntry" }, "minItems": 15 },
+        "stats": {
+          "type": "object",
+          "required": ["winrate", "games", "source", "collected_at"],
+          "properties": {
+            "winrate": { "type": "number", "minimum": 0, "maximum": 1 },
+            "games": { "type": "integer", "minimum": 0 },
+            "source": { "type": "string", "enum": ["hsguru", "hsreplay", "other"] },
+            "collected_at": { "type": "string", "format": "date" }
+          },
+          "additionalProperties": false
+        },
+        "patch": { "type": "string" },
+        "corruption": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["original_deck_id", "removed", "inserted", "rationale"],
+              "properties": {
+                "original_deck_id": { "type": "string", "pattern": "^D[0-9]{3}$" },
+                "removed": { "type": "array", "items": { "$ref": "#/$defs/cardEntry" }, "minItems": 1 },
+                "inserted": { "type": "array", "items": { "$ref": "#/$defs/cardEntry" }, "minItems": 1 },
+                "rationale": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
