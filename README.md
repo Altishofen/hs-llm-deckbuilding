@@ -40,11 +40,11 @@ python scripts/check_formats.py   # checks all JSON files against the schemas
 ## Team and roles
 | Role | Member | Responsibility |
 |---|---|---|
-| 1. Data | _name_ | Card DB, meta decks + winrates |
-| 2. Validator & tools | _name_ | Deck code encode/decode, legality checks |
-| 3. LLM integration | _name_ | API calls, pipeline, logging |
-| 4. Prompts + game expert | _name_ | Prompt strategies, corrupted decks, archetype labels |
-| 5. Evaluation & report | _name_ | Metrics, human rating form, plots, report |
+| 1. Data | Zeynep | Card DB, meta decks + winrates |
+| 2. Validator & tools | Gürkan | Deck code encode/decode, legality checks |
+| 3. LLM integration | Eren | API calls, pipeline, logging |
+| 4. Prompts + game expert | Musab | Prompt strategies, corrupted decks, archetype labels |
+| 5. Evaluation & report | Tan | Metrics, human rating form, plots, report |
 
 Everyone takes part in the blind human rating.
 
