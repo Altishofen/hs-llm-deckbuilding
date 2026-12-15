@@ -9,8 +9,6 @@
 
 All decks and card statistics are collected from a single fixed window (mid-December 2026). If a balance patch lands mid-project, the dataset stays frozen to this window.
 
-> **Follow-up:** `docs/data_sources.md` §2 still says "Patch 37.2" — to be updated to **37.2.2** in the R1/R4 review.
-
 ## The meta in one paragraph
 
 The format is Shaman- and Druid-dominated. **C'Thun Druid** is by far the most played deck (~14–28% play rate depending on rank band/source, ~52–58% winrate), and **Shaman** is the strongest class overall (~57–59% class winrate) on the back of **Zee/Mug Shaman** builds. The highest-winrate qualifying archetype is **Yogg Warrior** (~60% in the Diamond–Legend slice). Winrates and play rates vary noticeably by rank band and region; numbers here are Diamond–Legend unless noted.
@@ -34,10 +32,10 @@ The format is Shaman- and Druid-dominated. **C'Thun Druid** is by far the most p
 - **Fabled cards** (`TIME_TRAVEL`): e.g. **Lo'Gosh, Blood Fighter**, **Muradin, High King**, **Gelbin of Tomorrow**. Normal cards in the deck list; no size/copy changes.
 - **Sideboard cards**: **Commander Beatrix** (Paladin — deckstring carries a 10-card sideboard of a chosen 2-Cost minion) and **King of the Underbelly** (Hunter — 3 contraband Beasts). Main deck is still 30 cards.
 - **Start-of-Game conditionals** (not hard legality errors, but strategy errors if broken): **Chef Neth'rek** (Druid), **Hamuul Runetotem** (Druid), **Mug'Zee** (Shaman), **Ysera, Emerald Aspect** (neutral).
-- **Timethief Rafaam** (Warlock, Fabled+): deck size becomes **40** (10 Rafaams). XL Rafaamlock is a top-tier meta deck, so excluding it would drop a real archetype.
+- **Timethief Rafaam** (Warlock, Fabled+): deck size becomes **40** (10 Rafaams). XL Rafaamlock is a top-tier meta deck, but it was excluded from the dataset because it is a 40-card deck.
 - **N'Zoth, Dream's End** (BE, 15 mana): neutral Old God finisher used across several classes.
 
-**Open decision (to ask the tutor at tutorship #1):** whether the dataset includes sideboard decks and/or 40-card Rafaam decks, or stays strictly at 30-card decks. All of the above cards are Standard-legal (verified in the card DB: sets `TIME_TRAVEL`, `ESCAPEFROM_VIOLET_HOLD`, `BE`).
+**Dataset status (15 Dec 2026):** the 24 selected decks (`data/decks.json`) are all 30-card decks. Excluded on purpose: XL Rafaamlock (40-card), Thief Priest (20-card, Azalina Soulsever), N'Zoth Rogue (near-duplicate of Mill Rogue). Pure Paladin (D017) carries a Commander Beatrix sideboard (ignored in `cards`); six decks contain Fabled legendaries (their companion cards are in the deck code). All the cards above are Standard-legal (verified in the card DB: sets `TIME_TRAVEL`, `ESCAPEFROM_VIOLET_HOLD`, `BE`). Sideboard and Fabled handling to be confirmed with R2 and the tutor at tutorship #1.
 
 ## Sources
 
@@ -53,5 +51,5 @@ The format is Shaman- and Druid-dominated. **C'Thun Druid** is by far the most p
 ## R4 Game Intro Notes (15-min talk for members who don't play the game)
 
 1. **Mana curve:** Aggro decks want to win early with 1–3 mana cards; expensive cards clog the hand. Breaking the curve is the most common "obviously bad" substitution.
-2. **Archetypes:** `aggro` (fast finish), `midrange` (tempo and efficient trades), `control` (defense, board clears, late game), `combo` (win with a specific card combination). Every deck in the dataset carries one of these four labels (`schemas/deck.schema.json`).
+2. **Archetypes:** `aggro` (fast finish), `midrange` (tempo and efficient trades), `control` (defense, board clears, late game), `combo` (win with a specific card combination). These are ways to talk about decks; the dataset does not store archetype labels (team decision, 15 Dec 2026).
 3. **Card advantage and synergy:** A card can look strong in isolation and still weaken a deck if it doesn't fit the deck's plan (tribe, spell school, condition, curve).
