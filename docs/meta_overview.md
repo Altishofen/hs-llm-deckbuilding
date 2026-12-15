@@ -1,36 +1,36 @@
-# Meta Özeti — Aralık 2026 Standard (`docs/meta_overview.md`)
+# Meta Overview — December 2026 Standard (`docs/meta_overview.md`)
 
-**Sorumlu:** R4 (Prompt + oyun uzmanı)  
-**Durum:** Hafta 1 taslağı — R4 (oyunu en iyi bilen üye) tarafından incelenip onaylanacak  
+**Owner:** R4 (Prompts + game expert)  
+**Status:** Week 1 draft — to be reviewed and approved by R4 (the team member who knows the game best)  
 
 ---
 
-## Dönem: Patch 37.2 (*Reign of the Black Empire* Dönemi · Aralık 2026)
+## Period: Patch 37.2.2 (*Reign of the Black Empire* era · December 2026)
 
-Aralık 2026 Standard metası, yüksek tempolu sinerji desteleri ile esnek *C'Thun* paketleri ve *Escape from Violet Hold* / *Time Travel* mekanikleri etrafında şekillenmektedir.
+The December 2026 Standard meta is shaped by fast synergy decks, flexible *C'Thun* packages, and the *Escape from Violet Hold* / *Time Travel* mechanics.
 
-### Öne Çıkan Sınıflar ve Arketipler
+### Key Classes and Archetypes
 
 - **Warrior — Cannon Warrior / Lo'Gosh Warrior (Aggro / Tempo):**
-  Silah, korsan ve top sinerjileriyle erken oyunda tahta baskısı kurup orta oyunda patlayıcı hasar çıkarmayı hedefler. Erken mana eğrisinin bozulmaması kritik öneme sahiptir.
+  Uses weapon, pirate and cannon synergies to pressure the board early and deal burst damage in the mid game. Keeping the early mana curve intact is critical.
 - **Paladin — Egg Paladin / Aura Paladin / Pure Paladin (Aggro / Midrange):**
-  Yapışkan tahtalar, Aura hızlandırmaları (`Gelbin of Tomorrow` / `Ursol`) ve erken minyon sinerjileriyle rakibi cezalandırır. Bazı listeler *Commander Beatrix* sideboard mekaniğini kullanır.
+  Punishes the opponent with sticky boards, Aura acceleration (`Gelbin of Tomorrow` / `Ursol`) and early minion synergies. Some lists use the *Commander Beatrix* sideboard mechanic.
 - **Shaman — C'Thun Shaman / Herald Shaman / Mug Shaman (Midrange / Combo-Tempo):**
-  Esnek minyon-büyü geçişleri ve C'Thun paketiyle hem tempo tutar hem de geç oyunda güçlü bitiricilere ulaşır.
+  Keeps tempo through flexible minion–spell transitions and reaches strong late-game finishers with the C'Thun package.
 - **Druid — Chef Druid / Ramp Druid (Tempo / Ramp-Control):**
-  *Chef Neth'rek* tabanlı düşük maliyetli tempo listeleri (≤3 mana kısıtı) ile ramp/büyük minyon (*Merithra* / *Ysera*) kullanan ağır listeler arasında belirgin iki farklı strateji vardır.
+  Two clearly different strategies: low-cost tempo lists built around *Chef Neth'rek* (≤3 mana restriction) and heavy ramp / big-minion lists (*Merithra* / *Ysera*).
 - **Demon Hunter — C'Thun Demon Hunter (Midrange / Tempo):**
-  Agresif erken baskıyı C'Thun paketiyle geç oyuna taşıyan dengeli tempo desteleri öne çıkar.
+  Balanced tempo decks that carry aggressive early pressure into the late game with the C'Thun package.
 - **Death Knight — BBB Control Death Knight (Control):**
-  Üç kan rünü (*Blood*) savunma araçları, alan temizliği ve can kazanımıyla agresif silah/tahta destelerini tüketmeyi amaçlar.
+  Aims to outlast aggressive weapon/board decks with triple Blood rune defensive tools, board clears and healing.
 - **Priest — Quest Priest (Control / Value):**
-  Görev tamamlama ve değer üretimi odaklı yavaş eşleşmelerde güçlüdür; yüksek popülerliğe sahiptir.
+  Strong in slow matchups focused on quest completion and value generation; highly popular.
 - **Warlock — Zoo Warlock / Handlock (Aggro / Control):**
-  Ucuz tahta doldurma (Zoo) ve el/sağlık yönetimli kontrol varyantlarıyla farklı hızlarda oynanabilir.
+  Can be played at different speeds: cheap board flooding (Zoo) or control variants built on hand and health management.
 
 ---
 
-## R4 Oyun Anlatımı Notları (Oyunu Bilmeyen Üyeler İçin 15 dk Özet)
-1. **Mana Eğrisi (Mana Curve):** Aggro desteler 1–3 manalık kartlarla erken oyunu kazanmak ister; 7+ manalık yavaş kartlar eli kilitler.
-2. **Arketipler:** `aggro` (hızlı bitiriş), `midrange` (tempo ve verimli takas), `control` (savunma, temizleme, geç oyun), `combo` (belirli kart kombinasyonuyla bitiriş).
-3. **Kart Avantajı ve Sinerji:** Bir kart tek başına güçlü görünse bile destenin planına (ör. ırk/tür/büyü okulu/koşul) uymuyorsa desteyi zayıflatabilir.
+## R4 Game Briefing Notes (15-minute summary for members who don't know the game)
+1. **Mana Curve:** Aggro decks want to win the early game with 1–3 mana cards; slow 7+ mana cards clog the hand.
+2. **Archetypes:** `aggro` (fast finish), `midrange` (tempo and efficient trades), `control` (defense, board clears, late game), `combo` (finishes with a specific card combination).
+3. **Card Advantage and Synergy:** Even if a card looks strong on its own, it can weaken the deck if it does not fit the deck's plan (e.g. tribe/type/spell school/condition).

@@ -1,43 +1,93 @@
-# Veri Kaynakları ve Meta Dönemi (`docs/data_sources.md`)
+# Data sources and meta period (R1, Phase 1)
 
-**Sorumlu:** R1 (Veri) · R4 ile deste seçim kriterleri  
-**Durum:** Hafta 1 taslağı — R1 & R4 tarafından gözden geçirilip kesinleştirilecek  
+Last updated: 15 December 2026 · Owner: R1 (Zeynep) · Deck selection criteria together with R4
 
----
+## 1. Card database
 
-## 1. Kart Veritabanı (HearthstoneJSON)
-- **Kaynak URL:** `https://api.hearthstonejson.com/v1/latest/enUS/cards.collectible.json`
-- **İndirilen dosya:** `data/raw/cards.collectible.json`
-- **İndirme tarihi:** `2026-12-11` (`Last-Modified: 2026-12-10`)
-- **Kapsam:** Yalnızca toplanabilir (`collectible: true`) İngilizce (`enUS`) kartlar (8.342 kart; token/hero power/enchantment içermez).
-- **Kullanılacak alanlar (`FORMATS.md`):** `dbfId`, `id`, `name`, `cardClass`, `classes`, `cost`, `attack`, `health`, `type`, `rarity`, `set`, `text`, `mechanics` + hesaplanacak `is_standard`.
+| Field | Value |
+|---|---|
+| Source | HearthstoneJSON, `https://api.hearthstonejson.com/v1/latest/enUS/cards.collectible.json` |
+| File | `data/raw/cards.collectible.json` |
+| Locale | enUS |
+| Downloaded | 11–12 December 2026 (identical file, see `data/raw/README.md`) |
+| Build | 260263 (server Last-Modified: 10 December 2026, after patch 37.2.2; 8,342 cards) |
+| SHA-256 | `e2cbc756b49ba3b153699b2b26336f55f588efc03bdac6e788ad12bb22fcfe67` |
 
----
+The `latest` URL changes with every patch. The same file is pinned at
+`https://api.hearthstonejson.com/v1/260263/enUS/cards.collectible.json`.
+`scripts/build_cards.py` always builds `data/cards.json` from this raw file, never from a fresh download.
 
-## 2. Meta Dönemi Seçimi
-- **Format:** `STANDARD`
-- **Dönem / Yama:** **Patch 37.2** (*Reign of the Black Empire* dönemi — Aralık 2026)
-- **Toplama penceresi:** Tüm desteler ve kart istatistikleri aynı yama döneminden (Aralık 2026 ortası) tek bir sabit aralıkta toplanacaktır; proje ortasında yeni bir denge yaması gelirse veriler bu sabit döneme göre dondurulmuş kalacaktır.
-- **Gözlenen Standard setleri (`cards.collectible.json` örnek decklerle doğrulanan):** `CORE`, `EMERALD_DREAM`, `THE_LOST_CITY`, `TIME_TRAVEL`, `CATACLYSM`, `ESCAPEFROM_VIOLET_HOLD`, `BE` (*Reign of the Black Empire*). *(R1/R4 Aşama 2 başında `is_standard` set listesini kesinleştirecektir.)*
+- **Scope:** all collectible enUS cards (8,342), Standard and Wild sets, no tokens, hero powers or enchantments. The file has no Standard flag; `build_cards.py` adds `is_standard` from the set list below.
+- **Fields kept in `data/cards.json` (see `FORMATS.md`):** `dbfId`, `id`, `name`, `cardClass`, `classes`, `cost`, `attack`, `health`, `type`, `rarity`, `set`, `text`, `mechanics` + computed `is_standard`.
+- **Standard sets observed in meta decks:** `CORE`, `EMERALD_DREAM`, `THE_LOST_CITY`, `TIME_TRAVEL`, `CATACLYSM`, `ESCAPEFROM_VIOLET_HOLD`, `BE` (Reign of the Black Empire). To be confirmed against an official source at the start of Phase 2.
 
----
+## 2. Meta period
 
-## 3. HSGuru vs. HSReplay: Ücretsiz Veri Alanları
+- **Chosen period:** Standard, patch **37.2.2** (live since **10 December 2026**).
+- **Frozen card data:** we use the card file downloaded on 12 December 2026 (build 260263) for the whole project and do not follow later patches. Even if a new patch changes cards, our dataset, validator and prompts stay on 37.2.2.
+- **Why:** the last expansion (Reign of the Black Empire, 20 October 2026) and two balance patches (37.0.2 on 3 November, 37.2.2 on 10 December) are behind us, so the meta is settled. The next rotation is in March 2027, after our project. The free HSReplay view also shows exactly this patch ("Hearthstone 37.2.2").
+- **One rule for deck data:** deck winrates and card stats must also come from 37.2.2. Sites switch to the new patch when it comes out (37.4, expected 22 December 2026 or 12 January 2027), so we collect all decks and stats **before 21 December 2026** and record when each was retrieved.
+- Sources: [37.2.2 patch notes](https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes), [patch calendar](https://senseos.gg/guides/hearthstone/when-is-the-next-patch/)
 
-| Veri Alanı | HSGuru (`hsguru.com`) | HSReplay (`hsreplay.net`) | Projede Kullanım Kararı |
-|---|---|---|---|
-| **Deste listesi & deck code** | Ücretsiz | Ücretsiz | Birincil olarak HSGuru, yedek/doğrulama için HSReplay |
-| **Deste winrate ve oyun sayısı** | Ücretsiz (Diamond–Legend ve Top Legend filtreleri dahil açık) | Ücretsiz tier listte yalnızca Bronze–Gold açık; Diamond–Legend Premium | **HSGuru** birincil kaynak (`stats.source = "hsguru"`) |
-| **Kart bazlı istatistikler (`card_stats.json`)** | Kart katılım oranları ve deste içi kart performansı/winrate filtreleri ücretsiz erişilebilir | *Mulligan WR*, *Drawn WR*, *Played WR* detayları yüksek rank filtrelerinde Premium gerektirir | HSGuru ücretsiz kart metrikleri birincil kaynak; eksik kalan kartlar için HSReplay ücretsiz seviyesi / ikinci kaynak not edilir |
-| **Arketip etiketleri** | Site içi arketip isimleri mevcut | Arketip isimleri mevcut | R4 tüm destelerin `aggro / midrange / control / combo` etiketlerini doğrular |
+## 3. HSReplay: what is free (checked 12 December 2026, not signed in)
 
-> **Önemli sınırlılık (rapor için not):** HSGuru ve HSReplay verileri tracker kullanan oyunculardan gelir ve bir kartın genel/oynanma winrate'i her destede aynı etkiyi garanti etmez. Bu durum `Discussion & Threats` bölümünde açıkça belirtilecektir.
+| Data | Free? | Notes |
+|---|---|---|
+| Deck list (Ranked Standard) | Yes | Archetype name, **winrate**, **number of games**, average duration. About 57 decks / 39,000 games. |
+| Deck code | Yes | "Copy Deck" button on every deck. |
+| Time frame | Default only | Default = "Hearthstone 37.2.2" (our period). Last 3/7/30 days and per-expansion ranges are **Premium**. |
+| Rank range | Default only | Default = **Bronze through Gold**. Diamond/Legend are **Premium**. |
+| Region, opponent class filters | No | Premium. |
+| Per-card table on a deck page | Yes | For each card: **Mulligan WR, Kept %, Drawn WR, Played WR**. |
+| Matchups vs archetypes | No | Premium. |
+| Card statistics page (`/cards`) | Partly | **% of decks, Avg. copies, Deck winrate** are free. Time and rank filters are Premium. |
 
----
+Key limitation: free HSReplay data is low rank (Bronze–Gold). This goes into the report's threats to validity.
 
-## 4. Deste Seçim Kriterleri (R1 + R4 Ortak Kararı)
-- **Hedef adet:** 25–30 rekabetçi meta deste (`D001`–`D030`) + 8–10 bozulmuş deste (`C001`–`C010`).
-- **Minimum örneklem:** Deste başına **en az 1.000 oyun** (`stats.games >= 1000`).
-- **Sınıf çeşitliliği:** 11 Hearthstone sınıfından **en az 8 farklı sınıf**.
-- **Arketip dağılımı:** `aggro`, `midrange`, `control`, `combo` arketiplerinin her birinden **en az 4–5 deste** (imkan elverdiğince dengeli dağılım).
-- **Özel kural notu:** `Timethief Rafaam` (40 kartlık deste) veya `sideboard` içeren listelerin dahil edilip edilmeyeceği Açılış Toplantısı + R2/R4 onayıyla kesinleştirilecektir.
+## 4. HSGuru (checked by hand 12 December 2026)
+
+HSGuru is fully free (no Premium tier for these features).
+
+| Data | Free? | Notes |
+|---|---|---|
+| Period filter | Yes | "37.2.2" is available. |
+| Rank filter | Yes | **Diamond–Legend** is available for free. |
+| Minimum games filter | Yes | Fixed steps: 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800. |
+| Deck code | Yes | Copy icon next to the deck name; copies the deck code plus a link to the deck page (`hsguru.com/deck/<id>`). Tested: a copied code decodes to 30 cards that all exist in our card file. |
+| Deck winrate, number of games | Yes | Shown under every deck in the deck list (e.g. "61.0 · Games: 441"), and on the deck page ("Stats"): total winrate and total games, filterable by rank, period and coin. |
+| Winrate per opponent class | Yes | Same table, one row per opponent class (winrate + games). |
+| Per-card stats | Yes | "Card Stats" button under the deck (`hsguru.com/card-stats?deck_id=<id>&format=2`), filterable by rank, period, opponent, coin. Columns: **Mulligan Impact, Drawn Impact, Not Drawn Impact, Kept Impact**, each with a game count. "Impact" = winrate difference (percentage points) versus the deck's average, not a raw winrate. There is **no "played" winrate** on HSGuru. These stats are **per deck** (only that deck's games). |
+
+Examples (Diamond–Legend, 37.2.2, Min 400): C'Thun Druid 61.8% / 717 games, Chef Druid 60.5% / 2,706 games, Chef Druid 61.0% / 441 games, Zee Shaman 59.9% / 968 games. Most top decks have fewer than 1,000 games at this rank.
+
+## 5. Which field comes from where
+
+| `data/` field | Primary source | Fallback |
+|---|---|---|
+| Card text, cost, type, class, set (`cards.json`) | HearthstoneJSON | — |
+| Deck code | HSGuru (Diamond–Legend, 37.2.2) | HSReplay "Copy Deck" |
+| Deck winrate, number of games | HSGuru (Diamond–Legend, 37.2.2) | HSReplay (Bronze–Gold, 37.2.2) |
+| Per-card stats (`card_stats.json`) | HSGuru card stats: **Drawn Impact** + count (Diamond–Legend) | HSReplay deck page: **Played WR** (Bronze–Gold only) |
+| Card popularity / deck winrate overall | HSReplay `/cards` | — |
+
+Every record keeps `source`, `rank_range`, `period` and `retrieved_at`. We never mix the two sources in one column.
+Note for RQ2 (winrate difference metric): HSGuru gives an impact value (relative to the deck average), HSReplay gives an absolute winrate. We pick one as the main metric and use it for all cards; the other is only a robustness check.
+
+## 6. Deck selection criteria (proposal, to be agreed with R4)
+
+1. Ranked Standard, patch 37.2.2, rank Diamond–Legend, source HSGuru.
+2. **At least 400 games** per deck (HSGuru "Min 400" filter). At Diamond–Legend most top decks have 400–1,000 games, so the ≥ 1,000 example from the project plan would leave too few decks.
+3. **25–30 meta decks (`D001`–`D030`) from at least 8 of the 11 classes**, at most 4 decks per class. Plus 8–10 corrupted decks (`C001`–`C010`) made by R4.
+4. **Archetype mix:** at least 4–5 decks each of `aggro`, `midrange`, `control`, `combo` where the meta allows (labels by R4).
+5. Two lists of the same archetype must differ by at least 5 cards, so we do not pick near-duplicates.
+6. Ranking: by number of games first, winrate as a tie-breaker. We do not select by winrate, so the dataset is not biased towards only the best decks.
+7. Every deck must pass the validator and `scripts/check_formats.py`.
+8. In `decks.json`: `patch = "37.2.2"`, `stats.source = "hsguru"`, `stats.collected_at` = retrieval date.
+
+## 7. Open points
+
+- **40-card and sideboard decks:** include Timethief Rafaam (40 cards) or decks with sideboards (e.g. Commander Beatrix)? To be decided by R1 + R4 with R2 (see `validator_rules.md`); default is 30-card decks only.
+- **Card stats for cards not in the deck:** HSGuru card stats are per deck. For cards the LLM wants to add, we need general card stats (HSGuru `card-stats` without `deck_id`, filtered by class, or HSReplay `/cards`). To be checked in Phase 2.
+- **Main card metric for RQ2:** proposal is HSGuru Drawn Impact; to be agreed with R4 and R5.
+- **Minimum sample for card stats:** ignore card values based on very few games (e.g. fewer than 50 draws).
+- **Limitation for the report:** HSReplay free data is Bronze–Gold only; HSGuru and HSReplay data come only from players who use a deck tracker, not all players; and a card's general winrate does not guarantee the same effect in every deck. Both go into Discussion & Threats.
