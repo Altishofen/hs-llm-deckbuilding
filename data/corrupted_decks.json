@@ -1,0 +1,1382 @@
+[
+  {
+    "deck_id": "C001",
+    "deck_code": "AAECAZICCqn1BqGBB8ODB6+HB4KYB+DAB+LAB+XEB5D6B/OJCAqmnwSunwTTngaqrwesrwfosQe+sgfXwAfX6Qe3jAgAAA==",
+    "name": "C'Thun Druid",
+    "hero_class": "DRUID",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69550,
+        "name": "Innervate",
+        "count": 2
+      },
+      {
+        "dbf_id": 102227,
+        "name": "Glacial Shard",
+        "count": 2
+      },
+      {
+        "dbf_id": 120746,
+        "name": "Waveshaping",
+        "count": 2
+      },
+      {
+        "dbf_id": 121150,
+        "name": "Acceleration Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 120748,
+        "name": "Ebb and Flow",
+        "count": 2
+      },
+      {
+        "dbf_id": 122967,
+        "name": "Felwood Treant",
+        "count": 2
+      },
+      {
+        "dbf_id": 121064,
+        "name": "Press the Advantage",
+        "count": 2
+      },
+      {
+        "dbf_id": 132663,
+        "name": "Arcane Seal",
+        "count": 2
+      },
+      {
+        "dbf_id": 117762,
+        "name": "Elise the Navigator",
+        "count": 1
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 69542,
+        "name": "Sen'jin Shieldmasta",
+        "count": 2
+      },
+      {
+        "dbf_id": 115631,
+        "name": "Amirdrassil",
+        "count": 1
+      },
+      {
+        "dbf_id": 128215,
+        "name": "Gargantuan Slitherer",
+        "count": 2
+      },
+      {
+        "dbf_id": 122976,
+        "name": "Wickerfang",
+        "count": 1
+      },
+      {
+        "dbf_id": 123493,
+        "name": "Bashana Runetotem",
+        "count": 1
+      },
+      {
+        "dbf_id": 114849,
+        "name": "Naralex, Herald of the Flights",
+        "count": 1
+      },
+      {
+        "dbf_id": 122978,
+        "name": "Merithra of the Dream",
+        "count": 1
+      },
+      {
+        "dbf_id": 130320,
+        "name": "Mayor Noggenfogger",
+        "count": 1
+      },
+      {
+        "dbf_id": 113321,
+        "name": "Ysera, Emerald Aspect",
+        "count": 1
+      },
+      {
+        "dbf_id": 132339,
+        "name": "C'Thun, Eye of the Empire",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5764,
+      "games": 13352,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D001",
+      "removed": [
+        {
+          "dbf_id": 132347,
+          "name": "Spawn of C'Thun",
+          "count": 2
+        },
+        {
+          "dbf_id": 115756,
+          "name": "Fyrakk the Blazing",
+          "count": 1
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 69542,
+          "name": "Sen'jin Shieldmasta",
+          "count": 2
+        },
+        {
+          "dbf_id": 130320,
+          "name": "Mayor Noggenfogger",
+          "count": 1
+        }
+      ],
+      "rationale": "[no_synergy] Both copies of the C'Thun payoff minion are replaced by a vanilla 4-cost Taunt with no C'Thun synergy. [weak] The 10-mana finisher Fyrakk the Blazing is replaced by Mayor Noggenfogger, a 9-mana 5/4 whose effect randomises all targets: a clearly weak card."
+    }
+  },
+  {
+    "deck_id": "C002",
+    "deck_code": "AAECAZICBPWBB6yIB93YB6f3Bw3XlwfIrgeqrwfWwAffwAei2Af92QfK5wf87gfl9gep+AeggQicgggAAA==",
+    "name": "Chef Druid",
+    "hero_class": "DRUID",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 122975,
+        "name": "Azshara's Triumph",
+        "count": 2
+      },
+      {
+        "dbf_id": 130089,
+        "name": "Bloatray",
+        "count": 2
+      },
+      {
+        "dbf_id": 122966,
+        "name": "Crystalspine Cub",
+        "count": 2
+      },
+      {
+        "dbf_id": 114933,
+        "name": "Dreambound Raptor",
+        "count": 1
+      },
+      {
+        "dbf_id": 117719,
+        "name": "Platysaur",
+        "count": 2
+      },
+      {
+        "dbf_id": 127946,
+        "name": "Spiderling",
+        "count": 2
+      },
+      {
+        "dbf_id": 120648,
+        "name": "Storm the Gates",
+        "count": 2
+      },
+      {
+        "dbf_id": 120746,
+        "name": "Waveshaping",
+        "count": 2
+      },
+      {
+        "dbf_id": 131232,
+        "name": "Titan Sized",
+        "count": 2
+      },
+      {
+        "dbf_id": 129959,
+        "name": "Watfin",
+        "count": 1
+      },
+      {
+        "dbf_id": 125986,
+        "name": "Alarm-o-Matic",
+        "count": 2
+      },
+      {
+        "dbf_id": 126045,
+        "name": "Chef Neth'rek",
+        "count": 1
+      },
+      {
+        "dbf_id": 128892,
+        "name": "F3TCH3R",
+        "count": 2
+      },
+      {
+        "dbf_id": 126205,
+        "name": "Lethal Recipe",
+        "count": 2
+      },
+      {
+        "dbf_id": 129893,
+        "name": "Primordial Bear",
+        "count": 2
+      },
+      {
+        "dbf_id": 131356,
+        "name": "Raptor Herald",
+        "count": 2
+      },
+      {
+        "dbf_id": 115756,
+        "name": "Fyrakk the Blazing",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5806,
+      "games": 7225,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D003",
+      "removed": [
+        {
+          "dbf_id": 114933,
+          "name": "Dreambound Raptor",
+          "count": 1
+        },
+        {
+          "dbf_id": 125993,
+          "name": "Spiteful Chef",
+          "count": 2
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 125986,
+          "name": "Alarm-o-Matic",
+          "count": 2
+        },
+        {
+          "dbf_id": 115756,
+          "name": "Fyrakk the Blazing",
+          "count": 1
+        }
+      ],
+      "rationale": "[curve_breaker] A 1-drop is replaced by a 10-mana card; this also disables Chef Neth'rek's Start of Game condition (deck only has cards that cost (3) or less). [weak] Both copies of the 3-mana Spiteful Chef are replaced by Alarm-o-Matic, a 0/3 that swaps itself with a random card in the opponent's hand: a clearly weak card."
+    }
+  },
+  {
+    "deck_id": "C003",
+    "deck_code": "AAECAaoIDPmfBN6gBO3mBsODB/SqB7GwB9C/B4LUB5vUB4zZB9DbB4jdBwnXlwfgnQftrAePvgfJwAfI5Qfm/Qe3/gfA/wcAAA==",
+    "name": "Zee Shaman",
+    "hero_class": "SHAMAN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 130790,
+        "name": "Witch's Apprentice",
+        "count": 2
+      },
+      {
+        "dbf_id": 111469,
+        "name": "Fire Fly",
+        "count": 1
+      },
+      {
+        "dbf_id": 126092,
+        "name": "Gullible Guard",
+        "count": 1
+      },
+      {
+        "dbf_id": 69625,
+        "name": "Lightning Bolt",
+        "count": 1
+      },
+      {
+        "dbf_id": 117719,
+        "name": "Platysaur",
+        "count": 2
+      },
+      {
+        "dbf_id": 120881,
+        "name": "Wailing Vapor",
+        "count": 1
+      },
+      {
+        "dbf_id": 118496,
+        "name": "Holy Eggbearer",
+        "count": 2
+      },
+      {
+        "dbf_id": 120429,
+        "name": "Prize Vendor",
+        "count": 2
+      },
+      {
+        "dbf_id": 122953,
+        "name": "Skywall Sentinel",
+        "count": 2
+      },
+      {
+        "dbf_id": 126600,
+        "name": "Warden Maiev",
+        "count": 1
+      },
+      {
+        "dbf_id": 131008,
+        "name": "Elemental of Madness",
+        "count": 2
+      },
+      {
+        "dbf_id": 130871,
+        "name": "Eyemaul",
+        "count": 2
+      },
+      {
+        "dbf_id": 127688,
+        "name": "Hijacked Securitybot",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 122639,
+        "name": "Envoy of the End",
+        "count": 2
+      },
+      {
+        "dbf_id": 120180,
+        "name": "The Curator",
+        "count": 1
+      },
+      {
+        "dbf_id": 126416,
+        "name": "Mug'Zee",
+        "count": 1
+      },
+      {
+        "dbf_id": 122832,
+        "name": "Ultraxion",
+        "count": 1
+      },
+      {
+        "dbf_id": 125442,
+        "name": "Al'Akir, Lord of Storms",
+        "count": 1
+      },
+      {
+        "dbf_id": 69726,
+        "name": "Sleepy Dragon",
+        "count": 1
+      },
+      {
+        "dbf_id": 125467,
+        "name": "Deathwing, Worldbreaker",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5959,
+      "games": 8458,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D002",
+      "removed": [
+        {
+          "dbf_id": 111469,
+          "name": "Fire Fly",
+          "count": 1
+        },
+        {
+          "dbf_id": 102227,
+          "name": "Glacial Shard",
+          "count": 1
+        },
+        {
+          "dbf_id": 120881,
+          "name": "Wailing Vapor",
+          "count": 1
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 126092,
+          "name": "Gullible Guard",
+          "count": 1
+        },
+        {
+          "dbf_id": 69625,
+          "name": "Lightning Bolt",
+          "count": 1
+        },
+        {
+          "dbf_id": 69726,
+          "name": "Sleepy Dragon",
+          "count": 1
+        }
+      ],
+      "rationale": "[no_synergy] The only spell in this no-spell deck: it disables Mug'Zee's Start of Game condition (no spells -> Zee's Hero Power) and does not fit an Elemental board deck. [curve_breaker] A 1-drop is replaced by a 9-mana 6/12 Taunt: far too expensive for a tempo deck. [weak] An Elemental-synergy 1-drop is replaced by Gullible Guard (1/3 with only a joke Deathrattle): a clearly weak card."
+    }
+  },
+  {
+    "deck_id": "C004",
+    "deck_code": "AAECAa0GBMugBLDfB9zgB4XrBw2FnwSaoATFlAfkngfSrwebvwevyQeT3wfV4AfZ4Af04Afo8Qfh+gcAAA==",
+    "name": "Quest Priest",
+    "hero_class": "PRIEST",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 129256,
+        "name": "Entropic Rift",
+        "count": 2
+      },
+      {
+        "dbf_id": 69707,
+        "name": "Flash Heal",
+        "count": 1
+      },
+      {
+        "dbf_id": 69509,
+        "name": "Holy Smite",
+        "count": 2
+      },
+      {
+        "dbf_id": 122779,
+        "name": "Mend",
+        "count": 2
+      },
+      {
+        "dbf_id": 120786,
+        "name": "Power Word: Shield",
+        "count": 2
+      },
+      {
+        "dbf_id": 126867,
+        "name": "Undeath Sentence",
+        "count": 2
+      },
+      {
+        "dbf_id": 126896,
+        "name": "Holy Embrace",
+        "count": 1
+      },
+      {
+        "dbf_id": 118628,
+        "name": "Ritual of Life",
+        "count": 2
+      },
+      {
+        "dbf_id": 130401,
+        "name": "Elder Word: Foresight",
+        "count": 2
+      },
+      {
+        "dbf_id": 127061,
+        "name": "Haunt",
+        "count": 2
+      },
+      {
+        "dbf_id": 127065,
+        "name": "Specter Specialist",
+        "count": 2
+      },
+      {
+        "dbf_id": 117317,
+        "name": "Gravedawn Sunbloom",
+        "count": 2
+      },
+      {
+        "dbf_id": 127092,
+        "name": "Slime 'em!",
+        "count": 2
+      },
+      {
+        "dbf_id": 69658,
+        "name": "Stranglethorn Tiger",
+        "count": 2
+      },
+      {
+        "dbf_id": 127068,
+        "name": "Raith Van Geist",
+        "count": 1
+      },
+      {
+        "dbf_id": 124079,
+        "name": "Soothsayer",
+        "count": 2
+      },
+      {
+        "dbf_id": 128389,
+        "name": "N'Zoth, Dream's End",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5455,
+      "games": 3208,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D005",
+      "removed": [
+        {
+          "dbf_id": 117544,
+          "name": "Reach Equilibrium",
+          "count": 1
+        },
+        {
+          "dbf_id": 123570,
+          "name": "Medivh's Triumph",
+          "count": 2
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 69707,
+          "name": "Flash Heal",
+          "count": 1
+        },
+        {
+          "dbf_id": 69658,
+          "name": "Stranglethorn Tiger",
+          "count": 2
+        }
+      ],
+      "rationale": "[no_synergy] The Quest card is removed for a plain 1-mana heal spell, so the quest Reward can no longer be reached. [weak] Both copies of the 5-mana board clear Medivh's Triumph are replaced by the vanilla 5/5 Stealth Stranglethorn Tiger: a clearly weak card."
+    }
+  },
+  {
+    "deck_id": "C005",
+    "deck_code": "AAECAQcIx4cHs7AH69YHstgHq+AH3fEHj/cHw4sIC6afBOPmBuiHB5XCB5vCB5zCB6ngB/vgB5L3B5v3B4f8BwAA",
+    "name": "Yogg Warrior",
+    "hero_class": "WARRIOR",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 127099,
+        "name": "Cannonmaster",
+        "count": 2
+      },
+      {
+        "dbf_id": 111459,
+        "name": "Sanguine Depths",
+        "count": 2
+      },
+      {
+        "dbf_id": 129938,
+        "name": "Stone Gauntlet",
+        "count": 2
+      },
+      {
+        "dbf_id": 123164,
+        "name": "Torch",
+        "count": 2
+      },
+      {
+        "dbf_id": 127017,
+        "name": "Hook n' Heave",
+        "count": 2
+      },
+      {
+        "dbf_id": 115655,
+        "name": "Living Flame",
+        "count": 1
+      },
+      {
+        "dbf_id": 120883,
+        "name": "Lorewalker Cho",
+        "count": 1
+      },
+      {
+        "dbf_id": 123157,
+        "name": "Searing Fissure",
+        "count": 2
+      },
+      {
+        "dbf_id": 115688,
+        "name": "Shadowflame Suffusion",
+        "count": 2
+      },
+      {
+        "dbf_id": 130567,
+        "name": "Tol'vir Vanguard",
+        "count": 2
+      },
+      {
+        "dbf_id": 123163,
+        "name": "Erupting Volcano",
+        "count": 2
+      },
+      {
+        "dbf_id": 129947,
+        "name": "Forge of Origination",
+        "count": 2
+      },
+      {
+        "dbf_id": 129245,
+        "name": "Archaedas",
+        "count": 1
+      },
+      {
+        "dbf_id": 69542,
+        "name": "Sen'jin Shieldmasta",
+        "count": 2
+      },
+      {
+        "dbf_id": 125803,
+        "name": "Warptooth",
+        "count": 1
+      },
+      {
+        "dbf_id": 127019,
+        "name": "Captain Crowley",
+        "count": 1
+      },
+      {
+        "dbf_id": 129935,
+        "name": "Setesh",
+        "count": 1
+      },
+      {
+        "dbf_id": 126002,
+        "name": "Chainbreaker Hogger",
+        "count": 1
+      },
+      {
+        "dbf_id": 132547,
+        "name": "Mastermind Yogg-Saron",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.577,
+      "games": 2768,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D006",
+      "removed": [
+        {
+          "dbf_id": 115655,
+          "name": "Living Flame",
+          "count": 1
+        },
+        {
+          "dbf_id": 115365,
+          "name": "Mother Duck",
+          "count": 2
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 120883,
+          "name": "Lorewalker Cho",
+          "count": 1
+        },
+        {
+          "dbf_id": 69542,
+          "name": "Sen'jin Shieldmasta",
+          "count": 2
+        }
+      ],
+      "rationale": "[no_synergy] A 2-drop that draws a Fire spell is replaced by Lorewalker Cho, which gives the opponent copies of every spell you cast: anti-synergy with this spell-heavy deck. [weak] Both copies of Mother Duck (three 1/1 Rush Ducklings) are replaced by the vanilla 4-cost Taunt Sen'jin Shieldmasta: a clearly weak card."
+    }
+  },
+  {
+    "deck_id": "C006",
+    "deck_code": "AAECAea5AwaongacgQfDgweD2ge+gQjziQgM4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHk7EHlb8Ht+EH1+kHAAA=",
+    "name": "Void C'Thun DH",
+    "hero_class": "DEMONHUNTER",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 97377,
+        "name": "Illidari Studies",
+        "count": 2
+      },
+      {
+        "dbf_id": 122773,
+        "name": "Sigil of the Seas",
+        "count": 2
+      },
+      {
+        "dbf_id": 118222,
+        "name": "Sizzling Cinder",
+        "count": 2
+      },
+      {
+        "dbf_id": 127159,
+        "name": "Cosmic Manifestations",
+        "count": 2
+      },
+      {
+        "dbf_id": 102224,
+        "name": "Cult Neophyte",
+        "count": 2
+      },
+      {
+        "dbf_id": 114654,
+        "name": "Grim Harvest",
+        "count": 2
+      },
+      {
+        "dbf_id": 117686,
+        "name": "Infestation",
+        "count": 2
+      },
+      {
+        "dbf_id": 115626,
+        "name": "Sigil of Cinder",
+        "count": 2
+      },
+      {
+        "dbf_id": 115198,
+        "name": "Wyvern's Slumber",
+        "count": 2
+      },
+      {
+        "dbf_id": 120979,
+        "name": "Chronicle Keeper",
+        "count": 2
+      },
+      {
+        "dbf_id": 114844,
+        "name": "Defiled Spear",
+        "count": 1
+      },
+      {
+        "dbf_id": 126211,
+        "name": "Irida Sinseeker",
+        "count": 1
+      },
+      {
+        "dbf_id": 102184,
+        "name": "Kayn Sunfury",
+        "count": 1
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 120859,
+        "name": "Devious Coyote",
+        "count": 2
+      },
+      {
+        "dbf_id": 131262,
+        "name": "Tentacle Lash",
+        "count": 1
+      },
+      {
+        "dbf_id": 128215,
+        "name": "Gargantuan Slitherer",
+        "count": 2
+      },
+      {
+        "dbf_id": 132339,
+        "name": "C'Thun, Eye of the Empire",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5706,
+      "games": 1970,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D008",
+      "removed": [
+        {
+          "dbf_id": 132347,
+          "name": "Spawn of C'Thun",
+          "count": 2
+        },
+        {
+          "dbf_id": 131262,
+          "name": "Tentacle Lash",
+          "count": 1
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 120979,
+          "name": "Chronicle Keeper",
+          "count": 2
+        },
+        {
+          "dbf_id": 114844,
+          "name": "Defiled Spear",
+          "count": 1
+        }
+      ],
+      "rationale": "[no_synergy] Both copies of the C'Thun payoff minion are replaced by Chronicle Keeper, whose Battlecry needs a Dragon in hand (the deck has none): no C'Thun synergy. [no_synergy] The C'Thun weapon (reduces C'Thun's Cost and triggers a C'Thun ability) is replaced by Defiled Spear, a cheap weapon with no C'Thun synergy."
+    }
+  },
+  {
+    "deck_id": "C007",
+    "deck_code": "AAECAfHhBAyH9gSc8gb9/AbDgweDigeCmAfzmwfSrgeb1Ael+ge3gAiLhggJqdQEgf0GloIHupUH0MUHhOgH2/oH+/sHvYwIAAA=",
+    "name": "Blood DK",
+    "hero_class": "DEATHKNIGHT",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 128004,
+        "name": "Concealing Confection",
+        "count": 2
+      },
+      {
+        "dbf_id": 118259,
+        "name": "Crystal Tender",
+        "count": 1
+      },
+      {
+        "dbf_id": 76329,
+        "name": "Faerie Dragon",
+        "count": 2
+      },
+      {
+        "dbf_id": 114305,
+        "name": "Infested Breath",
+        "count": 2
+      },
+      {
+        "dbf_id": 130555,
+        "name": "Scion of Insight",
+        "count": 2
+      },
+      {
+        "dbf_id": 80647,
+        "name": "Chillfallen Baron",
+        "count": 1
+      },
+      {
+        "dbf_id": 115971,
+        "name": "Demolition Renovator",
+        "count": 1
+      },
+      {
+        "dbf_id": 120658,
+        "name": "Staff of the Endbringer",
+        "count": 1
+      },
+      {
+        "dbf_id": 130395,
+        "name": "Bloodfiend",
+        "count": 2
+      },
+      {
+        "dbf_id": 117762,
+        "name": "Elise the Navigator",
+        "count": 1
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 123600,
+        "name": "Obsessive Technician",
+        "count": 2
+      },
+      {
+        "dbf_id": 132669,
+        "name": "Arrival of the Old Gods",
+        "count": 2
+      },
+      {
+        "dbf_id": 117434,
+        "name": "Reanimated Pterrordax",
+        "count": 2
+      },
+      {
+        "dbf_id": 114966,
+        "name": "Sanguine Infestation",
+        "count": 2
+      },
+      {
+        "dbf_id": 112924,
+        "name": "Boulderfist Ogre",
+        "count": 1
+      },
+      {
+        "dbf_id": 114301,
+        "name": "Hideous Husk",
+        "count": 1
+      },
+      {
+        "dbf_id": 131127,
+        "name": "Fetid Devourer",
+        "count": 1
+      },
+      {
+        "dbf_id": 130341,
+        "name": "G'huun",
+        "count": 1
+      },
+      {
+        "dbf_id": 131851,
+        "name": "Y'Shaarj, Titan Bane",
+        "count": 1
+      },
+      {
+        "dbf_id": 125467,
+        "name": "Deathwing, Worldbreaker",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5172,
+      "games": 1804,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D009",
+      "removed": [
+        {
+          "dbf_id": 130315,
+          "name": "Grafted Knight",
+          "count": 2
+        },
+        {
+          "dbf_id": 114301,
+          "name": "Hideous Husk",
+          "count": 1
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 76329,
+          "name": "Faerie Dragon",
+          "count": 2
+        },
+        {
+          "dbf_id": 112924,
+          "name": "Boulderfist Ogre",
+          "count": 1
+        }
+      ],
+      "rationale": "[no_synergy] Both copies of the Lifesteal 2-drop are replaced by Faerie Dragon: no Lifesteal, no Corpse synergy. [weak] Hideous Husk (Leech synergy) is replaced by the vanilla 6/7 Boulderfist Ogre: a clearly weak card."
+    }
+  },
+  {
+    "deck_id": "C008",
+    "deck_code": "AAECAZ8FBN6gBMODB5f6B8OLCA2cnwSmnwTunwSF/gXP/gbI/wbErge+sgfmxQfx8Aev9gfx/AeygAgAAA==",
+    "name": "Holy Paladin",
+    "hero_class": "PALADIN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 114511,
+        "name": "Dragonscale Armaments",
+        "count": 2
+      },
+      {
+        "dbf_id": 121150,
+        "name": "Acceleration Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 123622,
+        "name": "Convalescence",
+        "count": 2
+      },
+      {
+        "dbf_id": 69614,
+        "name": "Equality",
+        "count": 2
+      },
+      {
+        "dbf_id": 98053,
+        "name": "Resistance Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 129137,
+        "name": "Sun's Reckoning",
+        "count": 2
+      },
+      {
+        "dbf_id": 69532,
+        "name": "Consecration",
+        "count": 2
+      },
+      {
+        "dbf_id": 131122,
+        "name": "Humble Judgment",
+        "count": 2
+      },
+      {
+        "dbf_id": 130673,
+        "name": "Oathbinder's Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 69542,
+        "name": "Sen'jin Shieldmasta",
+        "count": 2
+      },
+      {
+        "dbf_id": 114632,
+        "name": "Ursine Maul",
+        "count": 2
+      },
+      {
+        "dbf_id": 120644,
+        "name": "Chronological Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 130327,
+        "name": "Amitut, Keeper of Amitus",
+        "count": 1
+      },
+      {
+        "dbf_id": 129839,
+        "name": "Halls of Origination",
+        "count": 2
+      },
+      {
+        "dbf_id": 69726,
+        "name": "Sleepy Dragon",
+        "count": 1
+      },
+      {
+        "dbf_id": 132547,
+        "name": "Mastermind Yogg-Saron",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5467,
+      "games": 1317,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D011",
+      "removed": [
+        {
+          "dbf_id": 120011,
+          "name": "Manifested Timeways",
+          "count": 2
+        },
+        {
+          "dbf_id": 114868,
+          "name": "Ursol",
+          "count": 1
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 69542,
+          "name": "Sen'jin Shieldmasta",
+          "count": 2
+        },
+        {
+          "dbf_id": 69726,
+          "name": "Sleepy Dragon",
+          "count": 1
+        }
+      ],
+      "rationale": "[no_synergy] Both copies of the Aura payoff minion (if you control an Aura, deal 3 damage to all enemies) are replaced by a vanilla 4-cost Taunt with no Aura synergy. [weak] The 8-mana Aura enabler Ursol is replaced by Sleepy Dragon, a vanilla 9-mana 6/12 Taunt: a clearly weak card."
+    }
+  },
+  {
+    "deck_id": "C009",
+    "deck_code": "AAECAf0EBqifBLKHB7OHB4uxB4i+B+H2Bwy9nwT5mwfopQfWvAeSxAesxgeqyQed2QeT2get2gf79Qe/jAgAAA==",
+    "name": "Burn Mage",
+    "hero_class": "MAGE",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69565,
+        "name": "Elven Archer",
+        "count": 2
+      },
+      {
+        "dbf_id": 126227,
+        "name": "First Flame",
+        "count": 2
+      },
+      {
+        "dbf_id": 123410,
+        "name": "Sleet Storm",
+        "count": 2
+      },
+      {
+        "dbf_id": 120971,
+        "name": "Violet Spellwing",
+        "count": 1
+      },
+      {
+        "dbf_id": 126109,
+        "name": "Contraband Wands",
+        "count": 2
+      },
+      {
+        "dbf_id": 115635,
+        "name": "Smoldering Grove",
+        "count": 1
+      },
+      {
+        "dbf_id": 118265,
+        "name": "Story of the Waygate",
+        "count": 2
+      },
+      {
+        "dbf_id": 119528,
+        "name": "Arcane Barrage",
+        "count": 2
+      },
+      {
+        "dbf_id": 129787,
+        "name": "Cosmic Springs",
+        "count": 2
+      },
+      {
+        "dbf_id": 115634,
+        "name": "Scorching Winds",
+        "count": 1
+      },
+      {
+        "dbf_id": 124074,
+        "name": "Tunneling Geomancer",
+        "count": 2
+      },
+      {
+        "dbf_id": 123692,
+        "name": "Arcane Flow",
+        "count": 2
+      },
+      {
+        "dbf_id": 122632,
+        "name": "Archmage Kalec",
+        "count": 1
+      },
+      {
+        "dbf_id": 129889,
+        "name": "Icebelt Magi",
+        "count": 1
+      },
+      {
+        "dbf_id": 126253,
+        "name": "Tricksy Improviser",
+        "count": 2
+      },
+      {
+        "dbf_id": 132671,
+        "name": "Arrival of the Titans",
+        "count": 2
+      },
+      {
+        "dbf_id": 69544,
+        "name": "Stormwind Champion",
+        "count": 1
+      },
+      {
+        "dbf_id": 122454,
+        "name": "Spellweaver's Brilliance",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.5443,
+      "games": 1141,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D012",
+      "removed": [
+        {
+          "dbf_id": 121174,
+          "name": "Time-Twisted Seer",
+          "count": 2
+        },
+        {
+          "dbf_id": 120971,
+          "name": "Violet Spellwing",
+          "count": 1
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 69565,
+          "name": "Elven Archer",
+          "count": 2
+        },
+        {
+          "dbf_id": 69544,
+          "name": "Stormwind Champion",
+          "count": 1
+        }
+      ],
+      "rationale": "[weak] Both copies of the Spell Damage 1-drop are replaced by Elven Archer (1/1, deal 1 damage): a clearly weak card. [curve_breaker] A 1-mana spell-synergy minion is replaced by the 7-mana Stormwind Champion: far too expensive for a burn deck."
+    }
+  },
+  {
+    "deck_id": "C010",
+    "deck_code": "AAECAf0GBoOgBMODB/bBB9vgB6D2B+35BwyxnwTQngbTngbXlweEmQeirQekrQeorQeB9geK9geN9gfr+QcAAA==",
+    "name": "Zoolock",
+    "hero_class": "WARLOCK",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 117892,
+        "name": "Cursed Catacombs",
+        "count": 2
+      },
+      {
+        "dbf_id": 120484,
+        "name": "Entropic Continuity",
+        "count": 2
+      },
+      {
+        "dbf_id": 129805,
+        "name": "Floating Lessons",
+        "count": 2
+      },
+      {
+        "dbf_id": 102227,
+        "name": "Glacial Shard",
+        "count": 2
+      },
+      {
+        "dbf_id": 69553,
+        "name": "Mortal Coil",
+        "count": 2
+      },
+      {
+        "dbf_id": 117719,
+        "name": "Platysaur",
+        "count": 2
+      },
+      {
+        "dbf_id": 123126,
+        "name": "Twilight Egg",
+        "count": 1
+      },
+      {
+        "dbf_id": 102224,
+        "name": "Cult Neophyte",
+        "count": 2
+      },
+      {
+        "dbf_id": 129793,
+        "name": "Ritual of Summoning",
+        "count": 2
+      },
+      {
+        "dbf_id": 120482,
+        "name": "Twilight Timehopper",
+        "count": 2
+      },
+      {
+        "dbf_id": 127067,
+        "name": "Godfather Kazakus",
+        "count": 1
+      },
+      {
+        "dbf_id": 130283,
+        "name": "Mawman Cultist",
+        "count": 2
+      },
+      {
+        "dbf_id": 129802,
+        "name": "Blasphemy",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 130285,
+        "name": "Zakajz the Corruptor",
+        "count": 1
+      },
+      {
+        "dbf_id": 120488,
+        "name": "Ruinous Velocidrake",
+        "count": 2
+      },
+      {
+        "dbf_id": 129824,
+        "name": "Kith'ix",
+        "count": 1
+      },
+      {
+        "dbf_id": 69635,
+        "name": "Twisting Nether",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5355,
+      "games": 620,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": {
+      "original_deck_id": "D018",
+      "removed": [
+        {
+          "dbf_id": 130281,
+          "name": "Ritual of C'Thun",
+          "count": 2
+        },
+        {
+          "dbf_id": 123126,
+          "name": "Twilight Egg",
+          "count": 1
+        }
+      ],
+      "inserted": [
+        {
+          "dbf_id": 69553,
+          "name": "Mortal Coil",
+          "count": 2
+        },
+        {
+          "dbf_id": 69635,
+          "name": "Twisting Nether",
+          "count": 1
+        }
+      ],
+      "rationale": "[curve_breaker] A 1-drop is replaced by the 8-mana board wipe Twisting Nether, which also destroys the deck's own board: far too expensive for a zoo deck. [no_synergy] Both copies of the C'Thun ritual are replaced by Mortal Coil, a 1-mana removal spell with no C'Thun synergy."
+    }
+  }
+]

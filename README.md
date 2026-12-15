@@ -37,13 +37,22 @@ cp .env.example .env              # then put your API keys in .env
 python scripts/check_formats.py   # checks all JSON files against the schemas
 ```
 
+## Tests
+```bash
+python -m unittest discover -s tests   # all unit tests
+```
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request to `main`: format
+checks (`scripts/check_formats.py`), the unittest suite, a rebuild of `data/cards.json`,
+`data/decks.json` and `data/corrupted_decks.json` (the result must equal the committed files), and
+a check that no `.env` or API key is tracked.
+
 ## Team and roles
 | Role | Member | Responsibility |
 |---|---|---|
 | 1. Data | Zeynep | Card DB, meta decks + winrates |
 | 2. Validator & tools | Gürkan | Deck code encode/decode, legality checks |
 | 3. LLM integration | Eren | API calls, pipeline, logging |
-| 4. Prompts + game expert | Musab | Prompt strategies, corrupted decks, archetype labels |
+| 4. Prompts + game expert | Musab | Prompt strategies, corrupted decks |
 | 5. Evaluation & report | Tan | Metrics, human rating form, plots, report |
 
 Everyone takes part in the blind human rating.

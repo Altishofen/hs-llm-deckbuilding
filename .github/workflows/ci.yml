@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Formats, tests and reproducibility
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # README rule: "Data files must pass python scripts/check_formats.py before they are merged."
+      - name: Check data formats (schemas, 30-card rules)
+        run: python scripts/check_formats.py
+
+      - name: Run the test suite
+        run: python -m unittest discover -s tests -v
+
+      # The generated data files must be reproducible from the raw inputs/spec:
+      # rebuild them and fail if any byte changes (edit the input, not data/*.json).
+      - name: Rebuild data files and verify reproducibility
+        run: |
+          python scripts/build_cards.py
+          python scripts/build_decks.py
+          python scripts/build_corrupted_decks.py
+          if ! git diff --exit-code -- data/; then
+            echo "::error::data/ differs from a fresh rebuild: edit the raw inputs/spec and re-run the build scripts (do not edit generated files by hand)."
+            exit 1
+          fi
+
+      # README rule: "Never commit .env or API keys."
+      - name: Check no .env or API keys are committed
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "::error::.env is tracked by git: remove it and rotate the keys."
+            exit 1
+          fi
+          if git grep -nE '(sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{32,})'; then
+            echo "::error::possible API key found in tracked files."
+            exit 1
+          fi
+          echo "No .env or obvious API keys in tracked files."
