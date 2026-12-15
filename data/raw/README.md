@@ -15,3 +15,17 @@ Sanity check: Mastermind Yogg-Saron costs 10 mana in this file, so the 37.2.2 ba
 
 > This file is never edited by hand. In Phase 2, `scripts/build_cards.py` builds `data/cards.json` from it (it never downloads a fresh copy).
 > To verify your copy: `shasum -a 256 data/raw/cards.collectible.json` must print the SHA-256 above.
+
+## `cards.json` (all cards, incl. non-collectible)
+
+| Field | Value |
+|---|---|
+| Source | `https://api.hearthstonejson.com/v1/260263/enUS/cards.json` (same build 260263) |
+| Downloaded | 2026-12-15 |
+| Size | 10,035,095 bytes |
+| SHA-256 | `14906d398c0faf4765a477a7059c743505997d2c99b4dd3b02f5007a9adab334` |
+| Used for | Only by `scripts/build_decks.py`, to look up **Fabled companion** cards. A Fabled legendary (e.g. Logosh Warrior's TIME_850) adds 2 non-collectible cards to the deck code, so they are not in `cards.collectible.json`. |
+
+## `decks_selected.csv`
+
+The 24 meta decks picked on 2026-12-15 from HSMonk (Diamond–Legend, last 3 days = 12–15 Dec, all after patch 37.2.2), see `docs/data_sources.md`. Input of `scripts/build_decks.py`.

@@ -17,7 +17,6 @@ Dosya, deste nesnelerinden oluşan bir liste. Her deste:
 | `name` | string | Deste adı, örn. `"Aggro Paladin"` |
 | `hero_class` | string | Büyük harfle HearthstoneJSON sınıf adı: `MAGE`, `PALADIN`, `DEATHKNIGHT` … |
 | `format` | string | `"STANDARD"` (projede sadece bu) |
-| `archetype` | string | `aggro`, `midrange`, `control`, `combo` |
 | `cards` | liste | Her eleman `{dbf_id, name, count}`. `count` 1 ya da 2. Toplam 30 olmalı |
 | `stats` | nesne | `winrate` (0–1 arası, örn. 0.553), `games` (oyun sayısı), `source` (`hsguru`/`hsreplay`), `collected_at` (tarih) |
 | `patch` | string | Verinin alındığı yama, örn. `"34.2"`. Tüm desteler aynı meta döneminden olmalı |
