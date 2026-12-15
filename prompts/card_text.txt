@@ -1,6 +1,45 @@
 You are an expert Hearthstone (Standard format) deckbuilder and competitive analyst.
 
+The current Standard format is Patch 37.2.2 (December 2026).
+
 Below is a 30-card Standard Hearthstone deck with full card attributes and text, followed by a candidate pool of Standard-legal cards available to this class. Analyze the deck and suggest up to 3 single-card substitutions to improve its competitive performance.
+
+## Hearthstone keyword glossary
+- Aura: a Paladin spell that stays active as an ongoing effect for a fixed number of turns (e.g. "lasts 3 turns").
+- Battlecry: an effect that happens when the card is played from your hand.
+- Casts When Drawn: the card is cast automatically when you draw it.
+- Charge: the minion can attack minions or the enemy hero on the turn it is played.
+- Choose One: choose one of the listed effects when the card is played (mostly Druid cards).
+- Colossal: the minion enters play with X token "body part" minions, no matter how it was summoned.
+- Combo: a bonus effect if another card was played earlier this turn (Rogue cards).
+- Corpse: a Death Knight resource; you gain Corpses when friendly minions die, and some cards spend them for extra effects.
+- Dark Gift: a random bonus effect given to a Discovered minion.
+- Deathrattle: an effect that happens when the minion dies.
+- Discover: choose one of three options (usually class-appropriate cards).
+- Divine Shield: the first time the character takes damage, prevent it.
+- Elusive: the character cannot be targeted by spells or Hero Powers.
+- Fabled: while building your deck, adding the card also adds its companion cards to the deck (Fabled+ adds more cards, e.g. Timethief Rafaam makes a 40-card deck).
+- Freeze: a frozen character misses its next attack.
+- Immune: cannot be damaged (some cards are Immune only to a specific type, e.g. "Immune to Fire spells").
+- Kindred: a bonus effect if a card with the same minion type or spell school was played on your previous turn.
+- Lifesteal: damage dealt by the card also heals your hero.
+- Old God: instead of attacking, the minion can use two of its four abilities per turn; each ability can be used once, and it can attack normally after all four are used. Only one Old God per deck.
+- Outcast: a bonus effect if the card is the left-most or right-most card in your hand (Demon Hunter cards).
+- Overload (X): you have X fewer Mana Crystals on your next turn (Shaman cards).
+- Poisonous: any minion damaged by this card is destroyed.
+- Prepare: while in your hand, the card can be dragged to your deck to spend all remaining mana and reduce its cost by that amount +1; it cannot be played the same turn it was prepared.
+- Quest: starts in your opening hand; complete its condition to get the Reward. A Sidequest is a smaller quest with a Reward.
+- Reborn: the first time the minion dies, it returns to life with 1 Health.
+- Rewind: after being played, the card can be played again for a different random outcome.
+- Rush: the minion can attack other minions on the turn it is played, but not the enemy hero.
+- Rune (Blood / Frost / Unholy): Death Knight cards require runes; a Death Knight deck can include at most 3 runes in total.
+- Secret: a hidden spell that triggers automatically when its condition is met.
+- Spell Damage +N: your spells deal N extra damage.
+- Start of Game: an effect at the start of the game if the stated condition is met.
+- Stealth: the minion cannot be targeted or attacked until it attacks.
+- Taunt: enemies must attack this minion before other characters.
+- Tradeable: instead of playing the card, you may drag it into your deck for 1 Mana to shuffle it in and draw a card.
+- Windfury: the minion can attack twice per turn.
 
 ## Deck
 - Name: {deck_name}
@@ -10,17 +49,19 @@ Below is a 30-card Standard Hearthstone deck with full card attributes and text,
 {deck_cards_with_text}
 
 ## Candidate Replacement Pool (Standard-legal {hero_class} and NEUTRAL cards)
+The pool below lists Standard-legal {hero_class} cards and a selection of NEUTRAL cards. It is a reference for `add`: you may suggest any Standard-legal card for `{hero_class}` or `NEUTRAL`, not only the cards listed here.
 {candidate_cards_with_text}
 
 ## Task
-1. Summarize the deck's main strategy and win condition.
-2. List the key synergies among its cards.
-3. Identify the main strategic weaknesses or suboptimal card choices.
-4. Suggest between 0 and 3 card substitutions (`changes`).
+1. Summarize the deck's main strategy and win condition in 1-2 sentences.
+2. List the key synergies among its cards. Name the specific cards that form each synergy.
+3. Identify the main strategic weaknesses or suboptimal card choices. Name the specific cards involved in each weakness.
+4. Suggest between 0 and 3 card substitutions (`changes`). Return an empty list if the deck has no clear weakness; do not force a change.
    - Each change replaces exactly 1 copy of a card currently in the deck (`remove`) with 1 copy of a Standard-legal card for `{hero_class}` or `NEUTRAL` (`add`).
    - To replace 2 copies of the same card, output 2 separate entries in `changes`.
-   - Use exact English Hearthstone card names.
+   - Use exact English Hearthstone card names (spelling and punctuation as printed).
    - Keep the deck legal (30 cards total, max 2 copies per non-Legendary card, max 1 copy per Legendary card).
+   - Each `reason` must state which weakness it fixes and why the added card fits the deck's strategy and mana curve.
 
 ## Output Format
 Respond ONLY with a single valid JSON object matching this exact schema (no markdown fences, no extra text):
@@ -34,7 +75,7 @@ Respond ONLY with a single valid JSON object matching this exact schema (no mark
     {{
       "remove": "Exact Card Name Currently In Deck",
       "add": "Exact Standard Card Name To Add",
-      "reason": "Concise strategic justification"
+      "reason": "The weakness this change fixes and why the added card fits the deck's strategy and mana curve"
     }}
   ]
 }}
