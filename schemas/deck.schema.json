@@ -16,7 +16,7 @@
     },
     "deck": {
       "type": "object",
-      "required": ["deck_id", "deck_code", "name", "hero_class", "format", "archetype", "cards", "stats", "patch", "corruption"],
+      "required": ["deck_id", "deck_code", "name", "hero_class", "format", "cards", "stats", "patch", "corruption"],
       "properties": {
         "deck_id": { "type": "string", "pattern": "^[DC][0-9]{3}$" },
         "deck_code": { "type": "string", "minLength": 10 },
@@ -26,7 +26,6 @@
           "enum": ["DEATHKNIGHT", "DEMONHUNTER", "DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR"]
         },
         "format": { "type": "string", "enum": ["STANDARD"] },
-        "archetype": { "type": "string", "enum": ["aggro", "midrange", "control", "combo"] },
         "cards": { "type": "array", "items": { "$ref": "#/$defs/cardEntry" }, "minItems": 15 },
         "stats": {
           "type": "object",

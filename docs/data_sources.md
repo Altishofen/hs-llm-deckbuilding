@@ -19,7 +19,7 @@ The `latest` URL changes with every patch. The same file is pinned at
 
 - **Scope:** all collectible enUS cards (8,342), Standard and Wild sets, no tokens, hero powers or enchantments. The file has no Standard flag; `build_cards.py` adds `is_standard` from the set list below.
 - **Fields kept in `data/cards.json` (see `FORMATS.md`):** `dbfId`, `id`, `name`, `cardClass`, `classes`, `cost`, `attack`, `health`, `type`, `rarity`, `set`, `text`, `mechanics` + computed `is_standard`.
-- **Standard sets observed in meta decks:** `CORE`, `EMERALD_DREAM`, `THE_LOST_CITY`, `TIME_TRAVEL`, `CATACLYSM`, `ESCAPEFROM_VIOLET_HOLD`, `BE` (Reign of the Black Empire). To be confirmed against an official source at the start of Phase 2.
+- **Standard sets (patch 37.2.2):** `CORE`, `EVENT`, `EMERALD_DREAM`, `THE_LOST_CITY`, `TIME_TRAVEL`, `CATACLYSM`, `ESCAPEFROM_VIOLET_HOLD`, `BE` (Reign of the Black Empire). Source: [Standard format, Hearthstone Wiki](https://hearthstone.wiki.gg/wiki/Standard_format). Used by `scripts/build_cards.py`: 1,328 Standard cards out of 7,543 (hero skins dropped).
 
 ## 2. Meta period
 
@@ -75,11 +75,11 @@ Note for RQ2 (winrate difference metric): HSGuru gives an impact value (relative
 
 ## 6. Deck selection criteria (proposal, to be agreed with R4)
 
-1. Ranked Standard, patch 37.2.2, rank Diamond–Legend, source HSGuru.
+1. Ranked Standard, patch 37.2.2, rank Diamond–Legend, source HSGuru (updated 15 Dec: HSMonk, see section 8).
 2. **At least 400 games** per deck (HSGuru "Min 400" filter). At Diamond–Legend most top decks have 400–1,000 games, so the ≥ 1,000 example from the project plan would leave too few decks.
-3. **25–30 meta decks (`D001`–`D030`) from at least 8 of the 11 classes**, at most 4 decks per class. Plus 8–10 corrupted decks (`C001`–`C010`) made by R4.
-4. **Archetype mix:** at least 4–5 decks each of `aggro`, `midrange`, `control`, `combo` where the meta allows (labels by R4).
-5. Two lists of the same archetype must differ by at least 5 cards, so we do not pick near-duplicates.
+3. **20–25 meta decks (`D001`–`D025`) from at least 8 of the 11 classes**, at most 3 decks per class. Plus 8–10 corrupted decks (`C001`–`C010`) made by R4, so about 30–35 decks in total (≈ 120–140 runs for 2 models × 2 prompts). The project plan suggested 25–30; we use 20–25 because few decks reach 400 games at Diamond–Legend and to keep cost and human rating manageable.
+4. **No archetype labels** (team decision, 15 Dec 2026): decks are not tagged aggro/midrange/control/combo, so there is no archetype-mix rule.
+5. Two lists of the same class must differ by at least 5 cards, so we do not pick near-duplicates.
 6. Ranking: by number of games first, winrate as a tie-breaker. We do not select by winrate, so the dataset is not biased towards only the best decks.
 7. Every deck must pass the validator and `scripts/check_formats.py`.
 8. In `decks.json`: `patch = "37.2.2"`, `stats.source = "hsguru"`, `stats.collected_at` = retrieval date.
@@ -91,3 +91,17 @@ Note for RQ2 (winrate difference metric): HSGuru gives an impact value (relative
 - **Main card metric for RQ2:** proposal is HSGuru Drawn Impact; to be agreed with R4 and R5.
 - **Minimum sample for card stats:** ignore card values based on very few games (e.g. fewer than 50 draws).
 - **Limitation for the report:** HSReplay free data is Bronze–Gold only; HSGuru and HSReplay data come only from players who use a deck tracker, not all players; and a card's general winrate does not guarantee the same effect in every deck. Both go into Discussion & Threats.
+
+## 8. Deck collection, 15 December 2026 (update)
+
+- **Source changed to HSMonk** (`hsmonk.com/decks`, free). It uses the same Firestone tracker data as HSGuru, but shows far more games per deck and gives deck codes for every list. In `decks.json` the source is `"other"` (HSMonk is not in the schema enum).
+- **Filters:** Standard · Diamond–Legend · **last 3 days (12–15 Dec)**. We did not use "Since the last patch": it showed ~7M games and Yogg Warrior on top, so it clearly includes data from before 37.2.2 (Yogg nerf, 10 Dec). The 3-day window is fully inside 37.2.2.
+- **Winrate:** HSMonk shows rounded percentages; we took the exact value from the page's win-rate marker (e.g. 57.64%).
+- **Selection:** sorted by games; at least 400 games; one list per archetype name (the most played), max 3 decks per class; 24 decks, all 11 classes. Result in `data/raw/decks_selected.csv`.
+- **Excluded on purpose:**
+  - *XL Rafaamlock* (3,180 games): 40-card deck (Timethief Rafaam).
+  - *Thief Priest* (899 games): 20-card deck (Azalina Soulsever).
+  - *N'Zoth Rogue* (633 games): only 3 cards different from Mill Rogue.
+  - Decks under 400 games.
+- **Fabled cards:** 6 decks contain a Fabled legendary, whose 2 companion cards are non-collectible but in the deck code (e.g. Logosh Warrior: Broll and Valeera, Blood Fighter). `build_decks.py` accepts them; **R2's validator must accept them too.**
+- **Sideboard:** Pure Paladin (D017) uses Commander Beatrix's sideboard. The sideboard card is ignored in `cards`; to be confirmed with R2/R4.

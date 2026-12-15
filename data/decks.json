@@ -1,0 +1,2625 @@
+[
+  {
+    "deck_id": "D001",
+    "deck_code": "AAECAZICCqn1BqGBB8ODB6+HB6yIB4KYB+DAB+LAB+XEB/OJCAqunwTTngaqrwesrwfosQe+sgfXwAfX6Qf7iQi3jAgAAA==",
+    "name": "C'Thun Druid",
+    "hero_class": "DRUID",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69550,
+        "name": "Innervate",
+        "count": 2
+      },
+      {
+        "dbf_id": 102227,
+        "name": "Glacial Shard",
+        "count": 2
+      },
+      {
+        "dbf_id": 120746,
+        "name": "Waveshaping",
+        "count": 2
+      },
+      {
+        "dbf_id": 120748,
+        "name": "Ebb and Flow",
+        "count": 2
+      },
+      {
+        "dbf_id": 121064,
+        "name": "Press the Advantage",
+        "count": 2
+      },
+      {
+        "dbf_id": 121150,
+        "name": "Acceleration Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 122967,
+        "name": "Felwood Treant",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 117762,
+        "name": "Elise the Navigator",
+        "count": 1
+      },
+      {
+        "dbf_id": 132347,
+        "name": "Spawn of C'Thun",
+        "count": 2
+      },
+      {
+        "dbf_id": 132663,
+        "name": "Arcane Seal",
+        "count": 2
+      },
+      {
+        "dbf_id": 115631,
+        "name": "Amirdrassil",
+        "count": 1
+      },
+      {
+        "dbf_id": 122976,
+        "name": "Wickerfang",
+        "count": 1
+      },
+      {
+        "dbf_id": 128215,
+        "name": "Gargantuan Slitherer",
+        "count": 2
+      },
+      {
+        "dbf_id": 114849,
+        "name": "Naralex, Herald of the Flights",
+        "count": 1
+      },
+      {
+        "dbf_id": 123493,
+        "name": "Bashana Runetotem",
+        "count": 1
+      },
+      {
+        "dbf_id": 122978,
+        "name": "Merithra of the Dream",
+        "count": 1
+      },
+      {
+        "dbf_id": 113321,
+        "name": "Ysera, Emerald Aspect",
+        "count": 1
+      },
+      {
+        "dbf_id": 115756,
+        "name": "Fyrakk the Blazing",
+        "count": 1
+      },
+      {
+        "dbf_id": 132339,
+        "name": "C'Thun, Eye of the Empire",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5764,
+      "games": 13352,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D002",
+    "deck_code": "AAECAaoICNOeBsODB/SqB9C/B4LUB5vUB9DbB4jdBwvt5gbXlwfgnQftrAexsAePvgfJwAfI5Qfm/Qe3/gfA/wcAAA==",
+    "name": "Zee Shaman",
+    "hero_class": "SHAMAN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 130790,
+        "name": "Witch's Apprentice",
+        "count": 2
+      },
+      {
+        "dbf_id": 102227,
+        "name": "Glacial Shard",
+        "count": 1
+      },
+      {
+        "dbf_id": 111469,
+        "name": "Fire Fly",
+        "count": 2
+      },
+      {
+        "dbf_id": 117719,
+        "name": "Platysaur",
+        "count": 2
+      },
+      {
+        "dbf_id": 120881,
+        "name": "Wailing Vapor",
+        "count": 2
+      },
+      {
+        "dbf_id": 118496,
+        "name": "Holy Eggbearer",
+        "count": 2
+      },
+      {
+        "dbf_id": 120429,
+        "name": "Prize Vendor",
+        "count": 2
+      },
+      {
+        "dbf_id": 122953,
+        "name": "Skywall Sentinel",
+        "count": 2
+      },
+      {
+        "dbf_id": 126600,
+        "name": "Warden Maiev",
+        "count": 1
+      },
+      {
+        "dbf_id": 131008,
+        "name": "Elemental of Madness",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 127688,
+        "name": "Hijacked Securitybot",
+        "count": 2
+      },
+      {
+        "dbf_id": 130871,
+        "name": "Eyemaul",
+        "count": 2
+      },
+      {
+        "dbf_id": 120180,
+        "name": "The Curator",
+        "count": 1
+      },
+      {
+        "dbf_id": 122639,
+        "name": "Envoy of the End",
+        "count": 2
+      },
+      {
+        "dbf_id": 122832,
+        "name": "Ultraxion",
+        "count": 1
+      },
+      {
+        "dbf_id": 126416,
+        "name": "Mug'Zee",
+        "count": 1
+      },
+      {
+        "dbf_id": 125442,
+        "name": "Al'Akir, Lord of Storms",
+        "count": 1
+      },
+      {
+        "dbf_id": 125467,
+        "name": "Deathwing, Worldbreaker",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5959,
+      "games": 8458,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D003",
+    "deck_code": "AAECAZICAt3YB6f3Bw71gQfXlwfIrgeqrwfWwAffwAep2Af92QfK5wf87gfl9gep+AeggQicgggAAA==",
+    "name": "Chef Druid",
+    "hero_class": "DRUID",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 114933,
+        "name": "Dreambound Raptor",
+        "count": 2
+      },
+      {
+        "dbf_id": 117719,
+        "name": "Platysaur",
+        "count": 2
+      },
+      {
+        "dbf_id": 120648,
+        "name": "Storm the Gates",
+        "count": 2
+      },
+      {
+        "dbf_id": 120746,
+        "name": "Waveshaping",
+        "count": 2
+      },
+      {
+        "dbf_id": 122966,
+        "name": "Crystalspine Cub",
+        "count": 2
+      },
+      {
+        "dbf_id": 122975,
+        "name": "Azshara's Triumph",
+        "count": 2
+      },
+      {
+        "dbf_id": 127946,
+        "name": "Spiderling",
+        "count": 2
+      },
+      {
+        "dbf_id": 130089,
+        "name": "Bloatray",
+        "count": 2
+      },
+      {
+        "dbf_id": 129959,
+        "name": "Watfin",
+        "count": 1
+      },
+      {
+        "dbf_id": 131232,
+        "name": "Titan Sized",
+        "count": 2
+      },
+      {
+        "dbf_id": 125993,
+        "name": "Spiteful Chef",
+        "count": 2
+      },
+      {
+        "dbf_id": 126045,
+        "name": "Chef Neth'rek",
+        "count": 1
+      },
+      {
+        "dbf_id": 126205,
+        "name": "Lethal Recipe",
+        "count": 2
+      },
+      {
+        "dbf_id": 128892,
+        "name": "F3TCH3R",
+        "count": 2
+      },
+      {
+        "dbf_id": 129893,
+        "name": "Primordial Bear",
+        "count": 2
+      },
+      {
+        "dbf_id": 131356,
+        "name": "Raptor Herald",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.5806,
+      "games": 7225,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D004",
+    "deck_code": "AAECAaoICMODB4++B9C/B4LUB5vUB9DbB4jdB/OJCAvt5gbXlwfgnQexsAfJwAfI5QfX6Qfm/Qe3/gfA/wf7iQgAAA==",
+    "name": "Zee C'Thun Shaman",
+    "hero_class": "SHAMAN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 130790,
+        "name": "Witch's Apprentice",
+        "count": 2
+      },
+      {
+        "dbf_id": 111469,
+        "name": "Fire Fly",
+        "count": 2
+      },
+      {
+        "dbf_id": 117719,
+        "name": "Platysaur",
+        "count": 2
+      },
+      {
+        "dbf_id": 120881,
+        "name": "Wailing Vapor",
+        "count": 2
+      },
+      {
+        "dbf_id": 118496,
+        "name": "Holy Eggbearer",
+        "count": 2
+      },
+      {
+        "dbf_id": 122953,
+        "name": "Skywall Sentinel",
+        "count": 2
+      },
+      {
+        "dbf_id": 126600,
+        "name": "Warden Maiev",
+        "count": 1
+      },
+      {
+        "dbf_id": 131008,
+        "name": "Elemental of Madness",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 127688,
+        "name": "Hijacked Securitybot",
+        "count": 2
+      },
+      {
+        "dbf_id": 130871,
+        "name": "Eyemaul",
+        "count": 2
+      },
+      {
+        "dbf_id": 132347,
+        "name": "Spawn of C'Thun",
+        "count": 2
+      },
+      {
+        "dbf_id": 122639,
+        "name": "Envoy of the End",
+        "count": 1
+      },
+      {
+        "dbf_id": 122832,
+        "name": "Ultraxion",
+        "count": 1
+      },
+      {
+        "dbf_id": 126416,
+        "name": "Mug'Zee",
+        "count": 1
+      },
+      {
+        "dbf_id": 128215,
+        "name": "Gargantuan Slitherer",
+        "count": 2
+      },
+      {
+        "dbf_id": 125442,
+        "name": "Al'Akir, Lord of Storms",
+        "count": 1
+      },
+      {
+        "dbf_id": 125467,
+        "name": "Deathwing, Worldbreaker",
+        "count": 1
+      },
+      {
+        "dbf_id": 132339,
+        "name": "C'Thun, Eye of the Empire",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5645,
+      "games": 5283,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D005",
+    "deck_code": "AAECAa0GBKiWB7DfB9zgB4XrBw2FnwTFlAfkngfSrwebvweyxQevyQeT3wfV4AfZ4Af04Afo8Qfh+gcAAA==",
+    "name": "Quest Priest",
+    "hero_class": "PRIEST",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69509,
+        "name": "Holy Smite",
+        "count": 2
+      },
+      {
+        "dbf_id": 117544,
+        "name": "Reach Equilibrium",
+        "count": 1
+      },
+      {
+        "dbf_id": 120786,
+        "name": "Power Word: Shield",
+        "count": 2
+      },
+      {
+        "dbf_id": 122779,
+        "name": "Mend",
+        "count": 2
+      },
+      {
+        "dbf_id": 126867,
+        "name": "Undeath Sentence",
+        "count": 2
+      },
+      {
+        "dbf_id": 129256,
+        "name": "Entropic Rift",
+        "count": 2
+      },
+      {
+        "dbf_id": 118628,
+        "name": "Ritual of Life",
+        "count": 2
+      },
+      {
+        "dbf_id": 126896,
+        "name": "Holy Embrace",
+        "count": 1
+      },
+      {
+        "dbf_id": 127061,
+        "name": "Haunt",
+        "count": 2
+      },
+      {
+        "dbf_id": 127065,
+        "name": "Specter Specialist",
+        "count": 2
+      },
+      {
+        "dbf_id": 130401,
+        "name": "Elder Word: Foresight",
+        "count": 2
+      },
+      {
+        "dbf_id": 117317,
+        "name": "Gravedawn Sunbloom",
+        "count": 2
+      },
+      {
+        "dbf_id": 127092,
+        "name": "Slime 'em!",
+        "count": 2
+      },
+      {
+        "dbf_id": 123570,
+        "name": "Medivh's Triumph",
+        "count": 2
+      },
+      {
+        "dbf_id": 124079,
+        "name": "Soothsayer",
+        "count": 2
+      },
+      {
+        "dbf_id": 127068,
+        "name": "Raith Van Geist",
+        "count": 1
+      },
+      {
+        "dbf_id": 128389,
+        "name": "N'Zoth, Dream's End",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5455,
+      "games": 3208,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D006",
+    "deck_code": "AAECAQcG69YHstgHq+AH3fEHj/cHw4sIDOPmBqWFB8eHB+iHB5XCB5vCB5zCB6ngB/vgB5L3B5v3B4f8BwAA",
+    "name": "Yogg Warrior",
+    "hero_class": "WARRIOR",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 111459,
+        "name": "Sanguine Depths",
+        "count": 2
+      },
+      {
+        "dbf_id": 123164,
+        "name": "Torch",
+        "count": 2
+      },
+      {
+        "dbf_id": 127099,
+        "name": "Cannonmaster",
+        "count": 2
+      },
+      {
+        "dbf_id": 129938,
+        "name": "Stone Gauntlet",
+        "count": 2
+      },
+      {
+        "dbf_id": 115655,
+        "name": "Living Flame",
+        "count": 2
+      },
+      {
+        "dbf_id": 115688,
+        "name": "Shadowflame Suffusion",
+        "count": 2
+      },
+      {
+        "dbf_id": 123157,
+        "name": "Searing Fissure",
+        "count": 2
+      },
+      {
+        "dbf_id": 127017,
+        "name": "Hook n' Heave",
+        "count": 2
+      },
+      {
+        "dbf_id": 130567,
+        "name": "Tol'vir Vanguard",
+        "count": 2
+      },
+      {
+        "dbf_id": 123163,
+        "name": "Erupting Volcano",
+        "count": 2
+      },
+      {
+        "dbf_id": 129947,
+        "name": "Forge of Origination",
+        "count": 2
+      },
+      {
+        "dbf_id": 115365,
+        "name": "Mother Duck",
+        "count": 2
+      },
+      {
+        "dbf_id": 125803,
+        "name": "Warptooth",
+        "count": 1
+      },
+      {
+        "dbf_id": 129245,
+        "name": "Archaedas",
+        "count": 1
+      },
+      {
+        "dbf_id": 127019,
+        "name": "Captain Crowley",
+        "count": 1
+      },
+      {
+        "dbf_id": 129935,
+        "name": "Setesh",
+        "count": 1
+      },
+      {
+        "dbf_id": 126002,
+        "name": "Chainbreaker Hogger",
+        "count": 1
+      },
+      {
+        "dbf_id": 132547,
+        "name": "Mastermind Yogg-Saron",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.577,
+      "games": 2768,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D007",
+    "deck_code": "AAECAQcKw4MHhJ0Hm6UHnaUHnqUHstgH3fEHj/cHm/cHi4YICoagBI7UBMeHB/yvB4+xB9CyB7DBB5zCB5TZB4f8BwAA",
+    "name": "Logosh Warrior",
+    "hero_class": "WARRIOR",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69638,
+        "name": "Slam",
+        "count": 2
+      },
+      {
+        "dbf_id": 121168,
+        "name": "Eternal Toil",
+        "count": 2
+      },
+      {
+        "dbf_id": 123164,
+        "name": "Torch",
+        "count": 2
+      },
+      {
+        "dbf_id": 76302,
+        "name": "Shield Block",
+        "count": 2
+      },
+      {
+        "dbf_id": 115655,
+        "name": "Living Flame",
+        "count": 2
+      },
+      {
+        "dbf_id": 120975,
+        "name": "Precursory Strike",
+        "count": 2
+      },
+      {
+        "dbf_id": 130567,
+        "name": "Tol'vir Vanguard",
+        "count": 2
+      },
+      {
+        "dbf_id": 129947,
+        "name": "Forge of Origination",
+        "count": 1
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 129245,
+        "name": "Archaedas",
+        "count": 1
+      },
+      {
+        "dbf_id": 120828,
+        "name": "For Glory!",
+        "count": 2
+      },
+      {
+        "dbf_id": 123056,
+        "name": "Decimation",
+        "count": 2
+      },
+      {
+        "dbf_id": 126100,
+        "name": "Crowd Control",
+        "count": 2
+      },
+      {
+        "dbf_id": 129935,
+        "name": "Setesh",
+        "count": 1
+      },
+      {
+        "dbf_id": 119451,
+        "name": "Lo'Gosh, Blood Fighter",
+        "count": 1
+      },
+      {
+        "dbf_id": 119453,
+        "name": "Broll, Blood Fighter",
+        "count": 1
+      },
+      {
+        "dbf_id": 119454,
+        "name": "Valeera, Blood Fighter",
+        "count": 1
+      },
+      {
+        "dbf_id": 118404,
+        "name": "The Great Dracorex",
+        "count": 1
+      },
+      {
+        "dbf_id": 126002,
+        "name": "Chainbreaker Hogger",
+        "count": 1
+      },
+      {
+        "dbf_id": 131851,
+        "name": "Y'Shaarj, Titan Bane",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.4969,
+      "games": 2568,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D008",
+    "deck_code": "AAECAea5AwSongbDgweD2gfziQgN4fgF0J4G3v8G/oMHqocHtpcHzpsHm7AHlb8Ht+EH1+kHvoEI+4kIAAA=",
+    "name": "Void C'Thun DH",
+    "hero_class": "DEMONHUNTER",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 97377,
+        "name": "Illidari Studies",
+        "count": 2
+      },
+      {
+        "dbf_id": 118222,
+        "name": "Sizzling Cinder",
+        "count": 2
+      },
+      {
+        "dbf_id": 122773,
+        "name": "Sigil of the Seas",
+        "count": 2
+      },
+      {
+        "dbf_id": 102224,
+        "name": "Cult Neophyte",
+        "count": 2
+      },
+      {
+        "dbf_id": 114654,
+        "name": "Grim Harvest",
+        "count": 2
+      },
+      {
+        "dbf_id": 115626,
+        "name": "Sigil of Cinder",
+        "count": 2
+      },
+      {
+        "dbf_id": 117686,
+        "name": "Infestation",
+        "count": 2
+      },
+      {
+        "dbf_id": 127159,
+        "name": "Cosmic Manifestations",
+        "count": 2
+      },
+      {
+        "dbf_id": 115198,
+        "name": "Wyvern's Slumber",
+        "count": 2
+      },
+      {
+        "dbf_id": 102184,
+        "name": "Kayn Sunfury",
+        "count": 1
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 126211,
+        "name": "Irida Sinseeker",
+        "count": 1
+      },
+      {
+        "dbf_id": 132347,
+        "name": "Spawn of C'Thun",
+        "count": 2
+      },
+      {
+        "dbf_id": 120859,
+        "name": "Devious Coyote",
+        "count": 2
+      },
+      {
+        "dbf_id": 131262,
+        "name": "Tentacle Lash",
+        "count": 2
+      },
+      {
+        "dbf_id": 128215,
+        "name": "Gargantuan Slitherer",
+        "count": 2
+      },
+      {
+        "dbf_id": 132339,
+        "name": "C'Thun, Eye of the Empire",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5706,
+      "games": 1970,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D009",
+    "deck_code": "AAECAfHhBAqH9gTDgweDigeCmAfzmwfSrgeb1Ael+ge3gAiLhggK/fwGgf0GloIHupUH0MUHhOgHi/oH2/oH+/sHvYwIAAA=",
+    "name": "Blood DK",
+    "hero_class": "DEATHKNIGHT",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 128004,
+        "name": "Concealing Confection",
+        "count": 2
+      },
+      {
+        "dbf_id": 114305,
+        "name": "Infested Breath",
+        "count": 2
+      },
+      {
+        "dbf_id": 118259,
+        "name": "Crystal Tender",
+        "count": 1
+      },
+      {
+        "dbf_id": 130315,
+        "name": "Grafted Knight",
+        "count": 2
+      },
+      {
+        "dbf_id": 130555,
+        "name": "Scion of Insight",
+        "count": 2
+      },
+      {
+        "dbf_id": 80647,
+        "name": "Chillfallen Baron",
+        "count": 1
+      },
+      {
+        "dbf_id": 115971,
+        "name": "Demolition Renovator",
+        "count": 1
+      },
+      {
+        "dbf_id": 120658,
+        "name": "Staff of the Endbringer",
+        "count": 1
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 117762,
+        "name": "Elise the Navigator",
+        "count": 1
+      },
+      {
+        "dbf_id": 123600,
+        "name": "Obsessive Technician",
+        "count": 2
+      },
+      {
+        "dbf_id": 130395,
+        "name": "Bloodfiend",
+        "count": 2
+      },
+      {
+        "dbf_id": 114966,
+        "name": "Sanguine Infestation",
+        "count": 2
+      },
+      {
+        "dbf_id": 117434,
+        "name": "Reanimated Pterrordax",
+        "count": 2
+      },
+      {
+        "dbf_id": 132669,
+        "name": "Arrival of the Old Gods",
+        "count": 2
+      },
+      {
+        "dbf_id": 114301,
+        "name": "Hideous Husk",
+        "count": 2
+      },
+      {
+        "dbf_id": 131127,
+        "name": "Fetid Devourer",
+        "count": 1
+      },
+      {
+        "dbf_id": 130341,
+        "name": "G'huun",
+        "count": 1
+      },
+      {
+        "dbf_id": 131851,
+        "name": "Y'Shaarj, Titan Bane",
+        "count": 1
+      },
+      {
+        "dbf_id": 125467,
+        "name": "Deathwing, Worldbreaker",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5172,
+      "games": 1804,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D010",
+    "deck_code": "AAECAfHhBA6z9wTRngbX5Qal/AaB/QaXggfDgweCmAfSrgfisQePwged2we/3weLhggIh/YEupUHjr8Hk78H+/sHhfwH0f0HvYwIAAA=",
+    "name": "BFU Vyranoth DK",
+    "hero_class": "DEATHKNIGHT",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 114967,
+        "name": "Morbid Swarm",
+        "count": 1
+      },
+      {
+        "dbf_id": 102225,
+        "name": "Dirty Rat",
+        "count": 1
+      },
+      {
+        "dbf_id": 114305,
+        "name": "Infested Breath",
+        "count": 1
+      },
+      {
+        "dbf_id": 122766,
+        "name": "Command Claw",
+        "count": 2
+      },
+      {
+        "dbf_id": 130555,
+        "name": "Scion of Insight",
+        "count": 2
+      },
+      {
+        "dbf_id": 80647,
+        "name": "Chillfallen Baron",
+        "count": 2
+      },
+      {
+        "dbf_id": 120658,
+        "name": "Staff of the Endbringer",
+        "count": 1
+      },
+      {
+        "dbf_id": 130565,
+        "name": "Fleshshape",
+        "count": 2
+      },
+      {
+        "dbf_id": 111319,
+        "name": "Nerubian Swarmguard",
+        "count": 1
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 117762,
+        "name": "Elise the Navigator",
+        "count": 1
+      },
+      {
+        "dbf_id": 122771,
+        "name": "Chromatic Broodmother",
+        "count": 2
+      },
+      {
+        "dbf_id": 126365,
+        "name": "Blood Doctor Thal'ena",
+        "count": 1
+      },
+      {
+        "dbf_id": 117434,
+        "name": "Reanimated Pterrordax",
+        "count": 2
+      },
+      {
+        "dbf_id": 126911,
+        "name": "Emergency Surgery",
+        "count": 1
+      },
+      {
+        "dbf_id": 132669,
+        "name": "Arrival of the Old Gods",
+        "count": 2
+      },
+      {
+        "dbf_id": 80819,
+        "name": "Gnome Muncher",
+        "count": 1
+      },
+      {
+        "dbf_id": 123151,
+        "name": "Vyranoth",
+        "count": 1
+      },
+      {
+        "dbf_id": 121058,
+        "name": "Remnant of Rage",
+        "count": 1
+      },
+      {
+        "dbf_id": 130769,
+        "name": "Titanic Thrasher",
+        "count": 2
+      },
+      {
+        "dbf_id": 131851,
+        "name": "Y'Shaarj, Titan Bane",
+        "count": 1
+      },
+      {
+        "dbf_id": 114213,
+        "name": "Briarspawn Drake",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5203,
+      "games": 1553,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D011",
+    "deck_code": "AAECAZ8FBLSBB8ODB5f6B8OLCA2cnwTunwSF/gXP/gbI/wbLqQfErge+sgfmxQfx8Aev9gfx/AeygAgAAA==",
+    "name": "Holy Paladin",
+    "hero_class": "PALADIN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 114511,
+        "name": "Dragonscale Armaments",
+        "count": 2
+      },
+      {
+        "dbf_id": 69614,
+        "name": "Equality",
+        "count": 2
+      },
+      {
+        "dbf_id": 98053,
+        "name": "Resistance Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 121150,
+        "name": "Acceleration Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 123622,
+        "name": "Convalescence",
+        "count": 2
+      },
+      {
+        "dbf_id": 129137,
+        "name": "Sun's Reckoning",
+        "count": 2
+      },
+      {
+        "dbf_id": 69532,
+        "name": "Consecration",
+        "count": 2
+      },
+      {
+        "dbf_id": 130673,
+        "name": "Oathbinder's Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 131122,
+        "name": "Humble Judgment",
+        "count": 2
+      },
+      {
+        "dbf_id": 114632,
+        "name": "Ursine Maul",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 120011,
+        "name": "Manifested Timeways",
+        "count": 2
+      },
+      {
+        "dbf_id": 120644,
+        "name": "Chronological Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 130327,
+        "name": "Amitut, Keeper of Amitus",
+        "count": 1
+      },
+      {
+        "dbf_id": 114868,
+        "name": "Ursol",
+        "count": 1
+      },
+      {
+        "dbf_id": 129839,
+        "name": "Halls of Origination",
+        "count": 2
+      },
+      {
+        "dbf_id": 132547,
+        "name": "Mastermind Yogg-Saron",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5467,
+      "games": 1317,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D012",
+    "deck_code": "AAECAf0EBLKHB7OHB4i+B+H2Bw35mwfopQeLsQfWsgfWvAeSxAesxgeqyQed2QeT2get2gf79Qe/jAgAAA==",
+    "name": "Burn Mage",
+    "hero_class": "MAGE",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 120971,
+        "name": "Violet Spellwing",
+        "count": 2
+      },
+      {
+        "dbf_id": 121174,
+        "name": "Time-Twisted Seer",
+        "count": 2
+      },
+      {
+        "dbf_id": 123410,
+        "name": "Sleet Storm",
+        "count": 2
+      },
+      {
+        "dbf_id": 126227,
+        "name": "First Flame",
+        "count": 2
+      },
+      {
+        "dbf_id": 115635,
+        "name": "Smoldering Grove",
+        "count": 1
+      },
+      {
+        "dbf_id": 118265,
+        "name": "Story of the Waygate",
+        "count": 2
+      },
+      {
+        "dbf_id": 126109,
+        "name": "Contraband Wands",
+        "count": 2
+      },
+      {
+        "dbf_id": 115634,
+        "name": "Scorching Winds",
+        "count": 1
+      },
+      {
+        "dbf_id": 119528,
+        "name": "Arcane Barrage",
+        "count": 2
+      },
+      {
+        "dbf_id": 124074,
+        "name": "Tunneling Geomancer",
+        "count": 2
+      },
+      {
+        "dbf_id": 129787,
+        "name": "Cosmic Springs",
+        "count": 2
+      },
+      {
+        "dbf_id": 122632,
+        "name": "Archmage Kalec",
+        "count": 1
+      },
+      {
+        "dbf_id": 123692,
+        "name": "Arcane Flow",
+        "count": 2
+      },
+      {
+        "dbf_id": 126253,
+        "name": "Tricksy Improviser",
+        "count": 2
+      },
+      {
+        "dbf_id": 129889,
+        "name": "Icebelt Magi",
+        "count": 1
+      },
+      {
+        "dbf_id": 132671,
+        "name": "Arrival of the Titans",
+        "count": 2
+      },
+      {
+        "dbf_id": 122454,
+        "name": "Spellweaver's Brilliance",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.5443,
+      "games": 1141,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D013",
+    "deck_code": "AAECAaIHCMODB4aoB4eoB4ioB+WvB6XYB4jZB8OLCAuRnwT3nwTZogaQgwfBlwe0wQfFwQfVxQek2AeR2QeN2gcAAA==",
+    "name": "Ayaya Rogue",
+    "hero_class": "ROGUE",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69521,
+        "name": "Backstab",
+        "count": 2
+      },
+      {
+        "dbf_id": 69623,
+        "name": "Preparation",
+        "count": 2
+      },
+      {
+        "dbf_id": 126088,
+        "name": "Shadow of Demise",
+        "count": 1
+      },
+      {
+        "dbf_id": 115088,
+        "name": "Nightmare Fuel",
+        "count": 2
+      },
+      {
+        "dbf_id": 123060,
+        "name": "Agent of the Old Ones",
+        "count": 2
+      },
+      {
+        "dbf_id": 102745,
+        "name": "Fan of Knives",
+        "count": 2
+      },
+      {
+        "dbf_id": 117697,
+        "name": "Cultist Map",
+        "count": 2
+      },
+      {
+        "dbf_id": 119816,
+        "name": "The Kingslayers",
+        "count": 1
+      },
+      {
+        "dbf_id": 123077,
+        "name": "Garona's Last Stand",
+        "count": 2
+      },
+      {
+        "dbf_id": 123605,
+        "name": "Rite of Twilight",
+        "count": 2
+      },
+      {
+        "dbf_id": 126221,
+        "name": "Lotus Bookie",
+        "count": 2
+      },
+      {
+        "dbf_id": 119815,
+        "name": "King Llane",
+        "count": 1
+      },
+      {
+        "dbf_id": 125988,
+        "name": "Blackpaw's Whip",
+        "count": 2
+      },
+      {
+        "dbf_id": 126097,
+        "name": "Deadly Bribe",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 119814,
+        "name": "Garona Halforcen",
+        "count": 1
+      },
+      {
+        "dbf_id": 120805,
+        "name": "Time Adm'ral Hooktail",
+        "count": 1
+      },
+      {
+        "dbf_id": 125989,
+        "name": "Aya, Lotus Kingpin",
+        "count": 1
+      },
+      {
+        "dbf_id": 132547,
+        "name": "Mastermind Yogg-Saron",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.4976,
+      "games": 1027,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D014",
+    "deck_code": "AAECAaoIAtDbB9/lBw7RmwfQnQfwqgf8rQe8sQfDwAfTwAf3wAfH2wfK2wfN2wfa3wfg9ge3/gcAAA==",
+    "name": "Mug Shaman",
+    "hero_class": "SHAMAN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 121020,
+        "name": "Static Shock",
+        "count": 2
+      },
+      {
+        "dbf_id": 118225,
+        "name": "Mountain Map",
+        "count": 2
+      },
+      {
+        "dbf_id": 120572,
+        "name": "Blazing Invocation",
+        "count": 2
+      },
+      {
+        "dbf_id": 126938,
+        "name": "Low Security Wing",
+        "count": 2
+      },
+      {
+        "dbf_id": 120176,
+        "name": "Thunderquake",
+        "count": 2
+      },
+      {
+        "dbf_id": 122947,
+        "name": "Ritual of Power",
+        "count": 2
+      },
+      {
+        "dbf_id": 129888,
+        "name": "Wanted Poster",
+        "count": 2
+      },
+      {
+        "dbf_id": 118480,
+        "name": "Fire Breath",
+        "count": 2
+      },
+      {
+        "dbf_id": 126407,
+        "name": "Molten Gold",
+        "count": 2
+      },
+      {
+        "dbf_id": 122963,
+        "name": "Ascendance",
+        "count": 2
+      },
+      {
+        "dbf_id": 127711,
+        "name": "Tiny Pal",
+        "count": 1
+      },
+      {
+        "dbf_id": 130871,
+        "name": "Eyemaul",
+        "count": 2
+      },
+      {
+        "dbf_id": 126410,
+        "name": "Frostshatter",
+        "count": 2
+      },
+      {
+        "dbf_id": 126416,
+        "name": "Mug'Zee",
+        "count": 1
+      },
+      {
+        "dbf_id": 126413,
+        "name": "Stormfury",
+        "count": 2
+      },
+      {
+        "dbf_id": 122999,
+        "name": "Muradin's Last Stand",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.5228,
+      "games": 943,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D015",
+    "deck_code": "AAECAZ8FAtedB+CdBw7unwStoATJoASh1ATTngbP/gabqQftrAe/sgfBsgeY3Qe83Qfx8AeygAgAAA==",
+    "name": "Infinity Paladin",
+    "hero_class": "PALADIN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69705,
+        "name": "Righteous Protector",
+        "count": 2
+      },
+      {
+        "dbf_id": 102227,
+        "name": "Glacial Shard",
+        "count": 2
+      },
+      {
+        "dbf_id": 114511,
+        "name": "Dragonscale Armaments",
+        "count": 2
+      },
+      {
+        "dbf_id": 69614,
+        "name": "Equality",
+        "count": 2
+      },
+      {
+        "dbf_id": 69677,
+        "name": "Bloodsail Raider",
+        "count": 2
+      },
+      {
+        "dbf_id": 76321,
+        "name": "Wild Pyromancer",
+        "count": 2
+      },
+      {
+        "dbf_id": 118496,
+        "name": "Holy Eggbearer",
+        "count": 1
+      },
+      {
+        "dbf_id": 119963,
+        "name": "Hardlight Protector",
+        "count": 2
+      },
+      {
+        "dbf_id": 120429,
+        "name": "Prize Vendor",
+        "count": 2
+      },
+      {
+        "dbf_id": 126652,
+        "name": "Holy Bola!",
+        "count": 2
+      },
+      {
+        "dbf_id": 129137,
+        "name": "Sun's Reckoning",
+        "count": 2
+      },
+      {
+        "dbf_id": 118487,
+        "name": "The Egg of Khelos",
+        "count": 1
+      },
+      {
+        "dbf_id": 121151,
+        "name": "Hand of Infinity",
+        "count": 2
+      },
+      {
+        "dbf_id": 121153,
+        "name": "Brutish Endmaw",
+        "count": 2
+      },
+      {
+        "dbf_id": 131122,
+        "name": "Humble Judgment",
+        "count": 2
+      },
+      {
+        "dbf_id": 126616,
+        "name": "Judgment",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.5501,
+      "games": 849,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D016",
+    "deck_code": "AAECAaIHCuylB4aoB4eoB4ioB7TBB6XYB4jZB5HZB4XrB5n3BwqRnwT3nwTO/ga+hwfBlwftrAfVxQeN2gfP4AenkggAAA==",
+    "name": "Mill Rogue",
+    "hero_class": "ROGUE",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69521,
+        "name": "Backstab",
+        "count": 2
+      },
+      {
+        "dbf_id": 69623,
+        "name": "Preparation",
+        "count": 2
+      },
+      {
+        "dbf_id": 126088,
+        "name": "Shadow of Demise",
+        "count": 1
+      },
+      {
+        "dbf_id": 123060,
+        "name": "Agent of the Old Ones",
+        "count": 1
+      },
+      {
+        "dbf_id": 127055,
+        "name": "Disguised Operator",
+        "count": 2
+      },
+      {
+        "dbf_id": 114510,
+        "name": "Web of Deception",
+        "count": 2
+      },
+      {
+        "dbf_id": 117697,
+        "name": "Cultist Map",
+        "count": 2
+      },
+      {
+        "dbf_id": 119816,
+        "name": "The Kingslayers",
+        "count": 1
+      },
+      {
+        "dbf_id": 120429,
+        "name": "Prize Vendor",
+        "count": 2
+      },
+      {
+        "dbf_id": 123605,
+        "name": "Rite of Twilight",
+        "count": 2
+      },
+      {
+        "dbf_id": 126221,
+        "name": "Lotus Bookie",
+        "count": 2
+      },
+      {
+        "dbf_id": 119815,
+        "name": "King Llane",
+        "count": 1
+      },
+      {
+        "dbf_id": 126097,
+        "name": "Deadly Bribe",
+        "count": 1
+      },
+      {
+        "dbf_id": 115646,
+        "name": "Everburning Phoenix",
+        "count": 2
+      },
+      {
+        "dbf_id": 119814,
+        "name": "Garona Halforcen",
+        "count": 1
+      },
+      {
+        "dbf_id": 129945,
+        "name": "Drest'agath",
+        "count": 1
+      },
+      {
+        "dbf_id": 133415,
+        "name": "Crystalline Golem",
+        "count": 2
+      },
+      {
+        "dbf_id": 119532,
+        "name": "Opu the Unseen",
+        "count": 1
+      },
+      {
+        "dbf_id": 125989,
+        "name": "Aya, Lotus Kingpin",
+        "count": 1
+      },
+      {
+        "dbf_id": 128389,
+        "name": "N'Zoth, Dream's End",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.4834,
+      "games": 811,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D017",
+    "deck_code": "AAECAZ8FCJyfBO6oB++oB/CoB+XBB+jBB6vGB53dBwvJoAS6lgfLqQfErge+sgfiwQfqwQeDwgfc1QeZ3QfX4gcAAQGa3Qed3QcAAA==",
+    "name": "Pure Paladin",
+    "hero_class": "PALADIN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69705,
+        "name": "Righteous Protector",
+        "count": 2
+      },
+      {
+        "dbf_id": 117562,
+        "name": "Violet Treasuregill",
+        "count": 2
+      },
+      {
+        "dbf_id": 121150,
+        "name": "Acceleration Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 123106,
+        "name": "Inspiring Maul",
+        "count": 2
+      },
+      {
+        "dbf_id": 69532,
+        "name": "Consecration",
+        "count": 1
+      },
+      {
+        "dbf_id": 123691,
+        "name": "Sandfury Aura",
+        "count": 1
+      },
+      {
+        "dbf_id": 125660,
+        "name": "Vigilant Sentry",
+        "count": 2
+      },
+      {
+        "dbf_id": 126617,
+        "name": "Reinforcement Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 119919,
+        "name": "Gnomish Aura",
+        "count": 1
+      },
+      {
+        "dbf_id": 120011,
+        "name": "Manifested Timeways",
+        "count": 2
+      },
+      {
+        "dbf_id": 123112,
+        "name": "Spearheart Sentry",
+        "count": 1
+      },
+      {
+        "dbf_id": 123139,
+        "name": "Flight Maneuvers",
+        "count": 2
+      },
+      {
+        "dbf_id": 119920,
+        "name": "Mekkatorque's Aura",
+        "count": 1
+      },
+      {
+        "dbf_id": 120644,
+        "name": "Chronological Aura",
+        "count": 2
+      },
+      {
+        "dbf_id": 123109,
+        "name": "Nozdormu, Bronze Aspect",
+        "count": 1
+      },
+      {
+        "dbf_id": 126621,
+        "name": "Commander Beatrix",
+        "count": 1
+      },
+      {
+        "dbf_id": 127319,
+        "name": "Scarlet Recruiter",
+        "count": 2
+      },
+      {
+        "dbf_id": 123114,
+        "name": "Scalebreaker Bulwark",
+        "count": 2
+      },
+      {
+        "dbf_id": 119918,
+        "name": "Gelbin of Tomorrow",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5604,
+      "games": 646,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D018",
+    "deck_code": "AAECAf0GBMODB9vgB6D2B+35Bw3QngbTngbXlweEmQeirQekrQeorQf2wQeB9geK9geN9gfp+Qfr+QcAAA==",
+    "name": "Zoolock",
+    "hero_class": "WARLOCK",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 117892,
+        "name": "Cursed Catacombs",
+        "count": 2
+      },
+      {
+        "dbf_id": 102227,
+        "name": "Glacial Shard",
+        "count": 2
+      },
+      {
+        "dbf_id": 117719,
+        "name": "Platysaur",
+        "count": 2
+      },
+      {
+        "dbf_id": 120484,
+        "name": "Entropic Continuity",
+        "count": 2
+      },
+      {
+        "dbf_id": 123126,
+        "name": "Twilight Egg",
+        "count": 2
+      },
+      {
+        "dbf_id": 129805,
+        "name": "Floating Lessons",
+        "count": 2
+      },
+      {
+        "dbf_id": 130281,
+        "name": "Ritual of C'Thun",
+        "count": 2
+      },
+      {
+        "dbf_id": 102224,
+        "name": "Cult Neophyte",
+        "count": 2
+      },
+      {
+        "dbf_id": 120482,
+        "name": "Twilight Timehopper",
+        "count": 2
+      },
+      {
+        "dbf_id": 129793,
+        "name": "Ritual of Summoning",
+        "count": 2
+      },
+      {
+        "dbf_id": 127067,
+        "name": "Godfather Kazakus",
+        "count": 1
+      },
+      {
+        "dbf_id": 130283,
+        "name": "Mawman Cultist",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 129802,
+        "name": "Blasphemy",
+        "count": 2
+      },
+      {
+        "dbf_id": 130285,
+        "name": "Zakajz the Corruptor",
+        "count": 1
+      },
+      {
+        "dbf_id": 120488,
+        "name": "Ruinous Velocidrake",
+        "count": 2
+      },
+      {
+        "dbf_id": 129824,
+        "name": "Kith'ix",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5355,
+      "games": 620,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D019",
+    "deck_code": "AAECAfHhBA6H9gTDgweCmAfzmwfSrgeosQePvgfQvwfqyQeb1AeE6Ael+ge3gAiLhggIgf0GupUHmsUH0MUHi/oH2/oH+/sHvYwIAAA=",
+    "name": "Harold Blood DK",
+    "hero_class": "DEATHKNIGHT",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 128004,
+        "name": "Concealing Confection",
+        "count": 1
+      },
+      {
+        "dbf_id": 114305,
+        "name": "Infested Breath",
+        "count": 2
+      },
+      {
+        "dbf_id": 118259,
+        "name": "Crystal Tender",
+        "count": 1
+      },
+      {
+        "dbf_id": 130315,
+        "name": "Grafted Knight",
+        "count": 2
+      },
+      {
+        "dbf_id": 130555,
+        "name": "Scion of Insight",
+        "count": 2
+      },
+      {
+        "dbf_id": 80647,
+        "name": "Chillfallen Baron",
+        "count": 1
+      },
+      {
+        "dbf_id": 120658,
+        "name": "Staff of the Endbringer",
+        "count": 1
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 117762,
+        "name": "Elise the Navigator",
+        "count": 1
+      },
+      {
+        "dbf_id": 121000,
+        "name": "Husk, Eternal Reaper",
+        "count": 1
+      },
+      {
+        "dbf_id": 123600,
+        "name": "Obsessive Technician",
+        "count": 2
+      },
+      {
+        "dbf_id": 130395,
+        "name": "Bloodfiend",
+        "count": 2
+      },
+      {
+        "dbf_id": 117434,
+        "name": "Reanimated Pterrordax",
+        "count": 2
+      },
+      {
+        "dbf_id": 122639,
+        "name": "Envoy of the End",
+        "count": 1
+      },
+      {
+        "dbf_id": 132669,
+        "name": "Arrival of the Old Gods",
+        "count": 2
+      },
+      {
+        "dbf_id": 122832,
+        "name": "Ultraxion",
+        "count": 1
+      },
+      {
+        "dbf_id": 123546,
+        "name": "Experimental Animation",
+        "count": 2
+      },
+      {
+        "dbf_id": 131127,
+        "name": "Fetid Devourer",
+        "count": 1
+      },
+      {
+        "dbf_id": 130341,
+        "name": "G'huun",
+        "count": 1
+      },
+      {
+        "dbf_id": 124138,
+        "name": "Arisen Onyxia",
+        "count": 1
+      },
+      {
+        "dbf_id": 131851,
+        "name": "Y'Shaarj, Titan Bane",
+        "count": 1
+      },
+      {
+        "dbf_id": 125467,
+        "name": "Deathwing, Worldbreaker",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5319,
+      "games": 611,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D020",
+    "deck_code": "AAECAea5AwiXoATJngbOnga1lweKqgeSqgeTqgf4/AcL4fgF3v8GtpcH85sH4rEHkrIHkr8H5eQHk+gHpvgHqf0HAAA=",
+    "name": "Raza DH",
+    "hero_class": "DEMONHUNTER",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 120083,
+        "name": "First Portal to Argus",
+        "count": 1
+      },
+      {
+        "dbf_id": 97377,
+        "name": "Illidari Studies",
+        "count": 2
+      },
+      {
+        "dbf_id": 69655,
+        "name": "Bloodmage Thalnos",
+        "count": 1
+      },
+      {
+        "dbf_id": 114654,
+        "name": "Grim Harvest",
+        "count": 2
+      },
+      {
+        "dbf_id": 117685,
+        "name": "Fumigate",
+        "count": 1
+      },
+      {
+        "dbf_id": 117686,
+        "name": "Infestation",
+        "count": 2
+      },
+      {
+        "dbf_id": 118259,
+        "name": "Crystal Tender",
+        "count": 2
+      },
+      {
+        "dbf_id": 120074,
+        "name": "Broxigar",
+        "count": 1
+      },
+      {
+        "dbf_id": 122770,
+        "name": "Broxigar's Last Stand",
+        "count": 2
+      },
+      {
+        "dbf_id": 128019,
+        "name": "Dark Bribe",
+        "count": 2
+      },
+      {
+        "dbf_id": 130086,
+        "name": "Soul Immolation",
+        "count": 2
+      },
+      {
+        "dbf_id": 130729,
+        "name": "Hungering Cavern",
+        "count": 2
+      },
+      {
+        "dbf_id": 120082,
+        "name": "Axe of Cenarius",
+        "count": 1
+      },
+      {
+        "dbf_id": 121106,
+        "name": "Enduring Roach",
+        "count": 2
+      },
+      {
+        "dbf_id": 102217,
+        "name": "The Black Knight",
+        "count": 1
+      },
+      {
+        "dbf_id": 102222,
+        "name": "Royal Librarian",
+        "count": 1
+      },
+      {
+        "dbf_id": 127589,
+        "name": "Eredar Deceptor",
+        "count": 2
+      },
+      {
+        "dbf_id": 130680,
+        "name": "Sigil of Hatching",
+        "count": 1
+      },
+      {
+        "dbf_id": 121058,
+        "name": "Remnant of Rage",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.5035,
+      "games": 564,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D021",
+    "deck_code": "AAECAf0GCOegBPObB9C/B5vUB93XB63ZB7DZB9vgBwuPnwSEmQeTvgfYvgfgvgex2Qe32QeN3AfS4Aea9gfp+QcAAA==",
+    "name": "Harold Warlock",
+    "hero_class": "WARLOCK",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 117892,
+        "name": "Cursed Catacombs",
+        "count": 2
+      },
+      {
+        "dbf_id": 130281,
+        "name": "Ritual of C'Thun",
+        "count": 2
+      },
+      {
+        "dbf_id": 69735,
+        "name": "Drain Soul",
+        "count": 1
+      },
+      {
+        "dbf_id": 118259,
+        "name": "Crystal Tender",
+        "count": 1
+      },
+      {
+        "dbf_id": 122643,
+        "name": "Shadowsworn Disciple",
+        "count": 2
+      },
+      {
+        "dbf_id": 122720,
+        "name": "Cursed Chains",
+        "count": 2
+      },
+      {
+        "dbf_id": 127058,
+        "name": "Harsh Sentence",
+        "count": 2
+      },
+      {
+        "dbf_id": 129818,
+        "name": "Treasure Fiend",
+        "count": 2
+      },
+      {
+        "dbf_id": 69519,
+        "name": "Hellfire",
+        "count": 2
+      },
+      {
+        "dbf_id": 125917,
+        "name": "Imp Gang Stooge",
+        "count": 1
+      },
+      {
+        "dbf_id": 126135,
+        "name": "Caged Cranium",
+        "count": 2
+      },
+      {
+        "dbf_id": 127067,
+        "name": "Godfather Kazakus",
+        "count": 1
+      },
+      {
+        "dbf_id": 122712,
+        "name": "Shrine of Twilight",
+        "count": 2
+      },
+      {
+        "dbf_id": 126125,
+        "name": "Godfrey the Betrayer",
+        "count": 1
+      },
+      {
+        "dbf_id": 126129,
+        "name": "Spire of Solitude",
+        "count": 2
+      },
+      {
+        "dbf_id": 122832,
+        "name": "Ultraxion",
+        "count": 1
+      },
+      {
+        "dbf_id": 126128,
+        "name": "Annihilation",
+        "count": 1
+      },
+      {
+        "dbf_id": 125467,
+        "name": "Deathwing, Worldbreaker",
+        "count": 1
+      },
+      {
+        "dbf_id": 126477,
+        "name": "The Unseen Atlas",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.508,
+      "games": 561,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D022",
+    "deck_code": "AAECAQcK0Z4GqfUGw4MH1JcHhJ0HucMHstgH3fEHj/cHi4YICoagBI7UBOiHB/yvB4+xB7DBB5zCB5TZB5b3B4f8BwAA",
+    "name": "Quest Warrior",
+    "hero_class": "WARRIOR",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69638,
+        "name": "Slam",
+        "count": 2
+      },
+      {
+        "dbf_id": 117716,
+        "name": "Enter the Lost City",
+        "count": 1
+      },
+      {
+        "dbf_id": 123164,
+        "name": "Torch",
+        "count": 2
+      },
+      {
+        "dbf_id": 76302,
+        "name": "Shield Block",
+        "count": 2
+      },
+      {
+        "dbf_id": 102225,
+        "name": "Dirty Rat",
+        "count": 1
+      },
+      {
+        "dbf_id": 115688,
+        "name": "Shadowflame Suffusion",
+        "count": 2
+      },
+      {
+        "dbf_id": 120975,
+        "name": "Precursory Strike",
+        "count": 2
+      },
+      {
+        "dbf_id": 129942,
+        "name": "Show of Force",
+        "count": 2
+      },
+      {
+        "dbf_id": 130567,
+        "name": "Tol'vir Vanguard",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 129245,
+        "name": "Archaedas",
+        "count": 1
+      },
+      {
+        "dbf_id": 120828,
+        "name": "For Glory!",
+        "count": 2
+      },
+      {
+        "dbf_id": 123056,
+        "name": "Decimation",
+        "count": 2
+      },
+      {
+        "dbf_id": 126100,
+        "name": "Crowd Control",
+        "count": 2
+      },
+      {
+        "dbf_id": 129935,
+        "name": "Setesh",
+        "count": 1
+      },
+      {
+        "dbf_id": 123321,
+        "name": "Commander Geddon",
+        "count": 1
+      },
+      {
+        "dbf_id": 118404,
+        "name": "The Great Dracorex",
+        "count": 1
+      },
+      {
+        "dbf_id": 126002,
+        "name": "Chainbreaker Hogger",
+        "count": 1
+      },
+      {
+        "dbf_id": 113321,
+        "name": "Ysera, Emerald Aspect",
+        "count": 1
+      },
+      {
+        "dbf_id": 131851,
+        "name": "Y'Shaarj, Titan Bane",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.4431,
+      "games": 510,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D023",
+    "deck_code": "AAECAR8GmacHmqcHm6cH8b8HhesHqYcIDKmfBM6bB7TAB9faB9vaB8XwB4D2B5z2B532B572B6SBCNGICAAA",
+    "name": "N'Zoth Mech Hunter",
+    "hero_class": "HUNTER",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69545,
+        "name": "Tracking",
+        "count": 2
+      },
+      {
+        "dbf_id": 118222,
+        "name": "Sizzling Cinder",
+        "count": 2
+      },
+      {
+        "dbf_id": 129821,
+        "name": "Tinker",
+        "count": 2
+      },
+      {
+        "dbf_id": 131236,
+        "name": "Unstable Prototype",
+        "count": 2
+      },
+      {
+        "dbf_id": 132009,
+        "name": "Mimiron",
+        "count": 1
+      },
+      {
+        "dbf_id": 122932,
+        "name": "Sylvanas's Triumph",
+        "count": 2
+      },
+      {
+        "dbf_id": 126295,
+        "name": "Underbelly Network",
+        "count": 2
+      },
+      {
+        "dbf_id": 126299,
+        "name": "Guard Dog",
+        "count": 2
+      },
+      {
+        "dbf_id": 119705,
+        "name": "Ranger Captain Alleria",
+        "count": 1
+      },
+      {
+        "dbf_id": 119706,
+        "name": "Ranger Initiate Vereesa",
+        "count": 1
+      },
+      {
+        "dbf_id": 119707,
+        "name": "Ranger General Sylvanas",
+        "count": 1
+      },
+      {
+        "dbf_id": 129820,
+        "name": "Flamespitter",
+        "count": 2
+      },
+      {
+        "dbf_id": 132177,
+        "name": "Mechacycle",
+        "count": 2
+      },
+      {
+        "dbf_id": 129093,
+        "name": "Vaultkeeper",
+        "count": 2
+      },
+      {
+        "dbf_id": 129822,
+        "name": "Bombardment",
+        "count": 2
+      },
+      {
+        "dbf_id": 129792,
+        "name": "Tank Regiment",
+        "count": 2
+      },
+      {
+        "dbf_id": 122865,
+        "name": "Magmaw",
+        "count": 1
+      },
+      {
+        "dbf_id": 128389,
+        "name": "N'Zoth, Dream's End",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.5451,
+      "games": 455,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "D024",
+    "deck_code": "AAECAf0GAq3ZB9LgBw6PnwTRggeEmQelrQfGsgfb1wfe1wex2Qe32QeN3AeK9gea9gfp+Qf6iQgAAA==",
+    "name": "Godfrey Warlock",
+    "hero_class": "WARLOCK",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 117892,
+        "name": "Cursed Catacombs",
+        "count": 2
+      },
+      {
+        "dbf_id": 130281,
+        "name": "Ritual of C'Thun",
+        "count": 2
+      },
+      {
+        "dbf_id": 115025,
+        "name": "Rotten Apple",
+        "count": 2
+      },
+      {
+        "dbf_id": 120485,
+        "name": "Tachyon Barrage",
+        "count": 2
+      },
+      {
+        "dbf_id": 125915,
+        "name": "Demonic Confinement",
+        "count": 2
+      },
+      {
+        "dbf_id": 127058,
+        "name": "Harsh Sentence",
+        "count": 1
+      },
+      {
+        "dbf_id": 129818,
+        "name": "Treasure Fiend",
+        "count": 2
+      },
+      {
+        "dbf_id": 69519,
+        "name": "Hellfire",
+        "count": 2
+      },
+      {
+        "dbf_id": 126135,
+        "name": "Caged Cranium",
+        "count": 2
+      },
+      {
+        "dbf_id": 132346,
+        "name": "Ritual of Excess",
+        "count": 2
+      },
+      {
+        "dbf_id": 121158,
+        "name": "Chronoclaws",
+        "count": 2
+      },
+      {
+        "dbf_id": 126125,
+        "name": "Godfrey the Betrayer",
+        "count": 1
+      },
+      {
+        "dbf_id": 129802,
+        "name": "Blasphemy",
+        "count": 2
+      },
+      {
+        "dbf_id": 126129,
+        "name": "Spire of Solitude",
+        "count": 2
+      },
+      {
+        "dbf_id": 125918,
+        "name": "IMPFERNAL!",
+        "count": 2
+      },
+      {
+        "dbf_id": 126477,
+        "name": "The Unseen Atlas",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.5138,
+      "games": 506,
+      "source": "other",
+      "collected_at": "2026-12-15"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  }
+]
