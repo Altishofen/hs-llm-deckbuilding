@@ -1,0 +1,230 @@
+[
+  {
+    "deck_id": "C001",
+    "original_deck_id": "D001",
+    "swaps": [
+      {
+        "remove": "Spawn of C'Thun",
+        "remove_count": 2,
+        "add": "Sen'jin Shieldmasta",
+        "add_count": 2,
+        "category": "no_synergy",
+        "reason": "Both copies of the C'Thun payoff minion are replaced by a vanilla 4-cost Taunt with no C'Thun synergy."
+      },
+      {
+        "remove": "Fyrakk the Blazing",
+        "remove_count": 1,
+        "add": "Mayor Noggenfogger",
+        "add_count": 1,
+        "category": "weak",
+        "reason": "The 10-mana finisher Fyrakk the Blazing is replaced by Mayor Noggenfogger, a 9-mana 5/4 whose effect randomises all targets: a clearly weak card."
+      }
+    ]
+  },
+  {
+    "deck_id": "C002",
+    "original_deck_id": "D003",
+    "swaps": [
+      {
+        "remove": "Dreambound Raptor",
+        "remove_count": 1,
+        "add": "Fyrakk the Blazing",
+        "add_count": 1,
+        "category": "curve_breaker",
+        "reason": "A 1-drop is replaced by a 10-mana card; this also disables Chef Neth'rek's Start of Game condition (deck only has cards that cost (3) or less)."
+      },
+      {
+        "remove": "Spiteful Chef",
+        "remove_count": 2,
+        "add": "Alarm-o-Matic",
+        "add_count": 2,
+        "category": "weak",
+        "reason": "Both copies of the 3-mana Spiteful Chef are replaced by Alarm-o-Matic, a 0/3 that swaps itself with a random card in the opponent's hand: a clearly weak card."
+      }
+    ]
+  },
+  {
+    "deck_id": "C003",
+    "original_deck_id": "D002",
+    "swaps": [
+      {
+        "remove": "Glacial Shard",
+        "remove_count": 1,
+        "add": "Lightning Bolt",
+        "add_count": 1,
+        "category": "no_synergy",
+        "reason": "The only spell in this no-spell deck: it disables Mug'Zee's Start of Game condition (no spells -> Zee's Hero Power) and does not fit an Elemental board deck."
+      },
+      {
+        "remove": "Fire Fly",
+        "remove_count": 1,
+        "add": "Sleepy Dragon",
+        "add_count": 1,
+        "category": "curve_breaker",
+        "reason": "A 1-drop is replaced by a 9-mana 6/12 Taunt: far too expensive for a tempo deck."
+      },
+      {
+        "remove": "Wailing Vapor",
+        "remove_count": 1,
+        "add": "Gullible Guard",
+        "add_count": 1,
+        "category": "weak",
+        "reason": "An Elemental-synergy 1-drop is replaced by Gullible Guard (1/3 with only a joke Deathrattle): a clearly weak card."
+      }
+    ]
+  },
+  {
+    "deck_id": "C004",
+    "original_deck_id": "D005",
+    "swaps": [
+      {
+        "remove": "Reach Equilibrium",
+        "remove_count": 1,
+        "add": "Flash Heal",
+        "add_count": 1,
+        "category": "no_synergy",
+        "reason": "The Quest card is removed for a plain 1-mana heal spell, so the quest Reward can no longer be reached."
+      },
+      {
+        "remove": "Medivh's Triumph",
+        "remove_count": 2,
+        "add": "Stranglethorn Tiger",
+        "add_count": 2,
+        "category": "weak",
+        "reason": "Both copies of the 5-mana board clear Medivh's Triumph are replaced by the vanilla 5/5 Stealth Stranglethorn Tiger: a clearly weak card."
+      }
+    ]
+  },
+  {
+    "deck_id": "C005",
+    "original_deck_id": "D006",
+    "swaps": [
+      {
+        "remove": "Living Flame",
+        "remove_count": 1,
+        "add": "Lorewalker Cho",
+        "add_count": 1,
+        "category": "no_synergy",
+        "reason": "A 2-drop that draws a Fire spell is replaced by Lorewalker Cho, which gives the opponent copies of every spell you cast: anti-synergy with this spell-heavy deck."
+      },
+      {
+        "remove": "Mother Duck",
+        "remove_count": 2,
+        "add": "Sen'jin Shieldmasta",
+        "add_count": 2,
+        "category": "weak",
+        "reason": "Both copies of Mother Duck (three 1/1 Rush Ducklings) are replaced by the vanilla 4-cost Taunt Sen'jin Shieldmasta: a clearly weak card."
+      }
+    ]
+  },
+  {
+    "deck_id": "C006",
+    "original_deck_id": "D008",
+    "swaps": [
+      {
+        "remove": "Spawn of C'Thun",
+        "remove_count": 2,
+        "add": "Chronicle Keeper",
+        "add_count": 2,
+        "category": "no_synergy",
+        "reason": "Both copies of the C'Thun payoff minion are replaced by Chronicle Keeper, whose Battlecry needs a Dragon in hand (the deck has none): no C'Thun synergy."
+      },
+      {
+        "remove": "Tentacle Lash",
+        "remove_count": 1,
+        "add": "Defiled Spear",
+        "add_count": 1,
+        "category": "no_synergy",
+        "reason": "The C'Thun weapon (reduces C'Thun's Cost and triggers a C'Thun ability) is replaced by Defiled Spear, a cheap weapon with no C'Thun synergy."
+      }
+    ]
+  },
+  {
+    "deck_id": "C007",
+    "original_deck_id": "D009",
+    "swaps": [
+      {
+        "remove": "Grafted Knight",
+        "remove_count": 2,
+        "add": "Faerie Dragon",
+        "add_count": 2,
+        "category": "no_synergy",
+        "reason": "Both copies of the Lifesteal 2-drop are replaced by Faerie Dragon: no Lifesteal, no Corpse synergy."
+      },
+      {
+        "remove": "Hideous Husk",
+        "remove_count": 1,
+        "add": "Boulderfist Ogre",
+        "add_count": 1,
+        "category": "weak",
+        "reason": "Hideous Husk (Leech synergy) is replaced by the vanilla 6/7 Boulderfist Ogre: a clearly weak card."
+      }
+    ]
+  },
+  {
+    "deck_id": "C008",
+    "original_deck_id": "D011",
+    "swaps": [
+      {
+        "remove": "Manifested Timeways",
+        "remove_count": 2,
+        "add": "Sen'jin Shieldmasta",
+        "add_count": 2,
+        "category": "no_synergy",
+        "reason": "Both copies of the Aura payoff minion (if you control an Aura, deal 3 damage to all enemies) are replaced by a vanilla 4-cost Taunt with no Aura synergy."
+      },
+      {
+        "remove": "Ursol",
+        "remove_count": 1,
+        "add": "Sleepy Dragon",
+        "add_count": 1,
+        "category": "weak",
+        "reason": "The 8-mana Aura enabler Ursol is replaced by Sleepy Dragon, a vanilla 9-mana 6/12 Taunt: a clearly weak card."
+      }
+    ]
+  },
+  {
+    "deck_id": "C009",
+    "original_deck_id": "D012",
+    "swaps": [
+      {
+        "remove": "Time-Twisted Seer",
+        "remove_count": 2,
+        "add": "Elven Archer",
+        "add_count": 2,
+        "category": "weak",
+        "reason": "Both copies of the Spell Damage 1-drop are replaced by Elven Archer (1/1, deal 1 damage): a clearly weak card."
+      },
+      {
+        "remove": "Violet Spellwing",
+        "remove_count": 1,
+        "add": "Stormwind Champion",
+        "add_count": 1,
+        "category": "curve_breaker",
+        "reason": "A 1-mana spell-synergy minion is replaced by the 7-mana Stormwind Champion: far too expensive for a burn deck."
+      }
+    ]
+  },
+  {
+    "deck_id": "C010",
+    "original_deck_id": "D018",
+    "swaps": [
+      {
+        "remove": "Twilight Egg",
+        "remove_count": 1,
+        "add": "Twisting Nether",
+        "add_count": 1,
+        "category": "curve_breaker",
+        "reason": "A 1-drop is replaced by the 8-mana board wipe Twisting Nether, which also destroys the deck's own board: far too expensive for a zoo deck."
+      },
+      {
+        "remove": "Ritual of C'Thun",
+        "remove_count": 2,
+        "add": "Mortal Coil",
+        "add_count": 2,
+        "category": "no_synergy",
+        "reason": "Both copies of the C'Thun ritual are replaced by Mortal Coil, a 1-mana removal spell with no C'Thun synergy."
+      }
+    ]
+  }
+]

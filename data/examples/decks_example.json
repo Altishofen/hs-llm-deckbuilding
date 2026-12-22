@@ -5,7 +5,6 @@
     "name": "Example Aggro Paladin",
     "hero_class": "PALADIN",
     "format": "STANDARD",
-    "archetype": "aggro",
     "cards": [
       {
         "dbf_id": 1000,
@@ -98,7 +97,6 @@
     "name": "Example Aggro Paladin (corrupted)",
     "hero_class": "PALADIN",
     "format": "STANDARD",
-    "archetype": "aggro",
     "cards": [
       {
         "dbf_id": 1000,
