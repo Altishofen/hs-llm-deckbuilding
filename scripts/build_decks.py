@@ -6,6 +6,7 @@ Input : data/raw/decks_selected.csv   (see docs/data_sources.md, section 6)
         data/cards.json               (built by scripts/build_cards.py)
         data/raw/cards.collectible.json (only to look up hero portraits)
         data/raw/cards.json           (all cards, only to look up Fabled companion cards)
+        data/raw/vs_matchups_*.csv, data/raw/matchup_archetypes.csv (worst matchups, see scripts/matchups.py)
 Output: data/decks.json               (format: docs/FORMATS.md, schemas/deck.schema.json)
 
 CSV columns (one row per deck, in selection order; deck_id = D001, D002, ...):
@@ -36,6 +37,7 @@ from hearthstone.deckstrings import parse_deckstring
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_cards import STANDARD_SETS  # noqa: E402
+from matchups import load as load_matchups  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "data/raw/decks_selected.csv"
@@ -65,6 +67,8 @@ def main() -> int:
     every = {c["dbfId"]: c for c in json.loads(ALL_PATH.read_text(encoding="utf-8"))}
     rows = list(csv.DictReader(CSV_PATH.open(encoding="utf-8")))
     rows = [r for r in rows if (r.get("deck_code") or "").strip()]
+
+    matchups = load_matchups()
 
     errors, warnings, decks, contents, fabled = [], [], [], {}, []
 
@@ -142,16 +146,24 @@ def main() -> int:
                     warnings.append(f"{tag}: only {d} cards different from {other_id} (near-duplicate)")
         contents[did] = (hero_class, Counter(dict(dbf_counts)))
 
+        name = row["name"].strip()
+        if name not in matchups:
+            errors.append(f"{tag}: not listed in data/raw/matchup_archetypes.csv")
+            continue
+        if not matchups[name]:
+            warnings.append(f"{tag}: no matchup data (no equivalent vS archetype)")
+
         decks.append({
             "deck_id": did,
             "deck_code": code,
-            "name": row["name"].strip(),
+            "name": name,
             "hero_class": hero_class,
             "format": "STANDARD",
             "cards": entries,
             "stats": {"winrate": winrate, "games": games, "source": source,
                       "collected_at": collected.isoformat()},
             "patch": PATCH,
+            **matchups[name],
             "corruption": None,
         })
 
