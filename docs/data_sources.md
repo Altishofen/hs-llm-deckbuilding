@@ -39,7 +39,7 @@ The `latest` URL changes with every patch. The same file is pinned at
 | Rank range | Default only | Default = **Bronze through Gold**. Diamond/Legend are **Premium**. |
 | Region, opponent class filters | No | Premium. |
 | Per-card table on a deck page | Yes | For each card: **Mulligan WR, Kept %, Drawn WR, Played WR**. |
-| Matchups vs archetypes | No | Premium. |
+| Matchups vs archetypes | No | Premium. We use Vicious Syndicate instead (section 10). |
 | Card statistics page (`/cards`) | Partly | **% of decks, Avg. copies, Deck winrate** are free. Time and rank filters are Premium. |
 
 Key limitation: free HSReplay data is low rank (Bronze–Gold). This goes into the report's threats to validity.
@@ -115,3 +115,14 @@ Note for RQ2 (winrate difference metric): HSGuru gives an impact value (relative
 - **Coverage:** every card of all 24 decks has stats (443 of 443 deck–card pairs); the file has 368 cards in total (incl. cards from other lists of the same archetype, useful when the LLM adds them). One card was shown under another print (Eredar Deceptor, `TTN_843` vs `CORE_TTN_843`); the script maps it to the deck's print.
 - **For cards the LLM adds:** `overall` = mean over all archetypes, weighted by games in hand. A card that appears in no table has no value.
 - **Raw data:** `data/raw/hsmonk_mulligan_2026-12-15.txt` (copied from the pages; checksum verified against the page data). Build: `python scripts/build_card_stats.py`.
+
+## 10. Matchup collection, 29 December 2026
+
+- **Source:** Vicious Syndicate, [Data Reaper Report #365](https://www.vicioussyndicate.com/vs-data-reaper-report-365/) (24 December 2026), interactive [matchup chart](https://www.vicioussyndicate.com/drr/matchup-chart-data-reaper-report/), rank group "D4 to L". Free. Win rate, number of games and standard error of every archetype pair with at least 100 games.
+- **Why not the other sites:** HSMonk shows matchups per opponent *class* only; HSReplay archetype matchups are Premium; HSGuru has a matchups page, but its bot check blocked our automated visit, so we did not check its content.
+- **Period differs from the decks (limitation for the report):** games are from **15–22 December**, the decks and card stats from 12–15 December. Both are version 37.2.2, but on 15 December a hotfix (build 260747) raised **Arcane Seal from 4 to 5 mana**; comparing the two HearthstoneJSON files shows this is the only collectible card that changed. Our card data stays on build 260263 (Arcane Seal = 4). The only deck of ours that runs Arcane Seal is C'Thun Druid (D001), so its matchups describe a weaker version of the deck. Report #364 is not an alternative: it was published on 10 December, before 37.2.2.
+- **Rank differs slightly:** Diamond 4–Legend here, Diamond–Legend for the decks.
+- **Deck to archetype:** `data/raw/matchup_archetypes.csv`. We compared our lists with the lists vS published in reports #364 and #365 (`shared_cards` = cards in common out of 30, best list). Two of our decks can share one vS archetype (Zee Shaman and Zee C'Thun Shaman; Blood DK and Harold Blood DK) and then have the same matchups. Mill Rogue is matched by name only.
+- **No data for Quest Warrior (D022):** the #365 chart has no such archetype; the closest one, Control Warrior, shares only 18 cards. The field is left out instead of using another deck's numbers.
+- **Selection rule (`scripts/matchups.py`):** the 3 lowest win rates, below 50%, at least 200 games, mirror excluded.
+- **Raw data:** `data/raw/vs_matchups_2026-12-24.csv` (all 895 published pairs; checksum verified against the page). Build: `python scripts/build_decks.py`, then `python scripts/build_corrupted_decks.py` (corrupted decks copy the matchups of their original).

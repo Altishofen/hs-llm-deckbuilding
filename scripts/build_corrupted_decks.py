@@ -32,7 +32,7 @@ For every entry the script:
   4. writes a deck object with a `corruption` block: original_deck_id, removed, inserted,
      rationale (built from the swap reasons, so it always matches the spec).
 
-`name`, `hero_class`, `stats` and `patch` are copied from the original deck, so nothing
+`name`, `hero_class`, `stats`, `patch` and the matchup fields are copied from the original deck, so nothing
 that reaches the LLM prompt reveals the corruption (see docs/FORMATS.md).
 The output is deterministic: same inputs -> same bytes.
 """
@@ -313,6 +313,7 @@ def build(spec: list, decks: dict, card_list: list) -> tuple[list, list[str]]:
             ],
             "stats": orig["stats"],
             "patch": orig["patch"],
+            **{k: orig[k] for k in ("worst_matchups", "matchup_source") if k in orig},
             "corruption": {
                 "original_deck_id": did,
                 "removed": removed,

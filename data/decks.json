@@ -114,6 +114,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Chef Druid",
+        "winrate": 0.2727,
+        "games": 8865
+      },
+      {
+        "opponent": "Zee Shaman",
+        "winrate": 0.3014,
+        "games": 12517
+      },
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.4199,
+        "games": 5128
+      }
+    ],
+    "matchup_source": {
+      "archetype": "C'Thun Druid",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -226,6 +252,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Quest Priest",
+        "winrate": 0.3681,
+        "games": 22901
+      },
+      {
+        "opponent": "Shadow Priest",
+        "winrate": 0.4568,
+        "games": 1710
+      },
+      {
+        "opponent": "Pure Paladin",
+        "winrate": 0.4611,
+        "games": 2979
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Zee Shaman",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -323,6 +375,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Quest Priest",
+        "winrate": 0.411,
+        "games": 15718
+      },
+      {
+        "opponent": "Pure Paladin",
+        "winrate": 0.4602,
+        "games": 2626
+      },
+      {
+        "opponent": "Blood Death Knight",
+        "winrate": 0.4648,
+        "games": 11956
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Chef Druid",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -435,6 +513,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Quest Priest",
+        "winrate": 0.3681,
+        "games": 22901
+      },
+      {
+        "opponent": "Shadow Priest",
+        "winrate": 0.4568,
+        "games": 1710
+      },
+      {
+        "opponent": "Pure Paladin",
+        "winrate": 0.4611,
+        "games": 2979
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Zee Shaman",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -537,6 +641,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Control Warlock",
+        "winrate": 0.2374,
+        "games": 5429
+      },
+      {
+        "opponent": "Impfernal Warlock",
+        "winrate": 0.3367,
+        "games": 3816
+      },
+      {
+        "opponent": "Rafaam Warlock",
+        "winrate": 0.3729,
+        "games": 9295
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Quest Priest",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -644,6 +774,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Control Warrior",
+        "winrate": 0.3811,
+        "games": 506
+      },
+      {
+        "opponent": "Blood Death Knight",
+        "winrate": 0.479,
+        "games": 3040
+      },
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.4806,
+        "games": 2322
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Hybrid Warrior",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -761,6 +917,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Quest Priest",
+        "winrate": 0.367,
+        "games": 2489
+      },
+      {
+        "opponent": "Control Warlock",
+        "winrate": 0.3745,
+        "games": 699
+      },
+      {
+        "opponent": "Rafaam Warlock",
+        "winrate": 0.3837,
+        "games": 1533
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Control Warrior",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -863,6 +1045,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Zee Shaman",
+        "winrate": 0.4334,
+        "games": 11799
+      },
+      {
+        "opponent": "Chef Druid",
+        "winrate": 0.462,
+        "games": 8535
+      },
+      {
+        "opponent": "Blood Death Knight",
+        "winrate": 0.4689,
+        "games": 7334
+      }
+    ],
+    "matchup_source": {
+      "archetype": "C'Thun Demon Hunter",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -980,6 +1188,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Quest Priest",
+        "winrate": 0.2909,
+        "games": 12758
+      },
+      {
+        "opponent": "Holy Paladin",
+        "winrate": 0.3776,
+        "games": 1598
+      },
+      {
+        "opponent": "Infinity Paladin",
+        "winrate": 0.3785,
+        "games": 876
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Blood Death Knight",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1107,6 +1341,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Quest Priest",
+        "winrate": 0.3341,
+        "games": 1372
+      },
+      {
+        "opponent": "Hybrid Warrior",
+        "winrate": 0.4183,
+        "games": 300
+      },
+      {
+        "opponent": "Impfernal Warlock",
+        "winrate": 0.4238,
+        "games": 287
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Vyranoth Death Knight",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1209,6 +1469,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.3141,
+        "games": 1312
+      },
+      {
+        "opponent": "Burn Mage",
+        "winrate": 0.3738,
+        "games": 831
+      },
+      {
+        "opponent": "Zoo Warlock",
+        "winrate": 0.3753,
+        "games": 247
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Holy Paladin",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1311,6 +1597,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Control Warrior",
+        "winrate": 0.3878,
+        "games": 854
+      },
+      {
+        "opponent": "Hybrid Warrior",
+        "winrate": 0.3972,
+        "games": 1730
+      },
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.4098,
+        "games": 4276
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Burn Mage",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1423,6 +1735,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Zoo Warlock",
+        "winrate": 0.3084,
+        "games": 211
+      },
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.329,
+        "games": 1705
+      },
+      {
+        "opponent": "Hybrid Warrior",
+        "winrate": 0.3912,
+        "games": 653
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Ayaya Rogue",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1520,6 +1858,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Summoner Mage",
+        "winrate": 0.4129,
+        "games": 422
+      },
+      {
+        "opponent": "Vyranoth Death Knight",
+        "winrate": 0.4397,
+        "games": 343
+      },
+      {
+        "opponent": "Control Warrior",
+        "winrate": 0.4497,
+        "games": 647
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Mug Shaman",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1617,6 +1981,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.3188,
+        "games": 468
+      },
+      {
+        "opponent": "Burn Mage",
+        "winrate": 0.3633,
+        "games": 326
+      },
+      {
+        "opponent": "Mug Shaman",
+        "winrate": 0.4048,
+        "games": 268
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Infinity Paladin",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1734,6 +2124,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Zoo Warlock",
+        "winrate": 0.2928,
+        "games": 622
+      },
+      {
+        "opponent": "Impfernal Warlock",
+        "winrate": 0.2948,
+        "games": 1337
+      },
+      {
+        "opponent": "Rafaam Warlock",
+        "winrate": 0.3095,
+        "games": 3936
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Mill Rogue",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1846,6 +2262,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Quest Priest",
+        "winrate": 0.3623,
+        "games": 2703
+      },
+      {
+        "opponent": "Blood Death Knight",
+        "winrate": 0.4414,
+        "games": 2414
+      },
+      {
+        "opponent": "Vyranoth Death Knight",
+        "winrate": 0.4605,
+        "games": 278
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Pure Paladin",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -1948,6 +2390,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Hybrid Warrior",
+        "winrate": 0.3004,
+        "games": 318
+      },
+      {
+        "opponent": "Chef Druid",
+        "winrate": 0.3493,
+        "games": 1208
+      },
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.3802,
+        "games": 685
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Zoo Warlock",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -2075,6 +2543,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Quest Priest",
+        "winrate": 0.2909,
+        "games": 12758
+      },
+      {
+        "opponent": "Holy Paladin",
+        "winrate": 0.3776,
+        "games": 1598
+      },
+      {
+        "opponent": "Infinity Paladin",
+        "winrate": 0.3785,
+        "games": 876
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Blood Death Knight",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -2187,6 +2681,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Burn Mage",
+        "winrate": 0.2664,
+        "games": 900
+      },
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.272,
+        "games": 986
+      },
+      {
+        "opponent": "Impfernal Warlock",
+        "winrate": 0.3051,
+        "games": 418
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Raza Demon Hunter",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -2299,6 +2819,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Hybrid Warrior",
+        "winrate": 0.2821,
+        "games": 1678
+      },
+      {
+        "opponent": "Pirate Warrior",
+        "winrate": 0.3098,
+        "games": 850
+      },
+      {
+        "opponent": "Leyline Mage",
+        "winrate": 0.3142,
+        "games": 219
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Control Warlock",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -2523,6 +3069,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Hybrid Warrior",
+        "winrate": 0.2688,
+        "games": 517
+      },
+      {
+        "opponent": "Pirate Warrior",
+        "winrate": 0.3604,
+        "games": 261
+      },
+      {
+        "opponent": "Chef Druid",
+        "winrate": 0.3902,
+        "games": 1973
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Mech Hunter",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   },
   {
@@ -2620,6 +3192,32 @@
       "collected_at": "2026-12-15"
     },
     "patch": "37.2.2",
+    "worst_matchups": [
+      {
+        "opponent": "Hybrid Warrior",
+        "winrate": 0.2802,
+        "games": 827
+      },
+      {
+        "opponent": "Pirate Warrior",
+        "winrate": 0.284,
+        "games": 391
+      },
+      {
+        "opponent": "C'Thun Demon Hunter",
+        "winrate": 0.3114,
+        "games": 2124
+      }
+    ],
+    "matchup_source": {
+      "archetype": "Impfernal Warlock",
+      "source": "vicioussyndicate",
+      "report": "Data Reaper #365",
+      "rank": "Diamond 4-Legend",
+      "period": "2026-12-15/2026-12-22",
+      "build": 260747,
+      "collected_at": "2026-12-29"
+    },
     "corruption": null
   }
 ]

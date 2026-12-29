@@ -20,6 +20,8 @@ The file is a list of deck objects. Each deck has:
 | `cards` | list | Each item is `{dbf_id, name, count}`. `count` is 1 or 2. The total must be 30 |
 | `stats` | object | `winrate` (between 0 and 1, e.g. 0.553), `games` (number of games), `source` (`hsguru`/`hsreplay`), `collected_at` (date) |
 | `patch` | string | Patch the data was collected from, e.g. `"34.2"`. All decks must come from the same meta period |
+| `worst_matchups` | list, optional | The deck's 2–3 worst matchups, worst first: `{opponent, winrate, games}`. `winrate` is between 0 and 1, seen from this deck. Values of the whole archetype, not of the exact list. Missing if there is no data (D022) |
+| `matchup_source` | object, optional | Where `worst_matchups` comes from: `archetype` (the source's name for this deck), `source`, `report`, `rank`, `period`, `build`, `collected_at` |
 | `corruption` | object or `null` | Only filled in for corrupted decks, see below |
 
 ### The `corruption` field for corrupted decks

@@ -39,6 +39,35 @@
           "additionalProperties": false
         },
         "patch": { "type": "string" },
+        "worst_matchups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["opponent", "winrate", "games"],
+            "properties": {
+              "opponent": { "type": "string", "minLength": 1 },
+              "winrate": { "type": "number", "minimum": 0, "maximum": 1 },
+              "games": { "type": "integer", "minimum": 0 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "matchup_source": {
+          "type": "object",
+          "required": ["archetype", "source", "report", "rank", "period", "build", "collected_at"],
+          "properties": {
+            "archetype": { "type": "string" },
+            "source": { "type": "string" },
+            "report": { "type": "string" },
+            "rank": { "type": "string" },
+            "period": { "type": "string" },
+            "build": { "type": "integer" },
+            "collected_at": { "type": "string", "format": "date" }
+          },
+          "additionalProperties": false
+        },
         "corruption": {
           "oneOf": [
             { "type": "null" },
