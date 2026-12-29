@@ -64,10 +64,17 @@ Note: with at most 3 changes and 2–3 planted cards, W1 = 1.0 is reachable.
 
 Modified decks have never been played, so they have no winrate of their own. We therefore assess improvement with **four different proxies**; none of them is proof on its own.
 
+All metrics in this section are computed **only for suggestions that ended legal** (`V2 = 1`): an illegal deck is not a valid outcome. The number of suggestions behind each value is always reported.
+
 ### 3.1 Card winrate delta
 
 **Card value `wr(c, d)`:** first `by_deck[d].wr_drawn`; if missing or `low_sample`, then `overall.wr_drawn`; otherwise **no data**.
 For corrupted decks, `d` = the original deck's ID (`corruption.original_deck_id`). For random decks only `overall` is used.
+
+> **Coverage caveat (found on 29 Dec):** cards that nobody plays have no statistics. Almost none of the bad cards planted in the corrupted decks have data (only 1 of 23 in the current `card_stats.json`), and the same will happen whenever an LLM adds a rarely played card. Q1–Q3 therefore only measure changes between *played* cards, which biases them towards popular additions. Consequences:
+> - Q4 (coverage) is always reported next to Q2/Q3.
+> - On corrupted decks, Q is reported descriptively only; RQ2 evidence there comes from W3, S1, M1 and I1.
+> - A card without statistics is never treated as 0.5 or imputed.
 
 | ID | Metric | Definition | RQ |
 |---|---|---|---|
@@ -103,7 +110,7 @@ Decks with an empty reference set (no other meta deck of their class) are exclud
 
 **Mana curve:** share of cards in cost buckets `0, 1, 2, 3, 4, 5, 6, 7+` (sums to 1).
 **Reference curve `ref(d)`:** mean curve of the decks in `M(d)` (for corrupted decks, the original deck's curve).
-**Distance:** `L1(e, ref) = Σ |e_i − ref_i|`. 1-D Earth Mover's Distance is computed as a robustness check.
+**Distance:** `L1(e, ref) = Σ |e_i − ref_i|`. 1-D Earth Mover's Distance is computed as a robustness check. Cards with unknown cost (not in `data/cards.json`) are left out of the curve.
 
 | ID | Metric | Definition | RQ |
 |---|---|---|---|
@@ -173,7 +180,8 @@ Detailed guidelines with examples: `docs/rating_guidelines.md`.
 
 - Main table: rows = 4 conditions, columns = metrics; **one table per deck set** (D, C, R).
 - Ablation results in a separate table (Section 5).
-- Raw output: `results/summary.csv` (condition × set × metric); plots in `figures/`.
+- Output of `python -m src.evaluate` (in `results/eval/`): `per_suggestion.csv`, `summary.csv` (condition × set × metric), `violation_profile.csv` (V5), `ablation.csv` (T1–T2), `stats_tests.csv`, `human_ratings.csv` (with `--ratings`), `figures/` (with `--plots`).
+- Dry-run and pilot runs are never included in the tables.
 
 | RQ | Main metrics | Supporting |
 |---|---|---|
