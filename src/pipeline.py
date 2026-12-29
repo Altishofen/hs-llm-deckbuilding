@@ -108,6 +108,47 @@ def build_candidate_pool(
     return class_cards + neutral_cards[:max_neutral]
 
 
+def format_matchups(deck: dict[str, Any]) -> str:
+    """Format optional worst-matchup metadata for Prompt B (never reads `corruption`)."""
+    raw = deck.get("worst_matchups") or deck.get("matchups")
+    if not raw:
+        return "- (No matchup data provided)"
+    lines: list[str] = []
+    if isinstance(raw, list):
+        for item in raw:
+            if isinstance(item, dict):
+                opp = item.get("opponent") or item.get("archetype") or item.get("name") or "Unknown"
+                wr = item.get("winrate")
+                if isinstance(wr, (int, float)):
+                    wr_str = f"{wr * 100:.1f}%" if wr <= 1.0 else f"{wr:.1f}%"
+                    lines.append(f"- vs {opp}: {wr_str} winrate")
+                else:
+                    lines.append(f"- vs {opp}")
+            elif isinstance(item, str) and item.strip():
+                lines.append(f"- {item.strip()}")
+    elif isinstance(raw, str) and raw.strip():
+        lines.append(f"- {raw.strip()}")
+    return "\n".join(lines) if lines else "- (No matchup data provided)"
+
+
+def format_meta_context(deck: dict[str, Any]) -> str:
+    """Build an optional meta & matchup context block for Prompt B."""
+    parts: list[str] = []
+    archetype = deck.get("archetype")
+    if isinstance(archetype, str) and archetype.strip():
+        parts.append(f"- Archetype: {archetype.strip()}")
+    gameplan = deck.get("gameplan") or deck.get("mulligan_notes")
+    if isinstance(gameplan, str) and gameplan.strip():
+        parts.append(f"- Gameplan / Mulligan: {gameplan.strip()}")
+    raw_matchups = deck.get("worst_matchups") or deck.get("matchups")
+    if raw_matchups:
+        parts.append("- Unfavorable matchups (prioritize improving these over already favorable matchups):")
+        parts.append(format_matchups(deck))
+    if not parts:
+        return "- (No additional meta/matchup context provided.)"
+    return "\n".join(parts)
+
+
 def render_prompt(
     deck: dict[str, Any],
     prompt_strategy: str,
@@ -145,6 +186,10 @@ def render_prompt(
         deck_name=deck.get("name", ""),
         hero_class=deck.get("hero_class", ""),
         format=deck.get("format", "STANDARD"),
+        archetype=deck.get("archetype") or "N/A",
+        gameplan=deck.get("gameplan") or deck.get("mulligan_notes") or "N/A",
+        worst_matchups=format_matchups(deck),
+        meta_context=format_meta_context(deck),
         deck_cards_names_only="\n".join(names_only_lines),
         deck_cards_with_text="\n".join(deck_text_lines),
         candidate_cards_with_text="\n".join(candidate_lines),
@@ -260,12 +305,20 @@ def load_validator_fn() -> tuple[Callable[[dict[str, Any], list[dict[str, str]]]
 
 
 def invoke_validator(
-    validator_fn: Callable[[dict[str, Any], list[dict[str, str]]], Any],
+    validator_fn: Callable[..., Any],
     deck: dict[str, Any],
     changes: list[dict[str, str]],
+    *,
+    strict_start_of_game: bool = False,
 ) -> tuple[dict[str, Any], str | None]:
     """Normalize validator output into (validation_dict, final_deck_code)."""
-    res = validator_fn(deck, changes)
+    if strict_start_of_game:
+        try:
+            res = validator_fn(deck, changes, strict_start_of_game=True)
+        except TypeError:
+            res = validator_fn(deck, changes)
+    else:
+        res = validator_fn(deck, changes)
     if isinstance(res, tuple) and len(res) == 2:
         val_raw, final_code = res
         val = {
@@ -295,9 +348,10 @@ def process_deck(
     prompt_strategy: str,
     run_id: str,
     cards: list[dict[str, Any]],
-    validator_fn: Callable[[dict[str, Any], list[dict[str, str]]], Any],
+    validator_fn: Callable[..., Any],
     max_attempts: int = 3,
     max_neutral_candidates: int = 80,
+    strict_start_of_game: bool = False,
 ) -> tuple[dict[str, Any], dict[str, int]]:
     """Run prompt -> LLM -> JSON parse -> validator feedback loop for a single deck."""
     prompt_text = render_prompt(
@@ -396,7 +450,12 @@ def process_deck(
             continue
 
         # Validate changes via R2's validator (or stub)
-        validation, final_deck_code = invoke_validator(validator_fn, deck, changes)
+        validation, final_deck_code = invoke_validator(
+            validator_fn,
+            deck,
+            changes,
+            strict_start_of_game=strict_start_of_game,
+        )
         if validation["is_legal"]:
             break
 
@@ -451,10 +510,24 @@ def process_deck(
     return record, stats
 
 
-def default_run_id(model_alias: str, prompt_strategy: str, dry_run: bool) -> str:
+def default_run_id(
+    model_alias: str,
+    prompt_strategy: str,
+    dry_run: bool,
+    *,
+    temperature: float = 0.0,
+    repeat_index: int | None = None,
+) -> str:
     today = dt.date.today().isoformat()
-    suffix = "__dryrun" if dry_run else ""
-    return f"{model_alias}__{prompt_strategy}__{today}{suffix}"
+    parts = [model_alias, prompt_strategy]
+    if temperature != 0.0 or repeat_index is not None:
+        parts.append(f"t{temperature:g}".replace(".", "p"))
+    parts.append(today)
+    if repeat_index is not None:
+        parts.append(f"rep{repeat_index}")
+    if dry_run:
+        parts.append("dryrun")
+    return "__".join(parts)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -471,12 +544,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-id", default=None, help="Custom run_id (folder under results/)")
     parser.add_argument("--max-attempts", type=int, default=3, help="Max validation feedback attempts (default: 3)")
     parser.add_argument("--temperature", type=float, default=0.0, help="Fixed sampling temperature (default: 0.0)")
-    parser.add_argument("--limit", type=int, default=None, help="Process only the first N decks (for pilots)")
+    parser.add_argument(
+        "--repeats",
+        type=int,
+        default=1,
+        help="Number of repeated runs for temperature/variability ablation (forces --no-cache when > 1)",
+    )
+    parser.add_argument("--limit", type=int, default=None, help="Process only the first N decks (for pilots/ablation)")
     parser.add_argument("--max-neutral-candidates", type=int, default=80, help="Max neutral cards in Prompt B pool")
+    parser.add_argument(
+        "--strict-start-of-game",
+        action="store_true",
+        help="Treat broken Start-of-Game conditions as validation errors fed back to the LLM",
+    )
     parser.add_argument("--no-cache", action="store_true", help="Disable disk cache")
     parser.add_argument("--overwrite", action="store_true", help="Re-run decks that already have an output file")
     parser.add_argument("--dry-run", action="store_true", help="Use deterministic offline mock model (free)")
     args = parser.parse_args(argv)
+
+    if args.repeats < 1:
+        raise ValueError("--repeats must be >= 1")
 
     decks_path = Path(args.decks)
     if not decks_path.is_absolute():
@@ -490,85 +577,104 @@ def main(argv: list[str] | None = None) -> int:
         cards_path = ROOT / cards_path
     cards = load_cards_db(cards_path)
 
+    # Repeated ablation runs must bypass disk cache so each repeat samples freshly.
+    use_cache = (not args.no_cache) and (args.repeats == 1)
+
     client = LLMClient(
         args.model,
         temperature=args.temperature,
-        use_cache=not args.no_cache,
+        use_cache=use_cache,
         dry_run=args.dry_run,
     )
     validator_fn, validator_name = load_validator_fn()
 
-    run_id = args.run_id or default_run_id(client.config.alias, args.prompt, args.dry_run)
-    out_dir = RESULTS_DIR / run_id
-    out_dir.mkdir(parents=True, exist_ok=True)
+    for rep in range(1, args.repeats + 1):
+        rep_idx = rep if args.repeats > 1 else None
+        if args.run_id:
+            run_id = f"{args.run_id}__rep{rep}" if args.repeats > 1 else args.run_id
+        else:
+            run_id = default_run_id(
+                client.config.alias,
+                args.prompt,
+                args.dry_run,
+                temperature=args.temperature,
+                repeat_index=rep_idx,
+            )
+        out_dir = RESULTS_DIR / run_id
+        out_dir.mkdir(parents=True, exist_ok=True)
 
-    print(
-        f"Starting pipeline | run_id={run_id} | model={client.config.model} "
-        f"| prompt={args.prompt} | decks={len(decks)} | validator={validator_name} "
-        f"| dry_run={args.dry_run}"
-    )
-
-    t_start = time.perf_counter()
-    total_in = 0
-    total_out = 0
-    total_cost = 0.0
-    total_malformed = 0
-    legal_count = 0
-    processed = 0
-
-    for idx, deck in enumerate(decks, start=1):
-        deck_id = deck["deck_id"]
-        out_path = out_dir / f"{deck_id}.json"
-        if out_path.exists() and not args.overwrite:
-            print(f"  [{idx}/{len(decks)}] {deck_id}: SKIP (already exists)")
-            continue
-
-        record, deck_stats = process_deck(
-            deck,
-            client=client,
-            prompt_strategy=args.prompt,
-            run_id=run_id,
-            cards=cards,
-            validator_fn=validator_fn,
-            max_attempts=args.max_attempts,
-            max_neutral_candidates=args.max_neutral_candidates,
-        )
-        out_path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
-
-        processed += 1
-        total_in += record["usage"]["input_tokens"]
-        total_out += record["usage"]["output_tokens"]
-        total_cost += record["usage"]["cost_usd"]
-        total_malformed += deck_stats["malformed_json_count"]
-        if record["validation"]["is_legal"]:
-            legal_count += 1
-
-        status = "LEGAL" if record["validation"]["is_legal"] else "ILLEGAL"
         print(
-            f"  [{idx}/{len(decks)}] {deck_id}: {status} | attempts={record['attempts']} "
-            f"| tokens={record['usage']['input_tokens']}+{record['usage']['output_tokens']} "
-            f"| cost=${record['usage']['cost_usd']:.4f}"
+            f"Starting pipeline | run_id={run_id} | model={client.config.model} "
+            f"| prompt={args.prompt} | temp={args.temperature} | decks={len(decks)} "
+            f"| validator={validator_name} | cache={use_cache} | dry_run={args.dry_run}"
         )
 
-    elapsed = time.perf_counter() - t_start
-    summary_lines = [
-        f"run_id: {run_id}",
-        f"model: {client.config.model}",
-        f"prompt_strategy: {args.prompt}",
-        f"temperature: {args.temperature}",
-        f"validator: {validator_name}",
-        f"dry_run: {args.dry_run}",
-        f"decks_processed: {processed}/{len(decks)}",
-        f"legal_decks: {legal_count}/{processed}",
-        f"malformed_json_events: {total_malformed}",
-        f"total_input_tokens: {total_in}",
-        f"total_output_tokens: {total_out}",
-        f"total_cost_usd: {total_cost:.6f}",
-        f"elapsed_seconds: {elapsed:.2f}",
-    ]
-    # Note: saved as .log (NOT .json) so scripts/check_formats.py only scans suggestion JSONs.
-    (out_dir / "run_summary.log").write_text("\n".join(summary_lines) + "\n", encoding="utf-8")
-    print(f"Done in {elapsed:.2f}s | legal={legal_count}/{processed} | cost=${total_cost:.4f} | out={out_dir}")
+        t_start = time.perf_counter()
+        total_in = 0
+        total_out = 0
+        total_cost = 0.0
+        total_malformed = 0
+        legal_count = 0
+        processed = 0
+
+        for idx, deck in enumerate(decks, start=1):
+            deck_id = deck["deck_id"]
+            out_path = out_dir / f"{deck_id}.json"
+            if out_path.exists() and not args.overwrite:
+                print(f"  [{idx}/{len(decks)}] {deck_id}: SKIP (already exists)")
+                continue
+
+            record, deck_stats = process_deck(
+                deck,
+                client=client,
+                prompt_strategy=args.prompt,
+                run_id=run_id,
+                cards=cards,
+                validator_fn=validator_fn,
+                max_attempts=args.max_attempts,
+                max_neutral_candidates=args.max_neutral_candidates,
+                strict_start_of_game=args.strict_start_of_game,
+            )
+            out_path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+
+            processed += 1
+            total_in += record["usage"]["input_tokens"]
+            total_out += record["usage"]["output_tokens"]
+            total_cost += record["usage"]["cost_usd"]
+            total_malformed += deck_stats["malformed_json_count"]
+            if record["validation"]["is_legal"]:
+                legal_count += 1
+
+            status = "LEGAL" if record["validation"]["is_legal"] else "ILLEGAL"
+            print(
+                f"  [{idx}/{len(decks)}] {deck_id}: {status} | attempts={record['attempts']} "
+                f"| tokens={record['usage']['input_tokens']}+{record['usage']['output_tokens']} "
+                f"| cost=${record['usage']['cost_usd']:.4f}"
+            )
+
+        elapsed = time.perf_counter() - t_start
+        summary_lines = [
+            f"run_id: {run_id}",
+            f"model: {client.config.model}",
+            f"prompt_strategy: {args.prompt}",
+            f"temperature: {args.temperature}",
+            f"repeat: {rep}/{args.repeats}",
+            f"strict_start_of_game: {args.strict_start_of_game}",
+            f"validator: {validator_name}",
+            f"cache_enabled: {use_cache}",
+            f"dry_run: {args.dry_run}",
+            f"decks_processed: {processed}/{len(decks)}",
+            f"legal_decks: {legal_count}/{processed}",
+            f"malformed_json_events: {total_malformed}",
+            f"total_input_tokens: {total_in}",
+            f"total_output_tokens: {total_out}",
+            f"total_cost_usd: {total_cost:.6f}",
+            f"elapsed_seconds: {elapsed:.2f}",
+        ]
+        # Note: saved as .log (NOT .json) so scripts/check_formats.py only scans suggestion JSONs.
+        (out_dir / "run_summary.log").write_text("\n".join(summary_lines) + "\n", encoding="utf-8")
+        print(f"Done in {elapsed:.2f}s | legal={legal_count}/{processed} | cost=${total_cost:.4f} | out={out_dir}")
+
     return 0
 
 

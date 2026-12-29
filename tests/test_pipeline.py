@@ -11,7 +11,9 @@ from jsonschema import Draft202012Validator, FormatChecker
 from src.llm_client import LLMClient, LLMResponse, estimate_cost_usd
 from src.pipeline import (
     ROOT,
+    default_run_id,
     extract_json_object,
+    format_meta_context,
     process_deck,
     render_prompt,
     stub_apply_changes,
@@ -155,6 +157,27 @@ class TestR3Pipeline(unittest.TestCase):
         self.assertEqual(record["attempts"], 1)
         self.assertEqual(stats["malformed_json_count"], 1)
         self.assertEqual(list(SUGG_VALIDATOR.iter_errors(record)), [])
+
+    def test_optional_meta_context_and_no_corruption_leak(self) -> None:
+        enriched = dict(self.corrupted_deck)
+        enriched["archetype"] = "aggro"
+        enriched["gameplan"] = "Mulligan for 1-drops and finish by turn 6."
+        enriched["worst_matchups"] = [
+            {"opponent": "Control Warrior", "winrate": 0.412},
+            {"opponent": "Blood Death Knight", "winrate": 0.435},
+        ]
+        ctx = format_meta_context(enriched)
+        self.assertIn("aggro", ctx)
+        self.assertIn("Control Warrior: 41.2% winrate", ctx)
+        self.assertNotIn("corruption", ctx.lower())
+        self.assertNotIn("Replaced two cheap aggressive cards", ctx)
+
+    def test_ablation_run_id_naming(self) -> None:
+        rid_main = default_run_id("claude", "card_text", dry_run=False, temperature=0.0)
+        rid_rep = default_run_id("claude", "card_text", dry_run=False, temperature=0.7, repeat_index=2)
+        self.assertNotIn("rep", rid_main)
+        self.assertIn("t0p7", rid_rep)
+        self.assertTrue(rid_rep.endswith("__rep2"))
 
 
 if __name__ == "__main__":
