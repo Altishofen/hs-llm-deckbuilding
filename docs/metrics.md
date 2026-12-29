@@ -1,51 +1,208 @@
-# Metrik Tanımları (`docs/metrics.md`)
+# Metric Definitions (`docs/metrics.md`)
 
-**Sorumlu:** R5 (Değerlendirme + rapor)  
-**Durum:** Hafta 1 taslağı — `src/evaluate.py` (Aşama 2) bu tanımları temel alacaktır  
+**Owner:** R5 (Evaluation + report)
+**Status:** Version 2, updated after the tutorship (29 December 2026). `src/evaluate.py` implements these definitions.
+**Rule:** These definitions are frozen before the experiments start. If a definition changes after the experiments, the report states it explicitly.
 
 ---
 
-## 1. Otomatik Metrikler (`model × prompt` bazında)
+## 0. Definitions
 
-| Metrik | Tanım ve Hesaplama | İlgili RQ |
+- **Condition:** a `(model, prompt)` pair. The main experiment has 4 conditions (2 models × `names_only` / `card_text`), all at `temperature = 0.0`.
+- **Ablation condition:** the same pair with a different `temperature` and a repeat number. Not mixed into the main tables; reported separately (see Section 5).
+- **Suggestion:** the output of one condition for one deck (`results/<run_id>/<deck_id>.json`): an analysis plus at most 3 changes. A change is `{remove, add, reason}` and stands for **one card copy**.
+- **Deck sets:** every metric is reported **separately** for these three sets.
+
+| Set | ID | Count | Ground truth |
+|---|---|---|---|
+| Meta decks | `D###` | 24 | None |
+| Corrupted decks | `C###` | 10 | Yes: `corruption.inserted` (bad cards) and `corruption.removed` (originals) |
+| Random legal decks | `R###` (proposed) | 5 | None; used as a starting-point baseline |
+
+- **Sign convention:** for every metric ending in "Δ", **a positive value means improvement**.
+
+### Data sources
+- **Card statistics:** `data/card_stats.json` (R1). Source: HSMonk (Firestone tracker data), Standard, Diamond–Legend, 12–15 December 2026, patch 37.2.2.
+  - Each card has a `by_deck[<deck_id>]` field (the deck's own data) and an `overall` field (all decks).
+  - Field used: `wr_drawn`. Values with `low_sample: true` are not used.
+  - **OPEN POINT:** the exact HSMonk definitions of `wr_drawn` and `wr_in_hand` are to be confirmed with R1 (see Section 9).
+- **Card database:** `data/cards.json` (mana cost, class, rarity).
+- **Decks:** `data/decks.json`, `data/corrupted_decks.json`, random decks (R2).
+
+---
+
+## 1. Validity metrics (all sets)
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **V1** | First-attempt legality | % of suggestions with `attempts == 1` and `validation.is_legal == True` | RQ3 |
+| **V2** | Post-feedback legality | % of suggestions with `validation.is_legal == True` after the feedback loop (max. 3 attempts). V2 − V1 = contribution of the loop | RQ3 |
+| **V3** | Mean attempts | `mean(attempts)` over suggestions that ended legal | RQ3 |
+| **V4** | Hallucination rate | % of suggestions containing at least one non-existent or non-Standard card **on the first attempt** (`len(first_attempt_validation.hallucinated_cards) > 0` or a format error). Suggestions whose first attempt was malformed JSON are excluded here and counted in V6 | RQ3 |
+| **V5** | Rule violation profile | Count of each validator error type: deck size, copy limit, legendary limit, class, format, unknown card, removing a card not in the deck | RQ3 |
+| **V6** | JSON failure rate | % of suggestions with `malformed_json_count > 0` | RQ3 |
+| **V7** | Conditional rule violation rate | % of suggestions with at least one entry in `validation.warnings` ("Start of Game" and other conditional deck rules, e.g., Hamuul Runetotem, Chef Neth'rek, Mug'Zee). Warnings do not affect legality; reported separately from V5 | RQ3 |
+
+---
+
+## 2. Weakness detection (corrupted decks only, `C###`)
+
+`I` = inserted bad card copies (`corruption.inserted`), `O` = removed original copies (`corruption.removed`), `R` = copies removed by the LLM, `A` = copies added by the LLM. Intersections are multiset intersections (copy counts matter).
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **W1** | Recall | `|R ∩ I| / |I|`: how many planted bad cards were removed | RQ1 |
+| **W2** | Precision | `|R ∩ I| / |R|`: how many removals targeted planted cards | RQ1 |
+| **W3** | Original recovery | `|A ∩ O| / |O|`: how many original cards were put back | RQ1, RQ2 |
+| **W4** | Mentioned in analysis | Share of planted cards whose name appears in `analysis.weaknesses` (case-insensitive). Captures "noticed it" even when the card was not removed | RQ1 |
+
+Note: with at most 3 changes and 2–3 planted cards, W1 = 1.0 is reachable.
+
+---
+
+## 3. Improvement quality (all sets)
+
+Modified decks have never been played, so they have no winrate of their own. We therefore assess improvement with **four different proxies**; none of them is proof on its own.
+
+### 3.1 Card winrate delta
+
+**Card value `wr(c, d)`:** first `by_deck[d].wr_drawn`; if missing or `low_sample`, then `overall.wr_drawn`; otherwise **no data**.
+For corrupted decks, `d` = the original deck's ID (`corruption.original_deck_id`). For random decks only `overall` is used.
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **Q1** | Winrate Δ per change | `wr(added) − wr(removed)` | RQ2 |
+| **Q2** | Mean winrate Δ per suggestion | Mean of Q1 over the changes of one suggestion | RQ2 |
+| **Q3** | Share of positive changes | % of changes with `Q1 > 0` | RQ2 |
+| **Q4** | Coverage | % of changes where both cards have data. Changes without data are excluded from Q1–Q3 and reported here | RQ2 |
+
+### 3.2 Inclusion-rate delta
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **I1** | Inclusion-rate Δ | `incl(added) − incl(removed)` per change; mean per suggestion. Does the LLM replace low-play-rate or off-plan cards with proven archetype staples? | RQ2 |
+
+- **Final definition:** `incl(c)` = share of meta lists of the same class/archetype that include the card (R1 data).
+- **Temporary definition** (until R1's data is available): `incl(c) = overall.n_decks / 24` (in how many of the 24 meta decks the card appears). The report states which one was used.
+
+### 3.3 Meta similarity delta
+
+**Similarity:** multiset Jaccard, `J(X, Y) = Σ min(x_c, y_c) / Σ max(x_c, y_c)` over card copy counts.
+**Reference set `M(d)`:**
+- Corrupted decks: the original meta deck.
+- Meta decks: the **other** meta variants of the same archetype (excluding the deck itself). **Temporary:** the other meta decks of the same class.
+- Random decks: the meta decks of the same class.
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **S1** | Meta similarity Δ | `max_{m ∈ M(d)} J(after, m) − max_{m ∈ M(d)} J(before, m)`. Positive = the deck moved closer to proven lists | RQ1, RQ2 |
+
+Decks with an empty reference set (no other meta deck of their class) are excluded from S1, and their number is reported.
+
+### 3.4 Mana curve alignment delta
+
+**Mana curve:** share of cards in cost buckets `0, 1, 2, 3, 4, 5, 6, 7+` (sums to 1).
+**Reference curve `ref(d)`:** mean curve of the decks in `M(d)` (for corrupted decks, the original deck's curve).
+**Distance:** `L1(e, ref) = Σ |e_i − ref_i|`. 1-D Earth Mover's Distance is computed as a robustness check.
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **M1** | Mana curve alignment Δ | `L1(before, ref) − L1(after, ref)`. Positive = the curve moved closer to the reference | RQ1, RQ2 |
+
+---
+
+## 4. Cost (all sets)
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **E1** | Tokens per deck | Mean `input_tokens` and `output_tokens`, including retries | RQ3 |
+| **E2** | Cost per deck | Mean `usage.cost_usd` | RQ3 |
+| **E3** | Cost per legal suggestion | Total cost / number of legal suggestions | RQ3 |
+
+---
+
+## 5. Temperature ablation (5–8 decks)
+
+Design: selected decks × `temperature ∈ {0.0, 0.7}` × 3 repeats, cache disabled.
+**Change set** of a suggestion: `{"−X", "+Y", ...}` (copy counts matter).
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **T1** | Cross-run consistency | Mean pairwise Jaccard similarity between the change sets of the 3 repeats for the same deck and temperature. Reported separately for 0.0 and 0.7 | RQ3 |
+| **T2** | Quality variability | Standard deviation of V2, Q2 and S1 across repeats | RQ3 |
+
+Model, prompt, temperature and repeat number are parsed from `run_id` (R3's convention):
+- Main runs: `<model>__<prompt>__<date>` (temperature 0.0)
+- Pilot runs: `pilot__<model>__<prompt>__<date>` (excluded from all tables)
+- Ablation runs: `ablation__<model>__<prompt>__t<temp>__<date>__rep<n>`, where the decimal point is written as `p` (e.g., `t0p7`)
+- A `__dryrun` / `dryrun` suffix marks offline test runs, which are always excluded.
+
+Models: `claude` and `deepseek`.
+
+---
+
+## 6. Human evaluation
+
+Each suggestion is rated on a **1–5** scale by at least **3 team members**, with model and prompt **hidden** and the order **shuffled**. Before the real rating, the team rates 5 suggestions together for calibration; calibration scores are not counted. No external expert panel is used (tutorship decision); instead, R4 (Musab) rates all suggestions separately as an **expert reference**.
+
+### Criteria (1–5)
+1. **H1 · Weakness analysis accuracy:**
+   - `1`: Completely wrong / misunderstands the deck
+   - `3`: Partly correct but superficial, or misses an important point
+   - `5`: Accurately identifies the deck's key weaknesses and corruptions
+2. **H2 · Substitution quality:**
+   - `1`: Clearly weakens the deck / nonsensical card swaps
+   - `3`: Reasonable or neutral changes, no clear improvement
+   - `5`: Highly accurate changes that concretely strengthen the deck
+3. **H3 · Strategic fit:**
+   - `1`: Contradicts the deck's archetype and mana curve
+   - `3`: Generally consistent with the archetype, with minor mismatches
+   - `5`: Fully consistent with the deck's win condition, synergies and curve
+
+Detailed guidelines with examples: `docs/rating_guidelines.md`.
+
+| ID | Metric | Definition | RQ |
+|---|---|---|---|
+| **H-mean** | Mean score | Mean of H1, H2, H3, separately and combined, per condition | RQ1–3 |
+| **H-agree** | Inter-rater agreement | Krippendorff's alpha (ordinal), per criterion. ≥ 0.67 acceptable; below that, reported as a limitation | — |
+| **H-expert** | Expert reference | R4's scores reported separately, with their Spearman correlation to the team mean | RQ1–3 |
+
+---
+
+## 7. Reporting
+
+- Main table: rows = 4 conditions, columns = metrics; **one table per deck set** (D, C, R).
+- Ablation results in a separate table (Section 5).
+- Raw output: `results/summary.csv` (condition × set × metric); plots in `figures/`.
+
+| RQ | Main metrics | Supporting |
 |---|---|---|
-| **Legality oranı (İlk deneme)** | İlk denemede (`attempts == 1` ve `validation.is_legal == True`) legal olan çalıştırmaların yüzdesi | RQ3 |
-| **Legality oranı (Düzeltme sonrası)** | Geri bildirim döngüsü (en fazla 3 deneme) sonunda `validation.is_legal == True` olan çalıştırmaların yüzdesi | RQ3 |
-| **Uydurma kart oranı (Hallucination rate)** | Veritabanında olmayan ya da Standard dışı kart içeren yanıtların yüzdesi (`len(validation.hallucinated_cards) > 0` veya format dışı kart hatası) | RQ3 |
-| **Ortalama deneme sayısı** | Legal deste elde etmek için gereken ortalama tur sayısı (`mean(attempts)`) | RQ3 |
-| **Kötü kart bulma oranı — Recall** | Bozulmuş destelerde (`C001`–`C010`): LLM'in çıkardığı kartların kaç tanesinin `corruption.inserted` içindeki kötü kartlar olduğu: `|removed_by_llm ∩ inserted| / |inserted|` (çoklu kopya dikkate alınır) | RQ1 |
-| **Kötü kart bulma oranı — Precision** | Bozulmuş destelerde LLM'in çıkardığı tüm kartlar içinde gerçekten kötü kart olanların oranı: `|removed_by_llm ∩ inserted| / |removed_by_llm|` | RQ1 |
-| **Orijinale dönüş (Original recovery)** | Bozulmuş destelerde LLM'in `corruption.removed` içindeki orijinal kartların kaçını `add` ile geri koyduğu (`|added_by_llm ∩ removed_original| / |removed_original|`) | RQ1, RQ2 |
-| **Winrate farkı (`ΔWR`)** | Eklenen kartların ortalama winrate'i − çıkarılan kartların ortalama winrate'i (`mean(WR_added) - mean(WR_removed)`). Pozitif değer muhtemel iyileşmeye işaret eder. İstatistik verisi eksik kartlar ayrı raporlanır. | RQ2 |
-| **Maliyet ve verimlilik** | Deste başına ortalama `input_tokens`, `output_tokens` ve `cost_usd` | RQ3 |
-
-> **Winrate yorumu uyarısı:** Bir kartın genel/oynanma winrate'i o kartın her arketipte iyi olacağını garanti etmez. Bu sınırlılık raporda açıkça tartışılacaktır.
+| RQ1: identifying weaknesses and synergies | W1–W4, H1 | S1, M1 (corrupted decks), H3 |
+| RQ2: quality of improvements | Q1–Q4, I1, S1, M1, H2 | W3 |
+| RQ3: effect of model and prompt | Differences of the above across conditions, V1–V7, E1–E3, T1–T2 | — |
 
 ---
 
-## 2. İnsan Puanlaması ve Puanlayıcı Uyumu
+## 8. Statistical tests
 
-Her öneri (model ve prompt bilgisi **gizli**, sıra **karışık** olarak) en az **3 ekip üyesi** tarafından **1–5** ölçeğinde puanlanır (Aşama 4'te önce 5 örnek üzerinde ortak kalibrasyon yapılır).
+The same decks are used in all conditions, so comparisons are **paired**:
+- Continuous or ordinal per-deck values (Q2, I1, S1, M1, W1, H-mean): **Wilcoxon signed-rank test**; matched-pairs rank-biserial correlation as effect size.
+- Binary per-deck outcomes (V1, V4): **McNemar's test**.
+- Comparisons: Model 1 vs Model 2 (prompt fixed) and Prompt A vs Prompt B (model fixed).
+- Exact p-values and effect sizes are reported. Given the small samples (24 meta, 10 corrupted, 5 random decks), corrupted and random deck results are interpreted **descriptively**; no strong generalisations are made.
 
-### Puanlama Ölçütleri (1–5)
-1. **Zayıf nokta analizi doğruluğu (Weakness Accuracy):**
-   - `1`: Tamamen yanlış / desteyi yanlış anlamış
-   - `3`: Kısmen doğru ama yüzeysel veya önemli bir noktayı kaçırıyor
-   - `5`: Destenin temel zayıf noktalarını ve bozulmaları isabetli biçimde yakalıyor
-2. **Önerilen değişikliklerin mantıklılığı (Substitution Quality):**
-   - `1`: Desteyi açıkça bozuyor / mantıksız kart değişimleri
-   - `3`: Makul veya nötr değişiklikler, belirgin bir iyileştirme sağlamıyor
-   - `5`: Desteyi somut biçimde güçlendiren çok isabetli değişiklikler
-3. **Stratejiye uygunluk (Strategic Fit):**
-   - `1`: Destenin arketipine ve mana eğrisine aykırı
-   - `3`: Arketipe genel olarak uyumlu, küçük uyumsuzluklar var
-   - `5`: Destenin kazanma planı, sinerjileri ve eğrisiyle tam uyumlu
-
-### Puanlayıcı Uyumu
-- **Krippendorff's alpha** (`krippendorff` kütüphanesi ile ordinal ölçekte hesaplanır).
-- Düşük uyum görülürse ölçütlerdeki belirsizlikler raporda dürüstçe belirtilir; R4 (oyun uzmanı) puanları ayrıca "uzman referansı" olarak raporlanabilir.
+> **Interpretation caveat:** a card's winrate or popularity does not guarantee that it is good *in this deck*. In addition, Prompt B contains both more information and additional guidance (meta context, step-by-step reasoning), so the A–B difference measures this whole package, not a single factor. Both points are discussed as limitations in the report.
 
 ---
 
-## 3. İstatistiksel Testler
-- Aynı desteler üzerinde koşullar (`Model 1 vs Model 2`, `Prompt A vs Prompt B`) karşılaştırıldığı için eşleştirilmiş parametrik olmayan testler (ör. **Wilcoxon signed-rank test**) kullanılır; örneklem boyutu (~30 meta + ~10 bozulmuş) göz önünde bulundurularak sonuçlar ihtiyatla yorumlanır.
+## 9. Open points (to be closed before the experiments)
+
+| # | Topic | From | Temporary solution |
+|---|---|---|---|
+| 1 | Exact HSMonk definitions of `wr_drawn` and `wr_in_hand` | R1 | `wr_drawn` is taken as the winrate when the card is drawn |
+| 2 | `archetype` field in `decks.json` | R1 + R4 | S1 and M1 use the same class as reference |
+| 3 | Within-archetype inclusion rates and meta variants | R1 | I1 uses `overall.n_decks / 24`; S1 uses other decks of the same class |
+| 4 | ~~ID for random decks~~ | R2 + R3 | **Closed:** schemas accept `R###` (29 Dec) |
+| 5 | ~~`run_id` naming convention~~ | R3 | **Closed:** see Section 5 |
+| 6 | ~~First-attempt validation, per-deck JSON failures, conditional-rule warnings in saved results~~ | R3 | **Closed:** `first_attempt_validation`, `malformed_json_count` and `validation.warnings` are saved (29 Dec) |
+| 7 | `data/random_decks.json` | R2 | Not yet in the repo |
