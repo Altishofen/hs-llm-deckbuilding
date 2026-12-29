@@ -1,6 +1,6 @@
 # Data sources and meta period (R1, Phase 1)
 
-Last updated: 15 December 2026 · Owner: R1 (Zeynep) · Deck selection criteria together with R4
+Last updated: 29 December 2026 · Owner: R1 (Zeynep) · Deck selection criteria together with R4
 
 ## 1. Card database
 
@@ -112,7 +112,7 @@ Note for RQ2 (winrate difference metric): HSGuru gives an impact value (relative
 - **Why not the card pages (`/cards/<id>`):** they also list win rates per archetype, but only for the last 7 days (includes 2 days before 37.2.2) and the period cannot be changed.
 - **Values per card and archetype:** win rate when drawn, win rate in hand after the mulligan, games with the card in hand, kept %, mulligan advice. HSMonk shows whole percentages only, so values have 2 decimals (e.g. 0.58).
 - **Archetype = deck:** each of our 24 decks is the most played list of one HSMonk archetype, so stats are stored per `deck_id`. They describe the whole archetype, not only our exact list.
-- **Coverage:** every card of all 24 decks has stats (443 of 443 deck–card pairs); the file has 368 cards in total (incl. cards from other lists of the same archetype, useful when the LLM adds them). One card was shown under another print (Eredar Deceptor, `TTN_843` vs `CORE_TTN_843`); the script maps it to the deck's print.
+- **Coverage:** every card of all 24 decks has stats (443 of 443 deck–card pairs); the mulligan tables have 368 cards in total (incl. cards from other lists of the same archetype, useful when the LLM adds them). One card was shown under another print (Eredar Deceptor, `TTN_843` vs `CORE_TTN_843`); the script maps it to the deck's print.
 - **For cards the LLM adds:** `overall` = mean over all archetypes, weighted by games in hand. A card that appears in no table has no value.
 - **Raw data:** `data/raw/hsmonk_mulligan_2026-12-15.txt` (copied from the pages; checksum verified against the page data). Build: `python scripts/build_card_stats.py`.
 
@@ -126,3 +126,18 @@ Note for RQ2 (winrate difference metric): HSGuru gives an impact value (relative
 - **No data for Quest Warrior (D022):** the #365 chart has no such archetype; the closest one, Control Warrior, shares only 18 cards. The field is left out instead of using another deck's numbers.
 - **Selection rule (`scripts/matchups.py`):** the 3 lowest win rates, below 50%, at least 200 games, mirror excluded.
 - **Raw data:** `data/raw/vs_matchups_2026-12-24.csv` (all 895 published pairs; checksum verified against the page). Build: `python scripts/build_decks.py`, then `python scripts/build_corrupted_decks.py` (corrupted decks copy the matchups of their original).
+
+## 11. Meta variants and inclusion rates, 29 December 2026
+
+- **Used for:** I1, S1 and M1 in `metrics.md`. Output: `data/meta_variants.json` and the `inclusion` fields in `data/card_stats.json`.
+- **Source:** HSMonk deck pages, `hsmonk.com/decks` (free, Firestone tracker data), the same site as the decks and card stats. HSReplay shows card popularity over all decks only, and HSGuru's bot check blocks automated visits.
+- **Period:** 10-29 December, all in patch 37.2.2. The main window is "Since the last patch". HSMonk does not print the start date of this window; we derived it from the number of games: it has 2,674,594 games, "Last 20 days" has 2,893,046, i.e. 18.5 days of games, which is 10 December. (On 15 December the same window still included games from before 37.2.2, see section 8, so we checked again.) "Last 20 days" and "Current season" were not used because they include games from before the patch.
+- **Period differs from the decks (limitation for the report):** decks and card stats are from 12-15 December. The hotfix of 15 December (Arcane Seal 4 to 5 mana, section 10) falls inside the new period. Of all collected lists only C'Thun Druid (D001) plays Arcane Seal, in 20 of 20 lists.
+- **Collection:** HSMonk shows only the 150 most played lists per filter. To get more variants of small archetypes we combined 3 periods (since the last patch, last 7 days, last 3 days) with 4 rank filters (Diamond-Legend, Diamond, Legend, Competitive = Top 2000 + Diamond 1-4). All are inside Diamond-Legend and 37.2.2. 268 different lists; checksum verified against the page data.
+- **Filters:** exactly 30 cards (drops 14 XL Rafaamlock and 11 Thief Priest lists), at least 100 games in one window. Our own 24 decks are in the pool; 21 of them are still on HSMonk with exactly the same cards. Result: 244 lists, 45 archetypes, all 11 classes.
+- **Archetype names:** HSMonk's own. Our Godfrey Warlock list (D024) is now filed under Impfernal Warlock, the name Vicious Syndicate also uses. When HSMonk gave one list two names in different windows, we kept the one from the main window.
+- **Check:** HSMonk's card pages show "In lists", the share of an archetype's games with the card (last 7 days). We compared 8 card-archetype pairs with our lists of that window, weighted by games: all 8 agree (e.g. Glacial Shard in C'Thun Druid 32% and 32.1%).
+- **Few lists (limitation):** 8 of our 24 decks have fewer than 5 lists in their archetype, so their `by_deck` rates are coarse. BFU Vyranoth DK (D010), Infinity Paladin (D015) and Zoolock (D018) have **no other list** besides our own. Yogg Warrior (D006) and Quest Warrior (D022) have 1 other, Holy Paladin (D011) and Godfrey Warlock (D024) 2, N'Zoth Mech Hunter (D023) 3. Proposal: use the lists of the same class for D010, D015 and D018.
+- **Bias (limitation):** these are the most played lists, not all lists. A rate of 0 means "in none of the popular lists", not "never played".
+- **`wr_drawn` and `wr_in_hand` (open point 1 in `metrics.md`):** the HSMonk page describes `wr_in_hand` as "win rate when in hand after the mulligan". It gives **no definition of "Win rate drawn"**. HSMonk uses Firestone's data, and Firestone's open-source app computes its own "drawn winrate" as (wins drawn + wins in hand after mulligan) / (games drawn + games in hand after mulligan), so opening-hand games are included there ([source code](https://github.com/Zero-to-Heroes/firestone/blob/master/libs/legacy/feature-shell/src/lib/js/components/decktracker/main/constructed-meta-deck-details-card-stats.component.ts)). We could not confirm that HSMonk does the same.
+- **Build:** `python scripts/build_meta_variants.py`, then `python scripts/build_card_stats.py`.

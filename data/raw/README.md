@@ -29,3 +29,7 @@ Sanity check: Mastermind Yogg-Saron costs 10 mana in this file, so the 37.2.2 ba
 ## `decks_selected.csv`
 
 The 24 meta decks picked on 2026-12-15 from HSMonk (Diamond–Legend, last 3 days = 12–15 Dec, all after patch 37.2.2), see `docs/data_sources.md`. Input of `scripts/build_decks.py`.
+
+## `hsmonk_lists_2026-12-29.csv`
+
+The most played deck lists on `hsmonk.com/decks`, collected on 2026-12-29 (see `docs/data_sources.md`, section 11). One row per list and window: `archetype, list_id, period, rank, games, winrate (%), deck_code`. The list's page is `https://hsmonk.com/decks/<list_id>`. Input of `scripts/build_meta_variants.py` and `scripts/build_card_stats.py`.

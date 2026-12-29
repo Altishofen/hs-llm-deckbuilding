@@ -5,6 +5,7 @@ Usage: python scripts/build_card_stats.py
 Input : data/raw/hsmonk_mulligan_2026-12-15.txt  (copied from hsmonk.com, see the header of that file)
         data/decks.json                          (built by scripts/build_decks.py)
         data/raw/cards.json                      (all cards, to turn card ids into dbfIds)
+        data/raw/hsmonk_lists_2026-12-29.csv     (deck lists, for the inclusion rates; see scripts/build_meta_variants.py)
 Output: data/card_stats.json                     (format: docs/FORMATS.md)
 
 Where the numbers come from:
@@ -23,11 +24,17 @@ Output layout:
       "by_deck": stats of the card inside that deck's archetype (use for cards the LLM removes)
       "overall": the same stats pooled over all archetypes, weighted by n_in_hand
                  (use for cards the LLM adds, when the card has no by_deck entry for that deck)
+      "inclusion": how many meta lists play the card, "by_deck" (lists of that deck's archetype)
+                   and "by_class" (all lists of the class). No entry = 0 of those lists play it.
   A value with n_in_hand < MIN_SAMPLE is kept but marked "low_sample": true.
 """
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_meta_variants as meta  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw/hsmonk_mulligan_2026-12-15.txt"
@@ -102,6 +109,12 @@ def main() -> None:
     by_id = {c["id"]: c for c in all_cards}
     by_dbf = {c["dbfId"]: c for c in all_cards}
 
+    archetypes = meta.variants(decks, all_cards)
+    # HSMonk sometimes shows another print of the same card (TTN_843 vs CORE_TTN_843):
+    # use the print that is in the deck lists.
+    list_print = {by_dbf[dbf]["name"]: by_dbf[dbf]
+                  for a in archetypes.values() for v in a["variants"] for dbf in v["cards"]}
+
     deck_info, cards, problems = {}, {}, []
     for deck in decks:
         page = slug(deck["name"])
@@ -113,16 +126,13 @@ def main() -> None:
             "name": deck["name"], "archetype_page": page, "winrate": table["winrate"],
             "games": table["games"], "reference_wr_in_hand": table["reference_wr_in_hand"]}
         in_deck = {c["dbf_id"] for c in deck["cards"]}
-        # HSMonk sometimes shows another print of the same card (TTN_843 vs CORE_TTN_843):
-        # use the print that is in the deck list.
-        deck_print = {c["name"]: by_dbf[c["dbf_id"]] for c in deck["cards"]}
         seen = set()
         for row in table["rows"]:
             card = by_id.get(row["card_id"])
             if card is None:
                 problems.append(f"{page}: unknown card id {row['card_id']}")
                 continue
-            card = deck_print.get(card["name"], card)
+            card = list_print.get(card["name"], card)
             entry = cards.setdefault(card["dbfId"], {
                 "dbf_id": card["dbfId"], "card_id": card["id"], "name": card["name"],
                 "card_class": card.get("cardClass", "NONE"),
@@ -137,13 +147,40 @@ def main() -> None:
         if missing:
             deck_info[deck["deck_id"]]["cards_without_stats"] = missing
 
+    # Inclusion rates (docs/data_sources.md, section 11). A card that is in a meta list but in
+    # no mulligan table gets an entry without win rates (overall.wr_drawn = null).
+    by_class = {}
+    groups = [("by_deck", i, a["variants"]) for a in archetypes.values() for i in a["deck_ids"]]
+    for a in archetypes.values():
+        by_class.setdefault(a["hero_class"], []).extend(a["variants"])
+    groups += [("by_class", c, lists) for c, lists in sorted(by_class.items())]
     for entry in cards.values():
+        entry["inclusion"] = {"by_deck": {}, "by_class": {}}
+    for kind, key, lists in groups:
+        for dbf, rates in meta.inclusion(lists).items():
+            card = by_dbf[dbf]
+            entry = cards.setdefault(dbf, {
+                "dbf_id": dbf, "card_id": card["id"], "name": card["name"],
+                "card_class": card.get("cardClass", "NONE"),
+                "collectible": bool(card.get("collectible")), "by_deck": {},
+                "inclusion": {"by_deck": {}, "by_class": {}}})
+            entry["inclusion"][kind][key] = rates
+        if kind == "by_deck":
+            deck_info[key]["inclusion_lists"] = len(lists)
+            deck_info[key]["inclusion_few_lists"] = len(lists) < meta.MIN_LISTS
+
+    for entry in cards.values():
+        entry["inclusion"]["by_deck"] = dict(sorted(entry["inclusion"]["by_deck"].items()))
         entry["overall"] = pooled(list(entry["by_deck"].values()))
 
     if problems:
         raise SystemExit("ERRORS:\n  " + "\n  ".join(problems))
 
-    out = {**META, "decks": deck_info,
+    out = {**META,
+           "inclusion": {"collected_at": meta.META["collected_at"], "period": meta.META["period"],
+                         "min_games": meta.MIN_GAMES, "min_lists": meta.MIN_LISTS,
+                         "class_lists": {c: len(v) for c, v in sorted(by_class.items())}},
+           "decks": deck_info,
            "cards": sorted(cards.values(), key=lambda e: e["dbf_id"])}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
