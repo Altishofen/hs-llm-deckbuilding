@@ -28,8 +28,16 @@
   "validation": {
     "is_legal": true,
     "errors": [],
-    "hallucinated_cards": []
+    "hallucinated_cards": [],
+    "warnings": []
   },
+  "first_attempt_validation": {
+    "is_legal": true,
+    "errors": [],
+    "hallucinated_cards": [],
+    "warnings": []
+  },
+  "malformed_json_count": 0,
   "attempts": 1,
   "final_deck_code": "EXAMPLE_DECK_CODE_REPLACE_ME",
   "usage": {

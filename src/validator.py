@@ -487,6 +487,7 @@ def apply_changes(
             "is_legal": False,
             "errors": ["'changes' must be a list."],
             "hallucinated_cards": [],
+            "warnings": [],
             "final_deck_code": None,
         }
 
@@ -606,5 +607,6 @@ def apply_changes(
         "is_legal": is_legal,
         "errors": errors,
         "hallucinated_cards": hallucinated,
+        "warnings": list(deck_check.get("warnings", [])),
         "final_deck_code": final_deck_code,
     }
