@@ -288,6 +288,7 @@ def stub_apply_changes(deck: dict[str, Any], changes: list[dict[str, str]]) -> d
         "is_legal": is_legal,
         "errors": errors,
         "hallucinated_cards": [],
+        "warnings": [],
         "final_deck_code": deck.get("deck_code") if is_legal else None,
     }
 
@@ -325,6 +326,7 @@ def invoke_validator(
             "is_legal": bool(val_raw.get("is_legal", False)),
             "errors": list(val_raw.get("errors", [])),
             "hallucinated_cards": list(val_raw.get("hallucinated_cards", [])),
+            "warnings": list(val_raw.get("warnings", [])),
         }
         return val, final_code if val["is_legal"] else None
 
@@ -334,6 +336,7 @@ def invoke_validator(
             "is_legal": is_legal,
             "errors": list(res.get("errors", [])),
             "hallucinated_cards": list(res.get("hallucinated_cards", [])),
+            "warnings": list(res.get("warnings", [])),
         }
         final_code = res.get("final_deck_code") if is_legal else None
         return val, final_code
@@ -384,7 +387,9 @@ def process_deck(
         "is_legal": False,
         "errors": ["Pipeline did not complete."],
         "hallucinated_cards": [],
+        "warnings": [],
     }
+    first_attempt_validation: dict[str, Any] | None = None
     final_deck_code: str | None = None
     last_raw = ""
     attempts_used = 0
@@ -435,7 +440,15 @@ def process_deck(
                 "is_legal": False,
                 "errors": [f"Malformed JSON output: {parse_error}"],
                 "hallucinated_cards": [],
+                "warnings": [],
             }
+            if first_attempt_validation is None:
+                first_attempt_validation = {
+                    "is_legal": validation["is_legal"],
+                    "errors": list(validation["errors"]),
+                    "hallucinated_cards": list(validation["hallucinated_cards"]),
+                    "warnings": list(validation["warnings"]),
+                }
             final_deck_code = None
             if attempt < max_attempts:
                 messages.append({"role": "assistant", "content": last_raw})
@@ -456,6 +469,13 @@ def process_deck(
             changes,
             strict_start_of_game=strict_start_of_game,
         )
+        if first_attempt_validation is None:
+            first_attempt_validation = {
+                "is_legal": validation["is_legal"],
+                "errors": list(validation["errors"]),
+                "hallucinated_cards": list(validation["hallucinated_cards"]),
+                "warnings": list(validation["warnings"]),
+            }
         if validation["is_legal"]:
             break
 
@@ -489,6 +509,14 @@ def process_deck(
         validation["errors"].append(f"Model proposed {len(changes)} changes (max allowed is 3).")
         final_deck_code = None
 
+    if first_attempt_validation is None:
+        first_attempt_validation = {
+            "is_legal": validation["is_legal"],
+            "errors": list(validation["errors"]),
+            "hallucinated_cards": list(validation["hallucinated_cards"]),
+            "warnings": list(validation["warnings"]),
+        }
+
     record = {
         "run_id": run_id,
         "deck_id": deck["deck_id"],
@@ -497,6 +525,8 @@ def process_deck(
         "analysis": analysis,
         "changes": saved_changes,
         "validation": validation,
+        "first_attempt_validation": first_attempt_validation,
+        "malformed_json_count": malformed_json_count,
         "attempts": attempts_used,
         "final_deck_code": final_deck_code,
         "usage": {

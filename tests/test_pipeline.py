@@ -130,6 +130,9 @@ class TestR3Pipeline(unittest.TestCase):
             max_attempts=3,
         )
         self.assertTrue(record["validation"]["is_legal"])
+        self.assertFalse(record["first_attempt_validation"]["is_legal"])
+        self.assertTrue(len(record["first_attempt_validation"]["errors"]) > 0)
+        self.assertEqual(record["malformed_json_count"], 0)
         self.assertEqual(record["attempts"], 2)
         self.assertEqual(len(fake.calls), 2)
         self.assertIn("Nonexistent Card", fake.calls[1][-1]["content"])
@@ -156,6 +159,7 @@ class TestR3Pipeline(unittest.TestCase):
         self.assertTrue(record["validation"]["is_legal"])
         self.assertEqual(record["attempts"], 1)
         self.assertEqual(stats["malformed_json_count"], 1)
+        self.assertEqual(record["malformed_json_count"], 1)
         self.assertEqual(list(SUGG_VALIDATOR.iter_errors(record)), [])
 
     def test_optional_meta_context_and_no_corruption_leak(self) -> None:
@@ -178,6 +182,42 @@ class TestR3Pipeline(unittest.TestCase):
         self.assertNotIn("rep", rid_main)
         self.assertIn("t0p7", rid_rep)
         self.assertTrue(rid_rep.endswith("__rep2"))
+
+    def test_warnings_preserved_and_random_deck_id_valid(self) -> None:
+        random_deck = dict(self.meta_deck)
+        random_deck["deck_id"] = "R001"
+        payload = json.dumps(
+            {
+                "analysis": {"strategy_summary": "Random", "synergies": ["s1"], "weaknesses": ["w1"]},
+                "changes": [{"remove": "Example Card A", "add": "Example Card B", "reason": "ok"}],
+            }
+        )
+        fake = FakeSequenceClient([payload])
+
+        def warn_validator(deck, changes):
+            return {
+                "is_legal": True,
+                "errors": [],
+                "hallucinated_cards": [],
+                "warnings": ["Start of Game condition broken for Chef Neth'rek."],
+                "final_deck_code": "EXAMPLE_DECK_CODE",
+            }
+
+        record, _ = process_deck(
+            random_deck,
+            client=fake,  # type: ignore[arg-type]
+            prompt_strategy="names_only",
+            run_id="fake__names_only__test",
+            cards=[],
+            validator_fn=warn_validator,
+        )
+        self.assertTrue(record["validation"]["is_legal"])
+        self.assertEqual(
+            record["validation"]["warnings"],
+            ["Start of Game condition broken for Chef Neth'rek."],
+        )
+        self.assertEqual(record["first_attempt_validation"]["warnings"], record["validation"]["warnings"])
+        self.assertEqual(list(SUGG_VALIDATOR.iter_errors(record)), [])
 
 
 if __name__ == "__main__":

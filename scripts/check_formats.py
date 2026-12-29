@@ -51,7 +51,7 @@ def check_suggestion(path: Path) -> list[str]:
 def main() -> int:
     problems = []
     deck_files = [ROOT / "data/decks.json", ROOT / "data/corrupted_decks.json",
-                  ROOT / "data/examples/decks_example.json"]
+                  ROOT / "data/random_decks.json", ROOT / "data/examples/decks_example.json"]
     for f in deck_files:
         if f.exists():
             problems += check_decks(f)

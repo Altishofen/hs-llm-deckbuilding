@@ -6,13 +6,13 @@ Example files are in `data/examples/`. To check your files: `python scripts/chec
 
 ---
 
-## 1. Deck (`data/decks.json`, `data/corrupted_decks.json`)
+## 1. Deck (`data/decks.json`, `data/corrupted_decks.json`, `data/random_decks.json`)
 
 The file is a list of deck objects. Each deck has:
 
 | Field | Type | Description |
 |---|---|---|
-| `deck_id` | string | Unique ID, e.g. `"D001"`. Corrupted decks use `"C001"` |
+| `deck_id` | string | Unique ID, e.g. `"D001"`. Corrupted decks use `"C001"`, random baseline decks use `"R001"` |
 | `deck_code` | string | In-game deck code. Regenerated for corrupted decks |
 | `name` | string | Deck name, e.g. `"Aggro Paladin"` |
 | `hero_class` | string | HearthstoneJSON class name in upper case: `MAGE`, `PALADIN`, `DEATHKNIGHT` … |
@@ -49,7 +49,9 @@ The pipeline writes one file per deck. The LLM is asked to produce the `analysis
 | `analysis.synergies` | list of strings | LLM | Synergies found |
 | `analysis.weaknesses` | list of strings | LLM | Weaknesses found |
 | `changes` | list | LLM | Each item is `{remove, add, reason}`. `remove` and `add` are card names (strings) |
-| `validation` | object | validator | `is_legal` (bool), `errors` (list of strings), `hallucinated_cards` (list of strings) |
+| `validation` | object | validator | Final attempt result: `is_legal` (bool), `errors` (list of strings), `hallucinated_cards` (list of strings), `warnings` (list of strings, e.g. Start of Game conditions) |
+| `first_attempt_validation` | object | validator | Attempt-1 validation snapshot with the same structure (`is_legal`, `errors`, `hallucinated_cards`, `warnings`) so first-try hallucinations and rule violations can be measured |
+| `malformed_json_count` | number | pipeline | Number of malformed JSON responses encountered for this deck |
 | `attempts` | number | pipeline | Number of attempts until the deck was legal (1 = first try) |
 | `final_deck_code` | string or `null` | pipeline | The deck after the changes, `null` if it is not legal |
 | `usage` | object | pipeline | `input_tokens`, `output_tokens`, `cost_usd` |

@@ -2,10 +2,23 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "LLM suggestion for one deck",
   "type": "object",
-  "required": ["run_id", "deck_id", "model", "prompt_strategy", "analysis", "changes", "validation", "attempts", "final_deck_code", "usage", "raw_response"],
+  "required": ["run_id", "deck_id", "model", "prompt_strategy", "analysis", "changes", "validation", "first_attempt_validation", "malformed_json_count", "attempts", "final_deck_code", "usage", "raw_response"],
+  "$defs": {
+    "validationResult": {
+      "type": "object",
+      "required": ["is_legal", "errors", "hallucinated_cards", "warnings"],
+      "properties": {
+        "is_legal": { "type": "boolean" },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "hallucinated_cards": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  },
   "properties": {
     "run_id": { "type": "string" },
-    "deck_id": { "type": "string", "pattern": "^[DC][0-9]{3}$" },
+    "deck_id": { "type": "string", "pattern": "^[DCR][0-9]{3}$" },
     "model": { "type": "string" },
     "prompt_strategy": { "type": "string" },
     "analysis": {
@@ -32,16 +45,9 @@
         "additionalProperties": false
       }
     },
-    "validation": {
-      "type": "object",
-      "required": ["is_legal", "errors", "hallucinated_cards"],
-      "properties": {
-        "is_legal": { "type": "boolean" },
-        "errors": { "type": "array", "items": { "type": "string" } },
-        "hallucinated_cards": { "type": "array", "items": { "type": "string" } }
-      },
-      "additionalProperties": false
-    },
+    "validation": { "$ref": "#/$defs/validationResult" },
+    "first_attempt_validation": { "$ref": "#/$defs/validationResult" },
+    "malformed_json_count": { "type": "integer", "minimum": 0 },
     "attempts": { "type": "integer", "minimum": 1 },
     "final_deck_code": { "type": ["string", "null"] },
     "usage": {
