@@ -1,71 +1,92 @@
-# Ortak veri formatları
+# Shared data formats
 
-Bu dosya ekibin anlaşması. Herkes bu formatlara göre çalışır, böylece kimse kimseyi beklemez. Format değişecekse önce ekipte konuşulur, sonra `schemas/` ve bu dosya birlikte güncellenir.
+This file is the team's agreement. Everyone works against these formats, so nobody has to wait for anyone else. If a format needs to change, discuss it with the team first, then update `schemas/` and this file together.
 
-Örnek dosyalar `data/examples/` klasöründe. Kontrol için: `python scripts/check_formats.py`
+Example files are in `data/examples/`. To check your files: `python scripts/check_formats.py`
 
 ---
 
-## 1. Deste (`data/decks.json`, `data/corrupted_decks.json`)
+## 1. Deck (`data/decks.json`, `data/corrupted_decks.json`)
 
-Dosya, deste nesnelerinden oluşan bir liste. Her deste:
+The file is a list of deck objects. Each deck has:
 
-| Alan | Tip | Açıklama |
+| Field | Type | Description |
 |---|---|---|
-| `deck_id` | string | Benzersiz kimlik, örn. `"D001"`. Bozulmuş destelerde `"C001"` |
-| `deck_code` | string | Oyundaki deck code. Bozulmuş destelerde yeniden üretilir |
-| `name` | string | Deste adı, örn. `"Aggro Paladin"` |
-| `hero_class` | string | Büyük harfle HearthstoneJSON sınıf adı: `MAGE`, `PALADIN`, `DEATHKNIGHT` … |
-| `format` | string | `"STANDARD"` (projede sadece bu) |
-| `cards` | liste | Her eleman `{dbf_id, name, count}`. `count` 1 ya da 2. Toplam 30 olmalı |
-| `stats` | nesne | `winrate` (0–1 arası, örn. 0.553), `games` (oyun sayısı), `source` (`hsguru`/`hsreplay`), `collected_at` (tarih) |
-| `patch` | string | Verinin alındığı yama, örn. `"34.2"`. Tüm desteler aynı meta döneminden olmalı |
-| `corruption` | nesne ya da `null` | Sadece bozulmuş destelerde dolu, aşağıya bakın |
+| `deck_id` | string | Unique ID, e.g. `"D001"`. Corrupted decks use `"C001"` |
+| `deck_code` | string | In-game deck code. Regenerated for corrupted decks |
+| `name` | string | Deck name, e.g. `"Aggro Paladin"` |
+| `hero_class` | string | HearthstoneJSON class name in upper case: `MAGE`, `PALADIN`, `DEATHKNIGHT` … |
+| `format` | string | `"STANDARD"` (the only format used in this project) |
+| `cards` | list | Each item is `{dbf_id, name, count}`. `count` is 1 or 2. The total must be 30 |
+| `stats` | object | `winrate` (between 0 and 1, e.g. 0.553), `games` (number of games), `source` (`hsguru`/`hsreplay`), `collected_at` (date) |
+| `patch` | string | Patch the data was collected from, e.g. `"34.2"`. All decks must come from the same meta period |
+| `corruption` | object or `null` | Only filled in for corrupted decks, see below |
 
-### Bozulmuş desteler için `corruption` alanı
+### The `corruption` field for corrupted decks
 ```json
 "corruption": {
   "original_deck_id": "D001",
   "removed": [ {"dbf_id": 111, "name": "...", "count": 1} ],
   "inserted": [ {"dbf_id": 222, "name": "...", "count": 1} ],
-  "rationale": "Aggro desteye 9 manalık yavaş kart koyduk"
+  "rationale": "We put a slow 9-mana card into an aggro deck"
 }
 ```
-**Önemli:** LLM'e deste verilirken `corruption` alanı **asla** gönderilmez. Bu alan sadece değerlendirmede kullanılır.
+**Important:** the `corruption` field is **never** sent when a deck is given to the LLM. It is only used for evaluation.
 
 ---
 
-## 2. LLM önerisi (`results/<run_id>/<deck_id>.json`)
+## 2. LLM suggestion (`results/<run_id>/<deck_id>.json`)
 
-Pipeline her deste için bir dosya yazar. LLM'den ham cevap `analysis` + `changes` kısmını üretmesi istenir, diğer alanları pipeline doldurur.
+The pipeline writes one file per deck. The LLM is asked to produce the `analysis` + `changes` part as its raw response; the pipeline fills in the other fields.
 
-| Alan | Tip | Kim doldurur | Açıklama |
+| Field | Type | Filled in by | Description |
 |---|---|---|---|
-| `run_id` | string | pipeline | örn. `"gpt__card_text__2026-12-20"` |
-| `deck_id` | string | pipeline | Analiz edilen deste |
-| `model` | string | pipeline | Model adı ve versiyonu |
+| `run_id` | string | pipeline | e.g. `"gpt__card_text__2026-12-20"` |
+| `deck_id` | string | pipeline | The analysed deck |
+| `model` | string | pipeline | Model name and version |
 | `prompt_strategy` | string | pipeline | `names_only`, `card_text` … |
-| `analysis.strategy_summary` | string | LLM | Deste ne yapmaya çalışıyor |
-| `analysis.synergies` | string listesi | LLM | Bulunan sinerjiler |
-| `analysis.weaknesses` | string listesi | LLM | Bulunan zayıf noktalar |
-| `changes` | liste | LLM | Her eleman `{remove, add, reason}`. `remove` ve `add` kart adı (string) |
-| `validation` | nesne | validator | `is_legal` (bool), `errors` (string listesi), `hallucinated_cards` (string listesi) |
-| `attempts` | sayı | pipeline | Legal hale gelene kadar kaç deneme yapıldı (1 = ilk seferde) |
-| `final_deck_code` | string ya da `null` | pipeline | Değişikliklerden sonraki deste, legal değilse `null` |
-| `usage` | nesne | pipeline | `input_tokens`, `output_tokens`, `cost_usd` |
-| `raw_response` | string | pipeline | Modelin ham cevabı (hata ayıklamak için) |
+| `analysis.strategy_summary` | string | LLM | What the deck is trying to do |
+| `analysis.synergies` | list of strings | LLM | Synergies found |
+| `analysis.weaknesses` | list of strings | LLM | Weaknesses found |
+| `changes` | list | LLM | Each item is `{remove, add, reason}`. `remove` and `add` are card names (strings) |
+| `validation` | object | validator | `is_legal` (bool), `errors` (list of strings), `hallucinated_cards` (list of strings) |
+| `attempts` | number | pipeline | Number of attempts until the deck was legal (1 = first try) |
+| `final_deck_code` | string or `null` | pipeline | The deck after the changes, `null` if it is not legal |
+| `usage` | object | pipeline | `input_tokens`, `output_tokens`, `cost_usd` |
+| `raw_response` | string | pipeline | The model's raw response (for debugging) |
 
-### Kurallar
-- Bir değişiklik 1 kopya demek. Aynı kartın 2 kopyasını değiştirmek isteyen LLM iki ayrı `change` yazar.
-- Her deste için **en fazla 3 değişiklik**. Böylece destelerin kimliği korunur ve karşılaştırma adil olur.
-- Kart adları İngilizce, HearthstoneJSON'daki `name` alanıyla birebir aynı olmalı. Uymayanlar validator tarafından `hallucinated_cards` listesine yazılır.
+### Rules
+- One change means 1 copy. If the LLM wants to replace 2 copies of the same card, it writes two separate `change` items.
+- **At most 3 changes** per deck. This preserves each deck's identity and keeps the comparison fair.
+- Card names are in English and must exactly match the `name` field in HearthstoneJSON. The validator adds names that do not match to the `hallucinated_cards` list.
 
 ---
 
-## 3. Kart veritabanı (`data/cards.json`)
+## 3. Card database (`data/cards.json`)
 
-HearthstoneJSON'un `cards.collectible.json` dosyasından (enUS) filtrelenmiş liste. Tutulan alanlar:
-`dbfId, id, name, cardClass, classes (çok sınıflı kartlar), cost, attack, health, type, rarity, set, text, mechanics`
-ve ekstra olarak `is_standard` (bool).
+A filtered list built from HearthstoneJSON's `cards.collectible.json` file (enUS). Fields kept:
+`dbfId, id, name, cardClass, classes (multi-class cards), cost, attack, health, type, rarity, set, text, mechanics`
+plus an extra `is_standard` (bool) field.
 
-`text` alanındaki HTML etiketleri (`<b>`, `<i>`) ve `[x]`, `$`, `#` işaretleri temizlenir.
+HTML tags (`<b>`, `<i>`) and the `[x]`, `$`, `#` markers are removed from the `text` field.
+
+---
+
+## 4. Card statistics (`data/card_stats.json`)
+
+Generated by `scripts/build_card_stats.py`. Source: the "Mulligan guide" table on the HSMonk archetype pages (Standard, Diamond–Legend, last 3 days, 37.2.2). Raw data: `data/raw/hsmonk_mulligan_2026-12-15.txt`.
+
+Top-level fields: `source`, `site`, `url_pattern`, `rank`, `period`, `patch`, `collected_at`, `min_sample`, `decks`, `cards`.
+
+`decks`: maps each deck ID (`"D001"`) to an object with `name`, `archetype_page`, `winrate`, `games`, `reference_wr_in_hand`, `cards_with_stats`.
+
+`cards`: one object per card:
+
+| Field | Type | Description |
+|---|---|---|
+| `dbf_id`, `card_id`, `name`, `card_class` | | Values from HearthstoneJSON |
+| `by_deck` | object | Maps deck ID to statistics: the card's values in that deck's archetype (use this for removed cards) |
+| `overall` | object | The same values averaged over all archetypes, weighted by `n_in_hand` (use this when an added card is not in that deck) |
+
+Statistics fields (between 0 and 1, with 2 decimals because HSMonk shows whole percentages):
+`wr_drawn` (win rate when the card is drawn, **main metric for RQ2**), `wr_in_hand` (win rate when the card is in hand after the mulligan), `n_in_hand` (number of those games), `kept` (how often the card is kept in the mulligan), `mulligan_advice` (`Keep`/`Depends`/`Toss`), `in_deck_list` (whether the card is in our deck list), `low_sample` (`n_in_hand` < 100).

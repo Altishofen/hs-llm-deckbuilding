@@ -67,7 +67,7 @@ Examples (Diamond–Legend, 37.2.2, Min 400): C'Thun Druid 61.8% / 717 games, Ch
 | Card text, cost, type, class, set (`cards.json`) | HearthstoneJSON | — |
 | Deck code | HSGuru (Diamond–Legend, 37.2.2) | HSReplay "Copy Deck" |
 | Deck winrate, number of games | HSGuru (Diamond–Legend, 37.2.2) | HSReplay (Bronze–Gold, 37.2.2) |
-| Per-card stats (`card_stats.json`) | HSGuru card stats: **Drawn Impact** + count (Diamond–Legend) | HSReplay deck page: **Played WR** (Bronze–Gold only) |
+| Per-card stats (`card_stats.json`) | HSMonk archetype mulligan table: **win rate when drawn** + games (Diamond–Legend, last 3 days; see section 9) | HSGuru card stats: Drawn Impact (checked by hand) |
 | Card popularity / deck winrate overall | HSReplay `/cards` | — |
 
 Every record keeps `source`, `rank_range`, `period` and `retrieved_at`. We never mix the two sources in one column.
@@ -87,9 +87,9 @@ Note for RQ2 (winrate difference metric): HSGuru gives an impact value (relative
 ## 7. Open points
 
 - **40-card and sideboard decks:** include Timethief Rafaam (40 cards) or decks with sideboards (e.g. Commander Beatrix)? To be decided by R1 + R4 with R2 (see `validator_rules.md`); default is 30-card decks only.
-- **Card stats for cards not in the deck:** HSGuru card stats are per deck. For cards the LLM wants to add, we need general card stats (HSGuru `card-stats` without `deck_id`, filtered by class, or HSReplay `/cards`). To be checked in Phase 2.
-- **Main card metric for RQ2:** proposal is HSGuru Drawn Impact; to be agreed with R4 and R5.
-- **Minimum sample for card stats:** ignore card values based on very few games (e.g. fewer than 50 draws).
+- **Card stats for cards not in the deck:** solved in Phase 2 with the `overall` value in `card_stats.json` (section 9). A card that appears in no archetype table has no stats; it is reported separately.
+- **Main card metric for RQ2:** proposal is HSMonk **win rate when drawn** (`wr_drawn`); to be agreed with R4 and R5.
+- **Minimum sample for card stats:** values from fewer than 100 games in hand are marked `low_sample` in `card_stats.json` (HSMonk gives no mulligan advice below 100 either).
 - **Limitation for the report:** HSReplay free data is Bronze–Gold only; HSGuru and HSReplay data come only from players who use a deck tracker, not all players; and a card's general winrate does not guarantee the same effect in every deck. Both go into Discussion & Threats.
 
 ## 8. Deck collection, 15 December 2026 (update)
@@ -105,3 +105,13 @@ Note for RQ2 (winrate difference metric): HSGuru gives an impact value (relative
   - Decks under 400 games.
 - **Fabled cards:** 6 decks contain a Fabled legendary, whose 2 companion cards are non-collectible but in the deck code (e.g. Logosh Warrior: Broll and Valeera, Blood Fighter). `build_decks.py` accepts them; **R2's validator must accept them too.**
 - **Sideboard:** Pure Paladin (D017) uses Commander Beatrix's sideboard. The sideboard card is ignored in `cards`; to be confirmed with R2/R4.
+
+## 9. Card stats collection, 15 December 2026
+
+- **Source:** HSMonk archetype pages, `hsmonk.com/meta/<archetype>?period=past-3`, "Mulligan guide" table with opponent = All. Same filters as the decks: Standard · Diamond–Legend · last 3 days (12–15 Dec), fully inside 37.2.2.
+- **Why not the card pages (`/cards/<id>`):** they also list win rates per archetype, but only for the last 7 days (includes 2 days before 37.2.2) and the period cannot be changed.
+- **Values per card and archetype:** win rate when drawn, win rate in hand after the mulligan, games with the card in hand, kept %, mulligan advice. HSMonk shows whole percentages only, so values have 2 decimals (e.g. 0.58).
+- **Archetype = deck:** each of our 24 decks is the most played list of one HSMonk archetype, so stats are stored per `deck_id`. They describe the whole archetype, not only our exact list.
+- **Coverage:** every card of all 24 decks has stats (443 of 443 deck–card pairs); the file has 368 cards in total (incl. cards from other lists of the same archetype, useful when the LLM adds them). One card was shown under another print (Eredar Deceptor, `TTN_843` vs `CORE_TTN_843`); the script maps it to the deck's print.
+- **For cards the LLM adds:** `overall` = mean over all archetypes, weighted by games in hand. A card that appears in no table has no value.
+- **Raw data:** `data/raw/hsmonk_mulligan_2026-12-15.txt` (copied from the pages; checksum verified against the page data). Build: `python scripts/build_card_stats.py`.
