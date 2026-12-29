@@ -5,3 +5,4 @@ python-dotenv>=1.0
 pandas>=2.1
 matplotlib>=3.8
 krippendorff>=0.6     # inter-rater agreement
+scipy>=1.11           # paired statistical tests (R5)
