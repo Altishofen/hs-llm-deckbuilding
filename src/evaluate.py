@@ -16,11 +16,14 @@ Outputs (written to --out, default results/eval/)
   summary.csv          condition x deck set x metric (main runs only)
   ablation.csv         T1/T2 per model x prompt x temperature
   stats_tests.csv      paired Wilcoxon / McNemar tests between conditions
+  human_ratings.csv    with --ratings: H-mean per condition and deck set, H-agree (alpha)
   figures/*.png        with --plots
 
 Usage
   python -m src.evaluate
   python -m src.evaluate --results results --out results/eval --plots
+  python -m src.evaluate --plots --ratings results/rating/ratings.csv \
+      --ratings-key results/rating/PRIVATE_key.csv
 """
 from __future__ import annotations
 
@@ -555,33 +558,67 @@ def paired_tests(suggestions: list[Suggestion]) -> list[dict[str, Any]]:
 
 # --------------------------------------------------------------------------- human ratings
 
-def human_rating_summary(ratings_csv: Path, key_csv: Path) -> list[dict[str, Any]]:
-    """H-mean and H-agree from a ratings sheet.
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
 
-    ratings_csv columns: item_id, rater, H1, H2, H3
-    key_csv columns:     item_id, run_id, deck_id   (the hidden key from the rating sheet)
+
+def human_rating_summary(ratings_csv: Path, key_csv: Path, expert: str | None = None) -> list[dict[str, Any]]:
+    """H-mean (per condition and deck set) and H-agree (docs/metrics.md, Section 6).
+
+    ratings_csv columns: item_id, rater, H1, H2, H3   (scripts/make_rating_sheet.py merge)
+    key_csv columns:     item_id, run_id, deck_id     (results/rating/PRIVATE_key.csv)
+    expert:              optional rater reported separately, with a Spearman correlation to the others
+                         (not used in the current design: all raters are Hearthstone players)
     """
     import krippendorff
+    from scipy.stats import spearmanr
 
-    key = {r["item_id"]: r for r in csv.DictReader(key_csv.open(encoding="utf-8"))}
-    ratings = list(csv.DictReader(ratings_csv.open(encoding="utf-8")))
-    rows = []
+    key = {r["item_id"]: r for r in read_csv(key_csv)}
+    ratings = [r for r in read_csv(ratings_csv) if r["item_id"] in key]
+    team = [r for r in ratings if r["rater"] != expert]
+    exp = [r for r in ratings if expert and r["rater"] == expert]
+
+    def cond(item_id: str) -> tuple[str, str]:
+        info = parse_run_id(key[item_id]["run_id"])
+        return (info.model or "?", info.prompt or "?")
+
+    rows: list[dict[str, Any]] = []
     for crit in ("H1", "H2", "H3"):
-        raters = sorted({r["rater"] for r in ratings})
-        items = sorted({r["item_id"] for r in ratings})
-        matrix = [[math.nan] * len(items) for _ in raters]
-        for r in ratings:
-            if r.get(crit):
-                matrix[raters.index(r["rater"])][items.index(r["item_id"])] = float(r[crit])
-        alpha = krippendorff.alpha(reliability_data=matrix, level_of_measurement="ordinal") if len(raters) > 1 else None
-        rows.append({"model": "all", "prompt": "all", "metric": f"{crit}_alpha", "value": alpha, "n": len(items)})
-        per_cond: dict[tuple[str, str], list[float]] = defaultdict(list)
-        for r in ratings:
-            if r.get(crit) and r["item_id"] in key:
-                info = parse_run_id(key[r["item_id"]]["run_id"])
-                per_cond[(info.model or "?", info.prompt or "?")].append(float(r[crit]))
-        for (m, p), vals in sorted(per_cond.items()):
-            rows.append({"model": m, "prompt": p, "metric": f"{crit}_mean", "value": statistics.fmean(vals), "n": len(vals)})
+        raters = sorted({r["rater"] for r in team})
+        items = sorted({r["item_id"] for r in team})
+        if len(raters) > 1 and items:
+            matrix = [[math.nan] * len(items) for _ in raters]
+            for r in team:
+                if r.get(crit):
+                    matrix[raters.index(r["rater"])][items.index(r["item_id"])] = float(r[crit])
+            alpha = krippendorff.alpha(reliability_data=matrix, level_of_measurement="ordinal")
+            rows.append({"group": "team", "model": "all", "prompt": "all", "metric": f"{crit}_alpha",
+                         "value": float(alpha), "n": len(items)})
+
+        for group, subset in (("team", team), ("expert", exp)):
+            per_cond: dict[tuple[str, str, str], list[float]] = defaultdict(list)
+            for r in subset:
+                if r.get(crit):
+                    m, p = cond(r["item_id"])
+                    per_cond[(m, p, "all")].append(float(r[crit]))
+                    per_cond[(m, p, deck_set(key[r["item_id"]]["deck_id"]))].append(float(r[crit]))
+            for (m, p, dset), vals in sorted(per_cond.items()):
+                rows.append({"group": group, "model": m, "prompt": p, "deck_set": dset, "metric": f"{crit}_mean",
+                             "value": statistics.fmean(vals), "n": len(vals)})
+
+        if exp:
+            team_mean: dict[str, list[float]] = defaultdict(list)
+            for r in team:
+                if r.get(crit):
+                    team_mean[r["item_id"]].append(float(r[crit]))
+            pairs = [(statistics.fmean(team_mean[r["item_id"]]), float(r[crit]))
+                     for r in exp if r.get(crit) and team_mean.get(r["item_id"])]
+            if len(pairs) >= 3:
+                rho, p_value = spearmanr([a for a, _ in pairs], [b for _, b in pairs])
+                rows.append({"group": "expert_vs_team", "model": "all", "prompt": "all",
+                             "metric": f"{crit}_spearman", "value": float(rho), "p_value": float(p_value),
+                             "n": len(pairs)})
     return rows
 
 
@@ -610,7 +647,9 @@ def per_suggestion_rows(suggestions: list[Suggestion]) -> list[dict[str, Any]]:
     return rows
 
 
-def make_plots(summary: list[dict[str, Any]], out_dir: Path) -> None:
+def make_plots(summary: list[dict[str, Any]], out_dir: Path,
+               ablation: list[dict[str, Any]] | None = None,
+               human: list[dict[str, Any]] | None = None) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -641,6 +680,54 @@ def make_plots(summary: list[dict[str, Any]], out_dir: Path) -> None:
         fig.savefig(out_dir / f"{name}.png", dpi=200)
         plt.close(fig)
 
+    if ablation:
+        t1 = [r for r in ablation if r["metric"] == "T1"]
+        conds = sorted({(r["model"], r["prompt"]) for r in t1})
+        temps = sorted({r["temperature"] for r in t1})
+        if conds and temps:
+            fig, ax = plt.subplots(figsize=(5.5, 3.6))
+            width = 0.8 / len(temps)
+            for i, t in enumerate(temps):
+                vals = [next((r["value"] for r in t1 if (r["model"], r["prompt"]) == c and r["temperature"] == t), 0.0)
+                        for c in conds]
+                ax.bar([j + i * width for j in range(len(conds))], vals, width, label=f"temperature {t:g}")
+            ax.set_xticks([j + width * (len(temps) - 1) / 2 for j in range(len(conds))])
+            ax.set_xticklabels([f"{m}\n{p}" for m, p in conds], fontsize=8)
+            ax.set_ylim(0, 1)
+            ax.set_ylabel("T1 (mean pairwise Jaccard)")
+            ax.set_title("Cross-run consistency of suggested changes")
+            ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=len(temps))
+            fig.tight_layout()
+            fig.savefig(out_dir / "ablation_consistency.png", dpi=200)
+            plt.close(fig)
+
+    if human:
+        means = [r for r in human if r["metric"].endswith("_mean") and r.get("deck_set", "all") == "all"]
+        conds = sorted({(r["model"], r["prompt"]) for r in means})
+        crits = ["H1", "H2", "H3"]
+        if conds:
+            fig, ax = plt.subplots(figsize=(6.5, 4.0))
+            groups = [g for g in ("team", "expert") if any(r["group"] == g for r in means)]
+            series = [(c, g) for c in conds for g in groups]
+            width = 0.8 / len(series)
+            palette = plt.get_cmap("tab10")
+            for i, (c, g) in enumerate(series):
+                vals = [next((r["value"] for r in means if (r["model"], r["prompt"]) == c and r["group"] == g
+                              and r["metric"] == f"{k}_mean"), 0.0) for k in crits]
+                color = palette(conds.index(c))  # same colour per condition, expert hatched
+                ax.bar([j + i * width for j in range(len(crits))], vals, width, color=color,
+                       alpha=0.55 if g == "expert" else 1.0, edgecolor=color,
+                       hatch="//" if g == "expert" else None, label=f"{c[0]} / {c[1]} ({g})")
+            ax.set_xticks([j + width * (len(series) - 1) / 2 for j in range(len(crits))])
+            ax.set_xticklabels(crits)
+            ax.set_ylim(1, 5)
+            ax.set_ylabel("mean score (1-5)")
+            ax.set_title("Human ratings (team solid, expert hatched)")
+            ax.legend(fontsize=6, frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.12))
+            fig.tight_layout()
+            fig.savefig(out_dir / "human_ratings.png", dpi=200)
+            plt.close(fig)
+
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Compute Project A4 evaluation metrics (docs/metrics.md).")
@@ -652,6 +739,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--card-stats", type=Path, default=DATA / "card_stats.json")
     ap.add_argument("--ratings", type=Path, default=None, help="Human ratings CSV (item_id, rater, H1, H2, H3)")
     ap.add_argument("--ratings-key", type=Path, default=None, help="Hidden key CSV (item_id, run_id, deck_id)")
+    ap.add_argument("--expert", default=None,
+                    help="optional: report one rater separately (not used in the current design)")
     ap.add_argument("--plots", action="store_true", help="Write figures to <out>/figures")
     ap.add_argument("--no-stats", action="store_true", help="Skip statistical tests")
     args = ap.parse_args(argv)
@@ -669,13 +758,16 @@ def main(argv: list[str] | None = None) -> int:
     write_csv(args.out / "per_suggestion.csv", per_suggestion_rows(suggestions))
     write_csv(args.out / "summary.csv", summary)
     write_csv(args.out / "violation_profile.csv", violation_profile(suggestions))
-    write_csv(args.out / "ablation.csv", ablation_summary(suggestions))
+    ablation = ablation_summary(suggestions)
+    write_csv(args.out / "ablation.csv", ablation)
     if not args.no_stats:
         write_csv(args.out / "stats_tests.csv", paired_tests(suggestions))
+    human = None
     if args.ratings and args.ratings_key:
-        write_csv(args.out / "human_ratings.csv", human_rating_summary(args.ratings, args.ratings_key))
+        human = human_rating_summary(args.ratings, args.ratings_key, expert=args.expert)
+        write_csv(args.out / "human_ratings.csv", human)
     if args.plots:
-        make_plots(summary, args.out / "figures")
+        make_plots(summary, args.out / "figures", ablation=ablation, human=human)
 
     kinds = Counter(s.info.kind for s in suggestions)
     print(f"Evaluated {len(suggestions)} suggestions ({dict(kinds)}). Output: {args.out}")
