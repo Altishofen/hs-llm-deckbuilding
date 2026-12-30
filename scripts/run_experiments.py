@@ -18,9 +18,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from src.pipeline import main as pipeline_main
-
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.pipeline import main as pipeline_main
 
 DEFAULT_DECK_FILES = [
     ROOT / "data" / "decks.json",
