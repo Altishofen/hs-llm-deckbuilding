@@ -18,9 +18,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from src.pipeline import main as pipeline_main
-
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.pipeline import main as pipeline_main
 
 DEFAULT_DECK_FILES = [
     ROOT / "data" / "decks.json",
@@ -95,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
         default="pilot",
         help="Experiment suite to run (default: pilot)",
     )
-    parser.add_argument("--models", nargs="+", default=["claude", "deepseek"], help="Model aliases to run")
+    parser.add_argument("--models", nargs="+", default=["gemini", "deepseek"], help="Model aliases to run")
     parser.add_argument(
         "--prompts",
         nargs="+",

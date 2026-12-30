@@ -148,7 +148,7 @@ Model, prompt, temperature and repeat number are parsed from `run_id` (R3's conv
 - Ablation runs: `ablation__<model>__<prompt>__t<temp>__<date>__rep<n>`, where the decimal point is written as `p` (e.g., `t0p7`)
 - A `__dryrun` / `dryrun` suffix marks offline test runs, which are always excluded.
 
-Models: `claude` and `deepseek`.
+Models: `gemini` and `deepseek`.
 
 ---
 
