@@ -11,9 +11,12 @@ from jsonschema import Draft202012Validator, FormatChecker
 from src.llm_client import LLMClient, LLMResponse, estimate_cost_usd
 from src.pipeline import (
     ROOT,
+    build_candidate_pool,
     default_run_id,
     extract_json_object,
     format_meta_context,
+    load_card_stats,
+    load_cards_db,
     process_deck,
     render_prompt,
     stub_apply_changes,
@@ -218,6 +221,27 @@ class TestR3Pipeline(unittest.TestCase):
         )
         self.assertEqual(record["first_attempt_validation"]["warnings"], record["validation"]["warnings"])
         self.assertEqual(list(SUGG_VALIDATOR.iter_errors(record)), [])
+
+    def test_candidate_pool_inclusion_filter_and_high_cost_neutrals(self) -> None:
+        cards = load_cards_db()
+        card_stats = load_card_stats()
+        corrupted = json.loads((ROOT / "data" / "corrupted_decks.json").read_text(encoding="utf-8"))
+
+        for deck in corrupted:
+            pool = build_candidate_pool(deck, cards, card_stats=card_stats)
+            names = {c["name"] for c in pool}
+            self.assertNotIn("Timethief Rafaam", names)
+            self.assertGreaterEqual(len(pool), 30)
+            self.assertLessEqual(len(pool), 120)
+            # High-cost neutral staples (e.g. 9-15 mana) must not be truncated away
+            max_neutral_cost = max(
+                (c.get("cost", 0) for c in pool if c.get("cardClass") == "NEUTRAL"),
+                default=0,
+            )
+            self.assertGreaterEqual(max_neutral_cost, 9)
+            # All ground-truth removed cards in corrupted_decks.json must remain in the pool
+            for rem in deck["corruption"]["removed"]:
+                self.assertIn(rem["name"], names)
 
 
 if __name__ == "__main__":

@@ -31,6 +31,12 @@ PROMPTS_DIR = ROOT / "prompts"
 RESULTS_DIR = ROOT / "results"
 DEFAULT_CARDS_PATH = ROOT / "data" / "cards.json"
 RAW_CARDS_PATH = ROOT / "data" / "raw" / "cards.collectible.json"
+DEFAULT_CARD_STATS_PATH = ROOT / "data" / "card_stats.json"
+
+MIN_CANDIDATE_INCLUSION_RATE = 0.05
+EXCLUDED_DECK_SIZE_CARDS = frozenset({"Timethief Rafaam"})
+
+_CACHED_DEFAULT_CARD_STATS: dict[str, Any] | None = None
 
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 
@@ -81,21 +87,101 @@ def format_card_line(card_meta: dict[str, Any] | None, name: str, count: int | N
     return f"{prefix} | {cost} mana | {stats} | {ctype} | {rarity} | {text}"
 
 
+def load_card_stats(card_stats_path: Path | None = None) -> dict[str, Any]:
+    """Load data/card_stats.json (for >=5% Prompt B candidate pool filtering)."""
+    global _CACHED_DEFAULT_CARD_STATS
+    if card_stats_path is None:
+        if _CACHED_DEFAULT_CARD_STATS is not None:
+            return _CACHED_DEFAULT_CARD_STATS
+        if DEFAULT_CARD_STATS_PATH.exists():
+            _CACHED_DEFAULT_CARD_STATS = json.loads(
+                DEFAULT_CARD_STATS_PATH.read_text(encoding="utf-8")
+            )
+            return _CACHED_DEFAULT_CARD_STATS
+        return {}
+    if card_stats_path.exists():
+        return json.loads(card_stats_path.read_text(encoding="utf-8"))
+    return {}
+
+
+def _eligible_dbfs_from_inclusion(
+    hero_class: str,
+    card_stats: dict[str, Any],
+    min_inclusion_rate: float,
+) -> set[int]:
+    """Return dbf_ids meeting >=min_inclusion_rate in hero_class (or globally for NEUTRAL staples)."""
+    entries = card_stats.get("cards")
+    if not isinstance(entries, list) or not entries:
+        return set()
+
+    class_lists = (card_stats.get("inclusion") or {}).get("class_lists") or {}
+    total_lists = sum(int(v) for v in class_lists.values()) if isinstance(class_lists, dict) else 0
+
+    allowed: set[int] = set()
+    for entry in entries:
+        dbf = entry.get("dbf_id")
+        if dbf is None:
+            continue
+        by_class = ((entry.get("inclusion") or {}).get("by_class")) or {}
+        cls_inc = by_class.get(hero_class)
+        if isinstance(cls_inc, dict):
+            rate = max(float(cls_inc.get("rate", 0.0) or 0.0), float(cls_inc.get("rate_games", 0.0) or 0.0))
+            if rate >= min_inclusion_rate:
+                allowed.add(int(dbf))
+                continue
+
+        # Also keep NEUTRAL meta staples played in >=min_inclusion_rate of all meta lists globally
+        # so low-sample classes (e.g. Hunter with only 4 lists) still see cross-class neutral tech.
+        if str(entry.get("card_class", "")).upper() == "NEUTRAL" and total_lists > 0 and isinstance(by_class, dict):
+            weighted = sum(
+                float((v or {}).get("rate", 0.0) or 0.0) * int(class_lists.get(k, 0))
+                for k, v in by_class.items()
+                if isinstance(v, dict)
+            )
+            if (weighted / total_lists) >= min_inclusion_rate:
+                allowed.add(int(dbf))
+    return allowed
+
+
 def build_candidate_pool(
     deck: dict[str, Any],
     cards: list[dict[str, Any]],
     max_neutral: int = 80,
+    *,
+    card_stats: dict[str, Any] | None = None,
+    min_inclusion_rate: float = MIN_CANDIDATE_INCLUSION_RATE,
 ) -> list[dict[str, Any]]:
-    """Return Standard-legal class cards + capped neutral cards for Prompt B."""
+    """Return Standard-legal >=5% meta-played class & neutral cards for Prompt B.
+
+    Excludes deck-size-altering cards (e.g. Timethief Rafaam). Uses R1's
+    `inclusion.by_class` from data/card_stats.json so high-cost neutral staples
+    are preserved instead of being truncated by mana cost. Falls back to all
+    class cards + max_neutral neutrals only when card_stats is unavailable.
+    """
     hero_class = str(deck.get("hero_class", "")).upper()
+    stats_obj = load_card_stats() if card_stats is None else card_stats
+    allowed_dbfs = (
+        _eligible_dbfs_from_inclusion(hero_class, stats_obj, min_inclusion_rate)
+        if min_inclusion_rate > 0 and stats_obj
+        else set()
+    )
+    use_inclusion_filter = len(allowed_dbfs) > 0
+
     class_cards: list[dict[str, Any]] = []
     neutral_cards: list[dict[str, Any]] = []
 
     for c in cards:
+        if c.get("name") in EXCLUDED_DECK_SIZE_CARDS:
+            continue
         if "is_standard" in c and not c["is_standard"]:
             continue
         if c.get("type") == "HERO" and c.get("rarity") is None:
             continue
+
+        dbf = c.get("dbfId") or c.get("dbf_id")
+        if use_inclusion_filter and (dbf is None or int(dbf) not in allowed_dbfs):
+            continue
+
         c_class = str(c.get("cardClass", "")).upper()
         c_classes = [str(x).upper() for x in (c.get("classes") or [])]
         if c_class == hero_class or hero_class in c_classes:
@@ -105,6 +191,8 @@ def build_candidate_pool(
 
     class_cards.sort(key=lambda x: (x.get("cost", 99), x.get("name", "")))
     neutral_cards.sort(key=lambda x: (x.get("cost", 99), x.get("name", "")))
+    if use_inclusion_filter:
+        return class_cards + neutral_cards
     return class_cards + neutral_cards[:max_neutral]
 
 
@@ -154,6 +242,9 @@ def render_prompt(
     prompt_strategy: str,
     cards: list[dict[str, Any]] | None = None,
     max_neutral_candidates: int = 80,
+    *,
+    card_stats: dict[str, Any] | None = None,
+    min_inclusion_rate: float = MIN_CANDIDATE_INCLUSION_RATE,
 ) -> str:
     """Render prompt template for one deck. Never includes deck['corruption']."""
     template_path = PROMPTS_DIR / f"{prompt_strategy}.txt"
@@ -174,7 +265,13 @@ def render_prompt(
             meta = by_name.get(c["name"])
         deck_text_lines.append(format_card_line(meta, c["name"], count=int(c["count"])))
 
-    candidates = build_candidate_pool(deck, cards_list, max_neutral=max_neutral_candidates)
+    candidates = build_candidate_pool(
+        deck,
+        cards_list,
+        max_neutral=max_neutral_candidates,
+        card_stats=card_stats,
+        min_inclusion_rate=min_inclusion_rate,
+    )
     candidate_lines = [
         format_card_line(c, c["name"]) for c in candidates if isinstance(c.get("name"), str)
     ]
@@ -355,6 +452,8 @@ def process_deck(
     max_attempts: int = 3,
     max_neutral_candidates: int = 80,
     strict_start_of_game: bool = False,
+    card_stats: dict[str, Any] | None = None,
+    min_inclusion_rate: float = MIN_CANDIDATE_INCLUSION_RATE,
 ) -> tuple[dict[str, Any], dict[str, int]]:
     """Run prompt -> LLM -> JSON parse -> validator feedback loop for a single deck."""
     prompt_text = render_prompt(
@@ -362,6 +461,8 @@ def process_deck(
         prompt_strategy,
         cards=cards,
         max_neutral_candidates=max_neutral_candidates,
+        card_stats=card_stats,
+        min_inclusion_rate=min_inclusion_rate,
     )
     messages: list[dict[str, str]] = [
         {
@@ -571,6 +672,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--decks", required=True, help="Path to decks JSON file (e.g. data/decks.json)")
     parser.add_argument("--cards", default=str(DEFAULT_CARDS_PATH), help="Path to cards.json")
+    parser.add_argument("--card-stats", default=str(DEFAULT_CARD_STATS_PATH), help="Path to card_stats.json")
+    parser.add_argument(
+        "--min-inclusion-rate",
+        type=float,
+        default=MIN_CANDIDATE_INCLUSION_RATE,
+        help="Minimum meta inclusion rate for Prompt B candidate pool (default: 0.05)",
+    )
     parser.add_argument("--run-id", default=None, help="Custom run_id (folder under results/)")
     parser.add_argument("--max-attempts", type=int, default=3, help="Max validation feedback attempts (default: 3)")
     parser.add_argument("--temperature", type=float, default=0.0, help="Fixed sampling temperature (default: 0.0)")
@@ -606,6 +714,11 @@ def main(argv: list[str] | None = None) -> int:
     if not cards_path.is_absolute():
         cards_path = ROOT / cards_path
     cards = load_cards_db(cards_path)
+
+    card_stats_path = Path(args.card_stats)
+    if not card_stats_path.is_absolute():
+        card_stats_path = ROOT / card_stats_path
+    card_stats = load_card_stats(card_stats_path)
 
     # Repeated ablation runs must bypass disk cache so each repeat samples freshly.
     use_cache = (not args.no_cache) and (args.repeats == 1)
@@ -664,6 +777,8 @@ def main(argv: list[str] | None = None) -> int:
                 max_attempts=args.max_attempts,
                 max_neutral_candidates=args.max_neutral_candidates,
                 strict_start_of_game=args.strict_start_of_game,
+                card_stats=card_stats,
+                min_inclusion_rate=args.min_inclusion_rate,
             )
             out_path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
 
