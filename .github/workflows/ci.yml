@@ -42,6 +42,7 @@ jobs:
           python scripts/build_cards.py
           python scripts/build_decks.py
           python scripts/build_corrupted_decks.py
+          python scripts/make_random_decks.py
           if ! git diff --exit-code -- data/; then
             echo "::error::data/ differs from a fresh rebuild: edit the raw inputs/spec and re-run the build scripts (do not edit generated files by hand)."
             exit 1

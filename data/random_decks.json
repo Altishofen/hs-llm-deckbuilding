@@ -1,0 +1,592 @@
+[
+  {
+    "deck_id": "R001",
+    "deck_code": "AAECAZICDNCeBtXzBq+HB5CrB62vB7OwB/qwB5WxB42+B4X2B5f3B/6CCAmbiQePjgeslQf0wQf4wwfF8AeT8QfK/Af//QcAAA==",
+    "name": "Random Baseline Druid",
+    "hero_class": "DRUID",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 113109,
+        "name": "Raven Idol",
+        "count": 1
+      },
+      {
+        "dbf_id": 129797,
+        "name": "Primordial Wyrm",
+        "count": 1
+      },
+      {
+        "dbf_id": 102224,
+        "name": "Cult Neophyte",
+        "count": 1
+      },
+      {
+        "dbf_id": 120883,
+        "name": "Lorewalker Cho",
+        "count": 1
+      },
+      {
+        "dbf_id": 122637,
+        "name": "Sheltered Survivor",
+        "count": 1
+      },
+      {
+        "dbf_id": 117420,
+        "name": "Dream Rager",
+        "count": 2
+      },
+      {
+        "dbf_id": 120208,
+        "name": "Contingency",
+        "count": 1
+      },
+      {
+        "dbf_id": 120954,
+        "name": "Sandmaw",
+        "count": 1
+      },
+      {
+        "dbf_id": 120981,
+        "name": "Timelord Nozdormu",
+        "count": 1
+      },
+      {
+        "dbf_id": 123124,
+        "name": "Battlefield Blaster",
+        "count": 2
+      },
+      {
+        "dbf_id": 130634,
+        "name": "Mantid Precursor",
+        "count": 2
+      },
+      {
+        "dbf_id": 115867,
+        "name": "Curious Cumulus",
+        "count": 2
+      },
+      {
+        "dbf_id": 116495,
+        "name": "Envoy of the Glade",
+        "count": 2
+      },
+      {
+        "dbf_id": 130815,
+        "name": "Assimilating Ooze",
+        "count": 2
+      },
+      {
+        "dbf_id": 115631,
+        "name": "Amirdrassil",
+        "count": 1
+      },
+      {
+        "dbf_id": 120749,
+        "name": "Endangered Dodo",
+        "count": 1
+      },
+      {
+        "dbf_id": 129093,
+        "name": "Vaultkeeper",
+        "count": 2
+      },
+      {
+        "dbf_id": 129943,
+        "name": "OC91 Chariot",
+        "count": 1
+      },
+      {
+        "dbf_id": 129171,
+        "name": "Underking",
+        "count": 2
+      },
+      {
+        "dbf_id": 131454,
+        "name": "Stone Trogg",
+        "count": 1
+      },
+      {
+        "dbf_id": 123384,
+        "name": "Survivalist",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.0,
+      "games": 0,
+      "source": "other",
+      "collected_at": "2026-12-30"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "R002",
+    "deck_code": "AAECAf0ECqifBK2gBKn1BsODB7WHB8qrB+2sB/uwB++yB/bJBwrNngb0/AbMmwfPmwfzsAfYsgezvQf5wweYxAeJ9gcAAA==",
+    "name": "Random Baseline Mage",
+    "hero_class": "MAGE",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 69677,
+        "name": "Bloodsail Raider",
+        "count": 1
+      },
+      {
+        "dbf_id": 118223,
+        "name": "Curious Explorer",
+        "count": 2
+      },
+      {
+        "dbf_id": 120429,
+        "name": "Prize Vendor",
+        "count": 1
+      },
+      {
+        "dbf_id": 123385,
+        "name": "Shadowed Informant",
+        "count": 2
+      },
+      {
+        "dbf_id": 129801,
+        "name": "Thaw From Ice",
+        "count": 2
+      },
+      {
+        "dbf_id": 102221,
+        "name": "Rustrot Viper",
+        "count": 2
+      },
+      {
+        "dbf_id": 118220,
+        "name": "Ancient Stegodon",
+        "count": 2
+      },
+      {
+        "dbf_id": 122547,
+        "name": "Sharp-Eyed Lookout",
+        "count": 2
+      },
+      {
+        "dbf_id": 123416,
+        "name": "Welcome Home!",
+        "count": 2
+      },
+      {
+        "dbf_id": 115139,
+        "name": "Nightmare Lord Xavius",
+        "count": 1
+      },
+      {
+        "dbf_id": 115637,
+        "name": "Inferno Herald",
+        "count": 1
+      },
+      {
+        "dbf_id": 120955,
+        "name": "Time Skipper",
+        "count": 1
+      },
+      {
+        "dbf_id": 114292,
+        "name": "Wisprider",
+        "count": 2
+      },
+      {
+        "dbf_id": 121176,
+        "name": "Bitter End",
+        "count": 2
+      },
+      {
+        "dbf_id": 121199,
+        "name": "Omen of the End",
+        "count": 1
+      },
+      {
+        "dbf_id": 120947,
+        "name": "Sentient Hourglass",
+        "count": 2
+      },
+      {
+        "dbf_id": 69544,
+        "name": "Stormwind Champion",
+        "count": 1
+      },
+      {
+        "dbf_id": 124150,
+        "name": "Vanessa the Ringleader",
+        "count": 1
+      },
+      {
+        "dbf_id": 113321,
+        "name": "Ysera, Emerald Aspect",
+        "count": 1
+      },
+      {
+        "dbf_id": 120266,
+        "name": "Murozond, Unbounded",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.0,
+      "games": 0,
+      "source": "other",
+      "collected_at": "2026-12-30"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "R003",
+    "deck_code": "AAECAZ8FCpKDB4KYB+GbB6OeB/+tB+2yB6HcB7zdB4XrB4CDCAqtoASp1ASb8gbv/gb3gwePjge9mQemmweErQeEsQcAAA==",
+    "name": "Random Baseline Paladin",
+    "hero_class": "PALADIN",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 120964,
+        "name": "Paltry Flutterwing",
+        "count": 2
+      },
+      {
+        "dbf_id": 69677,
+        "name": "Bloodsail Raider",
+        "count": 2
+      },
+      {
+        "dbf_id": 76329,
+        "name": "Faerie Dragon",
+        "count": 2
+      },
+      {
+        "dbf_id": 115191,
+        "name": "Petal Peddler",
+        "count": 2
+      },
+      {
+        "dbf_id": 120452,
+        "name": "Yesterloc",
+        "count": 2
+      },
+      {
+        "dbf_id": 126652,
+        "name": "Holy Bola!",
+        "count": 1
+      },
+      {
+        "dbf_id": 131456,
+        "name": "Shadewing",
+        "count": 1
+      },
+      {
+        "dbf_id": 112923,
+        "name": "Stonehill Defender",
+        "count": 2
+      },
+      {
+        "dbf_id": 118241,
+        "name": "Stranglevine",
+        "count": 1
+      },
+      {
+        "dbf_id": 118563,
+        "name": "Herbivore Assistant",
+        "count": 1
+      },
+      {
+        "dbf_id": 116495,
+        "name": "Envoy of the Glade",
+        "count": 2
+      },
+      {
+        "dbf_id": 117762,
+        "name": "Elise the Navigator",
+        "count": 1
+      },
+      {
+        "dbf_id": 126497,
+        "name": "Zuramat's Prison",
+        "count": 1
+      },
+      {
+        "dbf_id": 117949,
+        "name": "Tyrannogill",
+        "count": 2
+      },
+      {
+        "dbf_id": 118182,
+        "name": "Scalehide Kodo",
+        "count": 2
+      },
+      {
+        "dbf_id": 114543,
+        "name": "Renewing Flames",
+        "count": 2
+      },
+      {
+        "dbf_id": 120575,
+        "name": "Sneed's Old Shredder",
+        "count": 1
+      },
+      {
+        "dbf_id": 115090,
+        "name": "Shaladrassil",
+        "count": 1
+      },
+      {
+        "dbf_id": 121197,
+        "name": "Crumblecrusher",
+        "count": 1
+      },
+      {
+        "dbf_id": 128389,
+        "name": "N'Zoth, Dream's End",
+        "count": 1
+      }
+    ],
+    "stats": {
+      "winrate": 0.0,
+      "games": 0,
+      "source": "other",
+      "collected_at": "2026-12-30"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "R004",
+    "deck_code": "AAECAa0GCqqKBK+gBKHUBLX6BvKDB/2YB+ysB8iuB4PHB5TxBwrUngbnmwflpwfPrQeCrgeBwAfrwQfU4Afj+gf+gggAAA==",
+    "name": "Random Baseline Priest",
+    "hero_class": "PRIEST",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 102228,
+        "name": "Murmy",
+        "count": 2
+      },
+      {
+        "dbf_id": 120648,
+        "name": "Storm the Gates",
+        "count": 1
+      },
+      {
+        "dbf_id": 76321,
+        "name": "Wild Pyromancer",
+        "count": 1
+      },
+      {
+        "dbf_id": 113973,
+        "name": "Creature of Madness",
+        "count": 1
+      },
+      {
+        "dbf_id": 120578,
+        "name": "Sunfury Protector",
+        "count": 2
+      },
+      {
+        "dbf_id": 69679,
+        "name": "Southsea Captain",
+        "count": 1
+      },
+      {
+        "dbf_id": 119781,
+        "name": "Undercover Cultist",
+        "count": 2
+      },
+      {
+        "dbf_id": 120527,
+        "name": "Temporal Traveler",
+        "count": 2
+      },
+      {
+        "dbf_id": 122881,
+        "name": "Injured Attendant",
+        "count": 2
+      },
+      {
+        "dbf_id": 123779,
+        "name": "Faceless Replicator",
+        "count": 1
+      },
+      {
+        "dbf_id": 127060,
+        "name": "Sinful Steed",
+        "count": 2
+      },
+      {
+        "dbf_id": 118247,
+        "name": "Crater Gator",
+        "count": 2
+      },
+      {
+        "dbf_id": 66858,
+        "name": "Overlord Runthak",
+        "count": 1
+      },
+      {
+        "dbf_id": 117885,
+        "name": "Stormbrewer",
+        "count": 1
+      },
+      {
+        "dbf_id": 120428,
+        "name": "Finja, the Flying Star",
+        "count": 1
+      },
+      {
+        "dbf_id": 129172,
+        "name": "Priest of An'she",
+        "count": 1
+      },
+      {
+        "dbf_id": 130403,
+        "name": "Elder Word: Manifest",
+        "count": 2
+      },
+      {
+        "dbf_id": 115186,
+        "name": "Malorne the Waywatcher",
+        "count": 1
+      },
+      {
+        "dbf_id": 123115,
+        "name": "Bronze Keeper",
+        "count": 2
+      },
+      {
+        "dbf_id": 131454,
+        "name": "Stone Trogg",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.0,
+      "games": 0,
+      "source": "other",
+      "collected_at": "2026-12-30"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  },
+  {
+    "deck_id": "R005",
+    "deck_code": "AAECAQcKtooEtpQH9ZgHn5kHlK0H+rAHnsIH//0Hh/4Hi4YICqGfBN6bB4+nB+SnB8iuB9OyB867B7DBB7DEB/znBwAA",
+    "name": "Random Baseline Warrior",
+    "hero_class": "WARRIOR",
+    "format": "STANDARD",
+    "cards": [
+      {
+        "dbf_id": 120468,
+        "name": "I Know a Guy",
+        "count": 1
+      },
+      {
+        "dbf_id": 120648,
+        "name": "Storm the Gates",
+        "count": 2
+      },
+      {
+        "dbf_id": 130823,
+        "name": "Micro Machine",
+        "count": 1
+      },
+      {
+        "dbf_id": 69537,
+        "name": "Raid Leader",
+        "count": 2
+      },
+      {
+        "dbf_id": 120954,
+        "name": "Sandmaw",
+        "count": 1
+      },
+      {
+        "dbf_id": 121171,
+        "name": "Dimensional Weaponsmith",
+        "count": 2
+      },
+      {
+        "dbf_id": 122318,
+        "name": "Cloud Serpent",
+        "count": 2
+      },
+      {
+        "dbf_id": 130815,
+        "name": "Assimilating Ooze",
+        "count": 1
+      },
+      {
+        "dbf_id": 117302,
+        "name": "Ancient of Yore",
+        "count": 1
+      },
+      {
+        "dbf_id": 119695,
+        "name": "Crater Experiment",
+        "count": 2
+      },
+      {
+        "dbf_id": 119780,
+        "name": "Heir of Hereafter",
+        "count": 2
+      },
+      {
+        "dbf_id": 123056,
+        "name": "Decimation",
+        "count": 2
+      },
+      {
+        "dbf_id": 123166,
+        "name": "Destructive Blaze",
+        "count": 1
+      },
+      {
+        "dbf_id": 117919,
+        "name": "Nablya, the Watcher",
+        "count": 1
+      },
+      {
+        "dbf_id": 66870,
+        "name": "Nozdormu the Eternal",
+        "count": 1
+      },
+      {
+        "dbf_id": 117877,
+        "name": "Endbringer Umbra",
+        "count": 1
+      },
+      {
+        "dbf_id": 127996,
+        "name": "Arachnathid",
+        "count": 2
+      },
+      {
+        "dbf_id": 123440,
+        "name": "Gronn Giant",
+        "count": 2
+      },
+      {
+        "dbf_id": 131851,
+        "name": "Y'Shaarj, Titan Bane",
+        "count": 1
+      },
+      {
+        "dbf_id": 118238,
+        "name": "Ultragigasaur",
+        "count": 2
+      }
+    ],
+    "stats": {
+      "winrate": 0.0,
+      "games": 0,
+      "source": "other",
+      "collected_at": "2026-12-30"
+    },
+    "patch": "37.2.2",
+    "corruption": null
+  }
+]

@@ -1,50 +1,54 @@
-# Validator Kuralları (`docs/validator_rules.md`)
+# Validator Rules (`docs/validator_rules.md`)
 
-**Sorumlu:** R2 (Validator ve araçlar)  
-**Durum:** Aşama 2 uygulandı (`src/deckcodes.py`, `src/validator.py`, `tests/`) — son tutorship kararlarıyla güncellendi  
+**Owner:** R2 (Validator & Tools)  
+**Status:** Stage 2 implemented (`src/deckcodes.py`, `src/validator.py`, `tests/`) — aligned with post-tutorship decisions  
 
-Bu belge, `src/validator.py` ve `src/deckcodes.py` modüllerinin uyguladığı kuralları özetler. `src/pipeline.py`, `from src.validator import apply_changes` üzerinden validator'ı otomatik olarak bağlar.
-
----
-
-## 1. Deste Kural Kontrolleri (Hard Rules)
-
-Bir deste aşağıdaki tüm kontrollerden geçmezse `is_legal = False` döner:
-
-1. **Toplam Kart Sayısı:** Son tutorship kararıyla `Timethief Rafaam` (40 kart) gibi istisnalar veri setinden çıkarıldığı için tüm desteler sabit **30 kart** olmalıdır (`sum(count) == 30`).
-2. **Kartların Gerçekliği ve İsim Eşleştirme:**
-   - Her kart adı `data/cards.json` veritabanında (İngilizce `name` alanıyla birebir) bulunmalıdır.
-   - Aynı isme sahip birden fazla kopya varsa (ör. Core + Legacy/Vanilla), önce `is_standard=True` ve sınıf uyumlu kopya seçilir.
-   - Bulunamayan kartlarda `difflib.SequenceMatcher` (eşik `>= 0.80`) ile en yakın eşleşme aranır: yazım hatasıysa (`likely typo for '...'`) öneri sunulur, değilse uydurma (`hallucinated/non-existent`) olarak raporlanır; her ikisi de `hallucinated_cards` listesine yazılır.
-   - *Fabled companion istisnası:* `data/decks.json` içindeki bazı meta destelerde (`D007`, `D013`, `D016`, `D017`, `D020`, `D023`) Fabled efsanevi kartın otomatik eklediği non-collectible token kartlar (`data/raw/cards.json`) bulunur. Ana Fabled kart destede olduğu sürece bunlar geçerli sayılır; ancak LLM tarafından tek başına `add`/`remove` edilemezler.
-3. **Kopya Sınırları:** Normal kartlardan en fazla **2**, `LEGENDARY` kartlardan en fazla **1** kopya.
-4. **Sınıf Uygunluğu:** Kart sınıfı `hero_class` veya `NEUTRAL` olmalı; çok sınıflı (`classes` listeli) kartlarda `hero_class in classes` sağlanmalıdır.
-5. **Standard Format Uygunluğu:** Her kart `is_standard == True` olmalıdır.
-6. **Death Knight 3-Rün Kuralı:** `hero_class == "DEATHKNIGHT"` için `data/raw/cards.collectible.json` içindeki `runeCost` değerlerinden `max(blood) + max(frost) + max(unholy) <= 3` kontrolü yapılır.
-7. **Old God Sınırı:** Destede en fazla **1** adet *Old God* kartı bulunabilir (`C'Thun, Eye of the Empire`, `N'Zoth, Dream's End`, `Y'Shaarj, Titan Bane`, `Mastermind Yogg-Saron`).
+This document summarizes the deckbuilding rules enforced by `src/validator.py` and `src/deckcodes.py`. `src/pipeline.py` automatically imports `from src.validator import apply_changes`.
 
 ---
 
-## 2. Değişiklik Uygulama Kuralları (`apply_changes`)
+## 1. Hard Deck Legality Rules
 
-`apply_changes(deck, changes)` en fazla **3 değişiklik** kabul eder (her `{remove, add, reason}` öğesi 1 kopya değiştirir; çıkarılan kart destede mevcut olmalıdır). Sonuç şu formatta döner:
+A deck fails validation (`is_legal = False`) if any of the following rules are violated:
+
+1. **Deck Size:** Following the post-tutorship decision to exclude deck-size-altering cards (e.g., `Timethief Rafaam`), every deck must contain **exactly 30 cards** (`sum(count) == 30`).
+2. **Card Existence & Name Resolution:**
+   - Every card name must match an English `name` entry in `data/cards.json`.
+   - When multiple variants share the same name (e.g., Core vs. Legacy/Vanilla printings), the validator prioritizes `is_standard=True` and class-legal copies.
+   - Missing card names are matched via `difflib.SequenceMatcher` (threshold `>= 0.80`) to distinguish likely typos (`likely typo for '...'`) from completely hallucinated names; both are reported in `errors` and added to `hallucinated_cards`.
+   - *Fabled companion handling:* Six meta decks in `data/decks.json` (`D007`, `D013`, `D016`, `D017`, `D020`, `D023`) include non-collectible Fabled companion tokens (`data/raw/cards.json`). They are accepted when their parent Fabled Legendary is present in the deck, but cannot be independently added or removed by the LLM.
+3. **Copy Limits:** At most **2 copies** per non-Legendary card, and at most **1 copy** per `LEGENDARY` card.
+4. **Class Legality:** Every card must belong to the deck's `hero_class` or `NEUTRAL`, or include `hero_class` in its multi-class `classes` list.
+5. **Standard Format Legality:** Every card must have `is_standard == True`.
+6. **Death Knight 3-Rune Rule:** For `hero_class == "DEATHKNIGHT"`, `runeCost` metadata from `data/raw/cards.collectible.json` enforces `max(blood) + max(frost) + max(unholy) <= 3`.
+7. **Old God Limit:** At most **1 Old God** per deck (`C'Thun, Eye of the Empire`, `N'Zoth, Dream's End`, `Y'Shaarj, Titan Bane`, `Mastermind Yogg-Saron`).
+
+---
+
+## 2. Applying LLM Changes (`apply_changes`)
+
+`apply_changes(deck, changes, *, strict_start_of_game=False)` accepts at most **3 changes** (each `{remove, add, reason}` entry swaps 1 copy; the removed card must exist in the deck) and returns:
 
 ```python
 {
   "is_legal": True/False,
   "errors": ["..."],
   "hallucinated_cards": ["..."],
-  "final_deck_code": "AAEBA..."  # legal değilse None
+  "warnings": ["..."],
+  "final_deck_code": "AAEBA..."  # None if is_legal is False
 }
 ```
 
-`final_deck_code`, `src/deckcodes.py` üzerinden yeniden kodlanır (ör. `D017 Pure Paladin` içindeki `Commander Beatrix` sideboard'ı kart destede kaldığı sürece korunur).
+When legal, `final_deck_code` is re-encoded via `src/deckcodes.py` (preserving sideboards such as `Commander Beatrix` in `D017` while the sideboard owner remains in the deck).
 
 ---
 
-## 3. Koşullu *Start of Game* Kartları (`Chef Neth'rek`, `Mug'Zee`, `Hamuul Runetotem`)
+## 3. Conditional *Start of Game* Rules (`Chef Neth'rek`, `Mug'Zee`, `Hamuul Runetotem`)
 
-`src/validator.py` içinde `check_start_of_game_conditions(deck)` fonksiyonu bu koşulları kontrol eder (`Chef Neth'rek`: tüm kartlar `<= 3` mana; `Mug'Zee`: hiç büyü yok veya başka minyon yok; `Hamuul Runetotem`: tüm büyüler Nature).
+`check_start_of_game_conditions(deck)` validates conditional deckbuilding triggers:
+- `Chef Neth'rek`: all cards in the deck must cost `<= 3` mana.
+- `Mug'Zee`: the deck must contain either no spells or no other minions.
+- `Hamuul Runetotem`: all spells in the deck must belong to the `NATURE` spell school.
 
-- **Varsayılan davranış (`strict_start_of_game=False`):** `docs/corrupted_decks_plan.md` §3 gereği bozulmuş destelerdeki (`C002`, `C003`) kasıtlı stratejik hataların LLM geri bildirim döngüsünde cevabı sızdırmaması için **hard error** yerine `validate_deck(...)["warnings"]` altında raporlanır.
-- İstenirse `strict_start_of_game=True` parametresiyle hard error moduna alınabilir.
+- **Default (`strict_start_of_game=False`):** Violations are returned in `warnings` rather than `errors` so intentional strategic flaws in corrupted decks (`C002`, `C003`) are not leaked back to the LLM during the feedback loop.
+- **Strict mode (`strict_start_of_game=True`):** Violations are promoted to hard `errors` and fed back to the LLM.
