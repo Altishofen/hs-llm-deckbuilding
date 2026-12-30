@@ -150,7 +150,11 @@ Models: `claude` and `deepseek`.
 
 ## 6. Human evaluation
 
-Each suggestion is rated on a **1–5** scale by at least **3 team members**, with model and prompt **hidden** and the order **shuffled**. Before the real rating, the team rates 5 suggestions together for calibration; calibration scores are not counted. No external expert panel is used (tutorship decision); instead, R4 (Musab) rates all suggestions separately as an **expert reference**.
+**Raters:** 3–4 Hearthstone players: R4 (Musab) and players he recruits. The other team members do not know the game and do not rate, since their scores would not be meaningful. Their experience (years played, highest rank) is reported anonymously.
+
+**Rated subset:** all corrupted and random decks plus 10 randomly sampled meta decks, each with **all 4 conditions** (≈100 suggestions), so condition comparisons stay paired by deck. Each suggestion is rated on a **1–5** scale by **3 raters**, with model and prompt **hidden** and the order **shuffled** per rater. Before the real rating, the raters rate 5 pilot suggestions together for calibration; calibration scores are not counted.
+
+This replaces the earlier plan of team raters + an expert reference: a small panel of players is more reliable than raters who do not know the game, and still feasible within the timeline (unlike the 10–15 person panel discussed at the tutorship).
 
 ### Criteria (1–5)
 1. **H1 · Weakness analysis accuracy:**
@@ -170,9 +174,8 @@ Detailed guidelines with examples: `docs/rating_guidelines.md`.
 
 | ID | Metric | Definition | RQ |
 |---|---|---|---|
-| **H-mean** | Mean score | Mean of H1, H2, H3, separately and combined, per condition | RQ1–3 |
+| **H-mean** | Mean score | Mean of H1, H2, H3, separately and combined, per condition and deck set | RQ1–3 |
 | **H-agree** | Inter-rater agreement | Krippendorff's alpha (ordinal), per criterion. ≥ 0.67 acceptable; below that, reported as a limitation | — |
-| **H-expert** | Expert reference | R4's scores reported separately, with their Spearman correlation to the team mean | RQ1–3 |
 
 ---
 
