@@ -9,7 +9,8 @@ Inputs
   data/corrupted_decks.json         corrupted decks (C###)
   data/random_decks.json            random legal decks (R###), optional
   data/cards.json                   card database (mana cost)
-  data/card_stats.json              HSMonk card statistics (wr_drawn)
+  data/card_stats.json              HSMonk card statistics (wr_drawn, inclusion rates)
+  data/meta_variants.json           HSMonk meta lists per archetype (reference sets for S1/M1)
 
 Outputs (written to --out, default results/eval/)
   per_suggestion.csv   one row per suggestion with every per-suggestion metric
@@ -148,6 +149,24 @@ class CardStats:
         self.by_name: dict[str, dict[str, Any]] = {}
         for entry in stats.get("cards", []):
             self.by_name[_norm(entry["name"])] = entry
+        self.decks: dict[str, dict[str, Any]] = stats.get("decks", {}) or {}
+        self.has_inclusion = any("inclusion" in e for e in self.by_name.values())
+
+    def inclusion_level(self, deck_id: str | None) -> str:
+        """'archetype' when the deck's archetype has enough lists, otherwise 'class' (docs/FORMATS.md, Section 4)."""
+        if deck_id is None or deck_id not in self.decks or self.decks[deck_id].get("inclusion_few_lists"):
+            return "class"
+        return "archetype"
+
+    def incl(self, name: str, deck_id: str | None, hero_class: str | None) -> float:
+        """incl(c) from docs/metrics.md, Section 3.2. Missing card, deck or class means 0."""
+        entry = self.by_name.get(_norm(name))
+        if entry is None:
+            return 0.0
+        inc = entry.get("inclusion") or {}
+        if self.inclusion_level(deck_id) == "archetype":
+            return float(((inc.get("by_deck") or {}).get(deck_id) or {}).get("rate", 0.0))
+        return float(((inc.get("by_class") or {}).get(hero_class or "") or {}).get("rate", 0.0))
 
     def wr(self, name: str, deck_id: str | None) -> float | None:
         entry = self.by_name.get(_norm(name))
@@ -230,24 +249,60 @@ def mean_curve(curves: list[list[float]]) -> list[float]:
 
 # --------------------------------------------------------------------------- reference sets
 
-def reference_decks(deck: dict[str, Any], meta: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """M(d) from docs/metrics.md, Section 3.3."""
+class MetaVariants:
+    """data/meta_variants.json (R1): the meta lists of every archetype (docs/FORMATS.md, Section 5)."""
+
+    def __init__(self, data: dict[str, Any]):
+        self.deck_archetypes: dict[str, str] = data.get("deck_archetypes", {}) or {}
+        self.archetypes: dict[str, dict[str, Any]] = data.get("archetypes", {}) or {}
+
+    def archetype_variants(self, deck_id: str) -> list[dict[str, Any]]:
+        arch = self.archetypes.get(self.deck_archetypes.get(deck_id, ""), {})
+        return [v for v in arch.get("variants", []) if v.get("same_as") != deck_id]
+
+    def class_variants(self, hero_class: str, exclude_deck_id: str | None = None) -> list[dict[str, Any]]:
+        return [v for a in self.archetypes.values() if a.get("hero_class") == hero_class
+                for v in a.get("variants", []) if exclude_deck_id is None or v.get("same_as") != exclude_deck_id]
+
+
+def reference_decks(
+    deck: dict[str, Any],
+    meta: dict[str, dict[str, Any]],
+    variants: MetaVariants | None = None,
+) -> tuple[list[dict[str, Any]], str]:
+    """M(d) from docs/metrics.md, Section 3.3, and the level it was taken from.
+
+    corrupted -> the original meta deck                                   ("original")
+    meta      -> other variants of the same archetype, the deck excluded  ("archetype")
+                 or, if there are none, all variants of the class         ("class")
+    random    -> all variants of the class                                ("class")
+    Without meta_variants.json the other meta decks of the class are used ("same_class_meta").
+    """
     kind = deck_set(deck["deck_id"])
     if kind == "corrupted":
         orig = meta.get(deck["corruption"]["original_deck_id"])
-        return [orig] if orig else []
+        return ([orig] if orig else []), "original"
+    if variants is not None:
+        if kind == "meta":
+            refs = variants.archetype_variants(deck["deck_id"])
+            if refs:
+                return refs, "archetype"
+            return variants.class_variants(deck.get("hero_class", ""), exclude_deck_id=deck["deck_id"]), "class"
+        return variants.class_variants(deck.get("hero_class", "")), "class"
     group_key = ARCHETYPE_FIELD if deck.get(ARCHETYPE_FIELD) else "hero_class"
-    return [
+    refs = [
         m for m in meta.values()
         if m["deck_id"] != deck["deck_id"]
         and m.get(group_key) is not None
         and m.get(group_key) == deck.get(group_key)
         and m.get("hero_class") == deck.get("hero_class")
     ]
+    return refs, "same_class_meta"
 
 
 def inclusion_rates(meta: dict[str, dict[str, Any]]) -> dict[str, float]:
-    """Temporary I1 definition: share of the meta decks that include the card."""
+    """Fallback I1 definition when card_stats.json has no inclusion rates:
+    share of our meta decks that include the card."""
     n = len(meta)
     counts: Counter = Counter()
     for d in meta.values():
@@ -301,9 +356,11 @@ def improvement_metrics(
     index: CardIndex,
     stats: CardStats,
     incl: dict[str, float],
+    variants: MetaVariants | None = None,
 ) -> dict[str, Any]:
     """Q1-Q4, I1, S1, M1. Computed only for suggestions that ended legal."""
-    out: dict[str, Any] = {k: None for k in ("Q2", "Q3", "Q4", "I1", "S1", "M1", "M1_emd", "n_changes", "S1_excluded")}
+    out: dict[str, Any] = {k: None for k in ("Q2", "Q3", "Q4", "I1", "I1_level", "S1", "S1_ref", "M1", "M1_emd",
+                                             "n_changes", "S1_excluded")}
     changes = rec.get("changes", [])
     out["n_changes"] = len(changes)
     if not (rec.get("validation") or {}).get("is_legal") or not changes:
@@ -323,11 +380,19 @@ def improvement_metrics(
         out["Q2"] = statistics.fmean(deltas)
         out["Q3"] = sum(d > 0 for d in deltas) / len(deltas)
 
-    out["I1"] = statistics.fmean(incl.get(_norm(c["add"]), 0.0) - incl.get(_norm(c["remove"]), 0.0) for c in changes)
+    if stats.has_inclusion:
+        hero = deck.get("hero_class")
+        out["I1"] = statistics.fmean(stats.incl(c["add"], stat_deck, hero) - stats.incl(c["remove"], stat_deck, hero)
+                                     for c in changes)
+        out["I1_level"] = stats.inclusion_level(stat_deck)
+    else:
+        out["I1"] = statistics.fmean(incl.get(_norm(c["add"]), 0.0) - incl.get(_norm(c["remove"]), 0.0) for c in changes)
+        out["I1_level"] = "own_meta_decks"
 
     before = deck_counter(deck)
     after = apply_changes(before, changes)
-    refs = reference_decks(deck, meta)
+    refs, level = reference_decks(deck, meta, variants)
+    out["S1_ref"] = level
     if not refs:
         out["S1_excluded"] = 1
         return out
@@ -383,6 +448,7 @@ def compute_all(
     decks: dict[str, dict[str, Any]],
     index: CardIndex,
     stats: CardStats,
+    variants: MetaVariants | None = None,
 ) -> None:
     meta = {k: v for k, v in decks.items() if deck_set(k) == "meta"}
     incl = inclusion_rates(meta)
@@ -392,7 +458,7 @@ def compute_all(
         m.update(cost_metrics(s.record))
         if deck is not None:
             m.update(corrupted_metrics(s.record, deck))
-            m.update(improvement_metrics(s.record, deck, meta, index, stats, incl))
+            m.update(improvement_metrics(s.record, deck, meta, index, stats, incl, variants))
         s.metrics = m
 
 
@@ -421,6 +487,9 @@ def summarize(suggestions: list[Suggestion]) -> list[dict[str, Any]]:
         legal = sum(s.metrics.get("V2") or 0 for s in items)
         rows.append({"model": model, "prompt": prompt, "deck_set": dset, "metric": "E3",
                      "value": total_cost / legal if legal else None, "n": legal})
+        class_ref = sum(1 for s in items if s.metrics.get("S1") is not None and s.metrics.get("S1_ref") == "class")
+        rows.append({"model": model, "prompt": prompt, "deck_set": dset, "metric": "S1_class_reference",
+                     "value": class_ref, "n": sum(1 for s in items if s.metrics.get("S1") is not None)})
         excluded = sum(1 for s in items if s.metrics.get("S1_excluded"))
         rows.append({"model": model, "prompt": prompt, "deck_set": dset, "metric": "S1_excluded",
                      "value": excluded, "n": len(items)})
@@ -737,6 +806,7 @@ def main(argv: list[str] | None = None) -> int:
                     default=[DATA / "decks.json", DATA / "corrupted_decks.json", DATA / "random_decks.json"])
     ap.add_argument("--cards", type=Path, default=DATA / "cards.json")
     ap.add_argument("--card-stats", type=Path, default=DATA / "card_stats.json")
+    ap.add_argument("--meta-variants", type=Path, default=DATA / "meta_variants.json")
     ap.add_argument("--ratings", type=Path, default=None, help="Human ratings CSV (item_id, rater, H1, H2, H3)")
     ap.add_argument("--ratings-key", type=Path, default=None, help="Hidden key CSV (item_id, run_id, deck_id)")
     ap.add_argument("--expert", default=None,
@@ -748,11 +818,12 @@ def main(argv: list[str] | None = None) -> int:
     decks = load_decks(args.decks)
     index = CardIndex(load_json(args.cards))
     stats = CardStats(load_json(args.card_stats)) if args.card_stats.exists() else CardStats({})
+    variants = MetaVariants(load_json(args.meta_variants)) if args.meta_variants.exists() else None
     suggestions = load_results(args.results)
     if not suggestions:
         print(f"No suggestions found under {args.results} (dry-run and unknown runs are skipped).")
         return 1
-    compute_all(suggestions, decks, index, stats)
+    compute_all(suggestions, decks, index, stats, variants)
 
     summary = summarize(suggestions)
     write_csv(args.out / "per_suggestion.csv", per_suggestion_rows(suggestions))

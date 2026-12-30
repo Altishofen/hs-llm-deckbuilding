@@ -1,7 +1,7 @@
 # Metric Definitions (`docs/metrics.md`)
 
 **Owner:** R5 (Evaluation + report)
-**Status:** Version 2, updated after the tutorship (29 December 2026). `src/evaluate.py` implements these definitions.
+**Status:** Version 2.1, updated after the tutorship (29–30 December 2026). `src/evaluate.py` implements these definitions.
 **Rule:** These definitions are frozen before the experiments start. If a definition changes after the experiments, the report states it explicitly.
 
 ---
@@ -24,8 +24,9 @@
 ### Data sources
 - **Card statistics:** `data/card_stats.json` (R1). Source: HSMonk (Firestone tracker data), Standard, Diamond–Legend, 12–15 December 2026, patch 37.2.2.
   - Each card has a `by_deck[<deck_id>]` field (the deck's own data) and an `overall` field (all decks).
-  - Field used: `wr_drawn`. Values with `low_sample: true` are not used.
-  - **OPEN POINT:** the exact HSMonk definitions of `wr_drawn` and `wr_in_hand` are to be confirmed with R1 (see Section 9).
+  - Field used: `wr_drawn` (win rate when the card is drawn; `docs/FORMATS.md`, Section 4). Values with `low_sample: true` are not used.
+  - Inclusion rates: `inclusion.by_deck[<deck_id>].rate` (share of the meta lists of the deck's archetype that play the card) and `inclusion.by_class[<class>].rate`.
+- **Meta variants:** `data/meta_variants.json` (R1). HSMonk lists of every archetype (Diamond–Legend, 10–29 December 2026, patch 37.2.2, ≥ 100 games), plus our 24 decks; `deck_archetypes` maps each deck to its archetype.
 - **Card database:** `data/cards.json` (mana cost, class, rarity).
 - **Decks:** `data/decks.json`, `data/corrupted_decks.json`, random decks (R2).
 
@@ -89,22 +90,25 @@ For corrupted decks, `d` = the original deck's ID (`corruption.original_deck_id`
 |---|---|---|---|
 | **I1** | Inclusion-rate Δ | `incl(added) − incl(removed)` per change; mean per suggestion. Does the LLM replace low-play-rate or off-plan cards with proven archetype staples? | RQ2 |
 
-- **Final definition:** `incl(c)` = share of meta lists of the same class/archetype that include the card (R1 data).
-- **Temporary definition** (until R1's data is available): `incl(c) = overall.n_decks / 24` (in how many of the 24 meta decks the card appears). The report states which one was used.
+**`incl(c, d)`:** `inclusion.by_deck[d].rate` (share of the meta lists of deck `d`'s archetype that play the card). If the archetype has fewer than 5 lists (`inclusion_few_lists`) or the deck is a random deck, `inclusion.by_class[<class>].rate` is used instead. A card, deck or class that is missing means **0** (no collected list plays the card). For corrupted decks, `d` = the original deck. The level used (`archetype` / `class`) is stored per suggestion (`I1_level`).
+
+Unlike Q, I1 is defined for unplayed cards (their rate is 0), so it also covers the planted bad cards of the corrupted decks.
 
 ### 3.3 Meta similarity delta
 
 **Similarity:** multiset Jaccard, `J(X, Y) = Σ min(x_c, y_c) / Σ max(x_c, y_c)` over card copy counts.
-**Reference set `M(d)`:**
+**Reference set `M(d)`** (from `data/meta_variants.json`):
 - Corrupted decks: the original meta deck.
-- Meta decks: the **other** meta variants of the same archetype (excluding the deck itself). **Temporary:** the other meta decks of the same class.
-- Random decks: the meta decks of the same class.
+- Meta decks: the variants of the deck's archetype, **excluding the deck itself** (`same_as == deck_id`). If the archetype has no other variant (D010, D015, D018), all variants of the deck's class are used instead.
+- Random decks: all variants of the deck's class.
+
+The level used (`original` / `archetype` / `class`) is stored per suggestion (`S1_ref`); `summary.csv` reports how many S1 values used the class level (`S1_class_reference`).
 
 | ID | Metric | Definition | RQ |
 |---|---|---|---|
 | **S1** | Meta similarity Δ | `max_{m ∈ M(d)} J(after, m) − max_{m ∈ M(d)} J(before, m)`. Positive = the deck moved closer to proven lists | RQ1, RQ2 |
 
-Decks with an empty reference set (no other meta deck of their class) are excluded from S1, and their number is reported.
+Decks with an empty reference set are excluded from S1 and their number is reported (`S1_excluded`); with the current data this does not happen.
 
 ### 3.4 Mana curve alignment delta
 
@@ -210,9 +214,9 @@ The same decks are used in all conditions, so comparisons are **paired**:
 
 | # | Topic | From | Temporary solution |
 |---|---|---|---|
-| 1 | Exact HSMonk definitions of `wr_drawn` and `wr_in_hand` | R1 | `wr_drawn` is taken as the winrate when the card is drawn |
-| 2 | `archetype` field in `decks.json` | R1 + R4 | S1 and M1 use the same class as reference |
-| 3 | Within-archetype inclusion rates and meta variants | R1 | I1 uses `overall.n_decks / 24`; S1 uses other decks of the same class |
+| 1 | ~~Definitions of `wr_drawn` and `wr_in_hand`~~ | R1 | **Closed:** `docs/FORMATS.md`, Section 4 (30 Dec) |
+| 2 | ~~Archetype of each deck~~ | R1 | **Closed:** `deck_archetypes` in `data/meta_variants.json` (30 Dec) |
+| 3 | ~~Within-archetype inclusion rates and meta variants~~ | R1 | **Closed:** `data/card_stats.json` (`inclusion`) and `data/meta_variants.json`; used by I1, S1 and M1 (30 Dec) |
 | 4 | ~~ID for random decks~~ | R2 + R3 | **Closed:** schemas accept `R###` (29 Dec) |
 | 5 | ~~`run_id` naming convention~~ | R3 | **Closed:** see Section 5 |
 | 6 | ~~First-attempt validation, per-deck JSON failures, conditional-rule warnings in saved results~~ | R3 | **Closed:** `first_attempt_validation`, `malformed_json_count` and `validation.warnings` are saved (29 Dec) |

@@ -96,8 +96,9 @@ class TestDeckMaths(unittest.TestCase):
             "D002": {"deck_id": "D002", "hero_class": "DRUID", "cards": []},
             "D003": {"deck_id": "D003", "hero_class": "MAGE", "cards": []},
         }
-        self.assertEqual([d["deck_id"] for d in ev.reference_decks(meta["D001"], meta)], ["D002"])
-        self.assertEqual(ev.reference_decks(meta["D003"], meta), [])
+        refs, level = ev.reference_decks(meta["D001"], meta)
+        self.assertEqual(([d["deck_id"] for d in refs], level), (["D002"], "same_class_meta"))
+        self.assertEqual(ev.reference_decks(meta["D003"], meta)[0], [])
 
     def test_reference_decks_prefers_archetype_when_present(self):
         meta = {
@@ -105,7 +106,30 @@ class TestDeckMaths(unittest.TestCase):
             "D002": {"deck_id": "D002", "hero_class": "DRUID", "archetype": "control", "cards": []},
             "D003": {"deck_id": "D003", "hero_class": "DRUID", "archetype": "aggro", "cards": []},
         }
-        self.assertEqual([d["deck_id"] for d in ev.reference_decks(meta["D001"], meta)], ["D003"])
+        self.assertEqual([d["deck_id"] for d in ev.reference_decks(meta["D001"], meta)[0]], ["D003"])
+
+    def test_reference_decks_from_meta_variants(self):
+        variants = ev.MetaVariants({
+            "deck_archetypes": {"D001": "ramp", "D002": "solo"},
+            "archetypes": {
+                "ramp": {"hero_class": "DRUID", "variants": [
+                    {"list_id": "a", "same_as": "D001", "cards": []},   # the deck itself: left out
+                    {"list_id": "b", "same_as": None, "cards": []},
+                    {"list_id": "c", "same_as": None, "cards": []}]},
+                "solo": {"hero_class": "DRUID", "variants": [{"list_id": "d", "same_as": "D002", "cards": []}]},
+                "other": {"hero_class": "MAGE", "variants": [{"list_id": "e", "same_as": None, "cards": []}]},
+            },
+        })
+        meta = {"D001": {"deck_id": "D001", "hero_class": "DRUID", "cards": []},
+                "D002": {"deck_id": "D002", "hero_class": "DRUID", "cards": []}}
+        refs, level = ev.reference_decks(meta["D001"], meta, variants)
+        self.assertEqual(([v["list_id"] for v in refs], level), (["b", "c"], "archetype"))
+        # no other variant of its own archetype -> all class variants, except the deck itself
+        refs, level = ev.reference_decks(meta["D002"], meta, variants)
+        self.assertEqual((sorted(v["list_id"] for v in refs), level), (["a", "b", "c"], "class"))
+        # random decks use the whole class
+        refs, level = ev.reference_decks({"deck_id": "R001", "hero_class": "DRUID", "cards": []}, meta, variants)
+        self.assertEqual((len(refs), level), (4, "class"))
 
 
 class TestValidityMetrics(unittest.TestCase):
@@ -155,6 +179,21 @@ class TestImprovementMetrics(unittest.TestCase):
         self.assertEqual(stats.wr("B", "D001"), 0.55)
         self.assertIsNone(stats.wr("C", "D001"))
         self.assertIsNone(stats.wr("missing", "D001"))
+
+    def test_inclusion_rates_archetype_class_and_missing(self):
+        stats = ev.CardStats({
+            "decks": {"D001": {"inclusion_few_lists": False}, "D002": {"inclusion_few_lists": True}},
+            "cards": [{"name": "Staple", "inclusion": {"by_deck": {"D001": {"rate": 0.9}},
+                                                        "by_class": {"DRUID": {"rate": 0.4}}}}],
+        })
+        self.assertTrue(stats.has_inclusion)
+        self.assertEqual(stats.incl("staple", "D001", "DRUID"), 0.9)   # archetype level
+        self.assertEqual(stats.incl("Staple", "D002", "DRUID"), 0.4)   # few lists -> class level
+        self.assertEqual(stats.incl("Staple", None, "DRUID"), 0.4)     # random deck -> class level
+        self.assertEqual(stats.incl("Staple", "D001", "MAGE"), 0.9)
+        self.assertEqual(stats.incl("Staple", None, "MAGE"), 0.0)      # missing class means 0
+        self.assertEqual(stats.incl("Unplayed", "D001", "DRUID"), 0.0) # missing card means 0
+        self.assertEqual((stats.inclusion_level("D001"), stats.inclusion_level("D002")), ("archetype", "class"))
 
     def test_improvement_metrics_on_corrupted_deck(self):
         meta = {"D001": {"deck_id": "D001", "hero_class": "DRUID",
