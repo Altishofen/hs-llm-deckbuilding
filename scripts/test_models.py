@@ -2,7 +2,7 @@
 
 Usage:
   python scripts/test_models.py                 # test both models
-  python scripts/test_models.py --model claude  # test only Claude
+  python scripts/test_models.py --model gemini  # test only Gemini
   python scripts/test_models.py --list-models   # list available model IDs from endpoints
   python scripts/test_models.py --dry-run       # offline check without API calls
 """
@@ -31,11 +31,14 @@ class ModelConfig:
 
 def load_configs() -> dict[str, ModelConfig]:
     return {
-        "claude": ModelConfig(
-            alias="claude",
-            api_key=(os.getenv("CLAUDE_API_KEY") or os.getenv("MODEL_A_API_KEY") or "").strip(),
-            base_url=os.getenv("CLAUDE_BASE_URL", "https://opencode.ai/zen/v1").rstrip("/"),
-            model=os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5").strip(),
+        "gemini": ModelConfig(
+            alias="gemini",
+            api_key=(os.getenv("GEMINI_API_KEY") or os.getenv("MODEL_A_API_KEY") or "").strip(),
+            base_url=os.getenv(
+                "GEMINI_BASE_URL",
+                "https://generativelanguage.googleapis.com/v1beta/openai",
+            ).rstrip("/"),
+            model=os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip(),
         ),
         "deepseek": ModelConfig(
             alias="deepseek",
@@ -72,7 +75,11 @@ def list_models(cfg: ModelConfig) -> None:
     data = resp.json()
     items = data.get("data", data) if isinstance(data, dict) else data
     ids = [m.get("id", str(m)) if isinstance(m, dict) else str(m) for m in items]
-    relevant = [i for i in ids if any(k in i.lower() for k in ("claude", "deepseek", "sonnet", "flash"))]
+    relevant = [
+        i
+        for i in ids
+        if any(k in i.lower() for k in ("gemini", "hydrogen", "helium", "neon", "deepseek", "flash"))
+    ]
     shown = relevant if relevant else ids[:20]
     print(f"  Found {len(ids)} models (showing {len(shown)} relevant):")
     for mid in shown:
@@ -152,7 +159,7 @@ def run_smoke_test(cfg: ModelConfig, dry_run: bool = False) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Stage 1 LLM connectivity and JSON smoke test.")
-    parser.add_argument("--model", choices=["all", "claude", "deepseek"], default="all")
+    parser.add_argument("--model", choices=["all", "gemini", "deepseek"], default="all")
     parser.add_argument("--list-models", action="store_true", help="List available models from each endpoint")
     parser.add_argument("--dry-run", action="store_true", help="Run offline check without API calls")
     args = parser.parse_args()

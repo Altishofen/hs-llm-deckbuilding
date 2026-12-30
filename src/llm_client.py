@@ -1,8 +1,9 @@
 """Unified LLM client for Project A4 (R3 — LLM Integration).
 
 Supports:
-- Model 1 (Closed): Claude Sonnet 5.5 via OpenCode Zen (OpenAI-compatible)
+- Model 1 (Closed): Gemini 4 Hydrogen via Google AI Studio (OpenAI-compatible)
 - Model 2 (Open-source): DeepSeek-V4.1-Flash via DeepSeek API (OpenAI-compatible)
+- (Legacy 'claude' alias also retained for backward compatibility with unit tests)
 - Automatic retries with exponential backoff on rate limits (429) and transient errors (5xx/network)
 - Fixed low temperature (default 0.0) for reproducibility
 - Disk-based response caching (.cache/llm/) to avoid paying twice for identical prompts
@@ -29,6 +30,10 @@ DEFAULT_CACHE_DIR = ROOT / ".cache" / "llm"
 
 # USD per 1M tokens (from docs/models.md; conservative standard/peak rates)
 PRICING_PER_1M: dict[str, tuple[float, float]] = {
+    "gemini": (1.50, 7.50),
+    "gemini-4-hydrogen": (1.50, 7.50),
+    "gemini-helium": (1.50, 7.50),
+    "gemini-4-neon": (3.00, 15.00),
     "claude": (2.00, 10.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "deepseek": (0.30, 1.20),
@@ -59,9 +64,23 @@ class LLMResponse:
 
 
 def get_model_config(model_name: str) -> ModelConfig:
-    """Resolve a short alias ('claude', 'deepseek') or exact model ID into a ModelConfig."""
+    """Resolve a short alias ('gemini', 'deepseek') or exact model ID into a ModelConfig."""
     key = model_name.strip().lower()
-    if key in ("claude", "claude-sonnet-5-5", "model_a", "modela"):
+    if key in ("gemini", "gemini-4-hydrogen", "gemini-helium", "gemini-4-neon", "model_a", "modela"):
+        model_id = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
+        in_p, out_p = PRICING_PER_1M.get(model_id.lower(), PRICING_PER_1M["gemini"])
+        return ModelConfig(
+            alias="gemini",
+            api_key=(os.getenv("GEMINI_API_KEY") or os.getenv("MODEL_A_API_KEY") or "").strip(),
+            base_url=os.getenv(
+                "GEMINI_BASE_URL",
+                "https://generativelanguage.googleapis.com/v1beta/openai",
+            ).rstrip("/"),
+            model=model_id,
+            input_cost_per_1m=in_p,
+            output_cost_per_1m=out_p,
+        )
+    if key in ("claude", "claude-sonnet-5-5"):
         model_id = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5").strip()
         in_p, out_p = PRICING_PER_1M.get(model_id.lower(), PRICING_PER_1M["claude"])
         return ModelConfig(
@@ -84,7 +103,7 @@ def get_model_config(model_name: str) -> ModelConfig:
             output_cost_per_1m=out_p,
         )
     raise ValueError(
-        f"Unknown model '{model_name}'. Supported aliases: 'claude', 'deepseek'."
+        f"Unknown model '{model_name}'. Supported aliases: 'gemini', 'deepseek' (or legacy 'claude')."
     )
 
 

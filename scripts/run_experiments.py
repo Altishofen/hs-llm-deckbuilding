@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         default="pilot",
         help="Experiment suite to run (default: pilot)",
     )
-    parser.add_argument("--models", nargs="+", default=["claude", "deepseek"], help="Model aliases to run")
+    parser.add_argument("--models", nargs="+", default=["gemini", "deepseek"], help="Model aliases to run")
     parser.add_argument(
         "--prompts",
         nargs="+",

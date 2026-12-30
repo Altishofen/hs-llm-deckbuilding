@@ -9,8 +9,8 @@ Flow per deck:
        -> save results/<run_id>/<deck_id>.json matching schemas/suggestion.schema.json
 
 Usage:
-  python -m src.pipeline --model claude --prompt names_only --decks data/decks.json
-  python -m src.pipeline --model claude --prompt names_only --decks data/examples/decks_example.json --dry-run
+  python -m src.pipeline --model gemini --prompt names_only --decks data/decks.json
+  python -m src.pipeline --model gemini --prompt names_only --decks data/examples/decks_example.json --dry-run
 """
 from __future__ import annotations
 
@@ -562,7 +562,7 @@ def default_run_id(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run Project A4 LLM deckbuilding pipeline (R3).")
-    parser.add_argument("--model", required=True, help="Model alias: 'claude' or 'deepseek'")
+    parser.add_argument("--model", required=True, help="Model alias: 'gemini' or 'deepseek'")
     parser.add_argument(
         "--prompt",
         required=True,
