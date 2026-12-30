@@ -17,7 +17,7 @@
 |---|---|---|---|
 | Meta decks | `D###` | 24 | None |
 | Corrupted decks | `C###` | 10 | Yes: `corruption.inserted` (bad cards) and `corruption.removed` (originals) |
-| Random legal decks | `R###` (proposed) | 5 | None; used as a starting-point baseline |
+| Random legal decks | `R###` | 5 | None; used as a starting-point baseline |
 
 - **Sign convention:** for every metric ending in "Δ", **a positive value means improvement**.
 
@@ -220,4 +220,4 @@ The same decks are used in all conditions, so comparisons are **paired**:
 | 4 | ~~ID for random decks~~ | R2 + R3 | **Closed:** schemas accept `R###` (29 Dec) |
 | 5 | ~~`run_id` naming convention~~ | R3 | **Closed:** see Section 5 |
 | 6 | ~~First-attempt validation, per-deck JSON failures, conditional-rule warnings in saved results~~ | R3 | **Closed:** `first_attempt_validation`, `malformed_json_count` and `validation.warnings` are saved (29 Dec) |
-| 7 | `data/random_decks.json` | R2 | Not yet in the repo |
+| 7 | ~~`data/random_decks.json`~~ | R2 | **Closed:** 5 random decks R001–R005 (Druid, Mage, Paladin, Priest, Warrior), 30 Dec |
